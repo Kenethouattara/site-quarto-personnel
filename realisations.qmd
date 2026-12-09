@@ -17,7 +17,7 @@ Chaque réalisation commentée suit la même structure : **contexte**, **ce qui 
 #### 1 · Trace du portfolio individuel
 *Origine : portfolio GitHub individuel (STT-6230)*
 
-Version publique résumée d'une trace du portfolio, qui reste un dépôt privé.
+Version publique résumée de la semaine 6 du portfolio (graphiques avec `ggplot2` sur les séismes des îles Fidji). Le portfolio reste un dépôt privé.
 
 [Lire la fiche →](realisations/portfolio-individuel.qmd)
 :::
@@ -44,7 +44,7 @@ en composantes principales avec R.
 ::: {.g-col-12 .g-col-md-6}
 ::: {.card-realisation}
 #### Traitement automatique de la langue
-*Travaux 1 et 2*
+*Cours IFT-7022 : modèles de langue et RAG*
 
 [Lire la fiche →](realisations/taln-travaux.qmd)
 :::

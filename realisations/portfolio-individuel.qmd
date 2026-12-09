@@ -1,56 +1,77 @@
 ---
 title: "Réalisation 1 · Trace du portfolio individuel"
-subtitle: "Origine : portfolio GitHub individuel du cours STT-6230"
+subtitle: "Origine : portfolio GitHub individuel du cours STT-6230, semaine 6"
 ---
 
 ::: {.callout-note appearance="simple"}
 ## Trace reprise
-**Portfolio `portfolio-stt6230-…`, dossier `semaines/Semaine-XX/`** <!-- À COMPLÉTER : numéro et titre exacts -->
+**Portfolio `portfolio-stt6230-fkoua`, dossier `semaines/Semaine-06/`** : script
+`Script R/graphiques-ggplot2.R` et ses figures.
 
 Le portfolio est un dépôt **privé**. Cette page en présente donc une **version publique
-résumée**, sans republier le fichier original.
+résumée**, sans republier le fichier original. Les données utilisées (`quakes`) sont fournies
+avec R et peuvent être publiées.
 :::
 
 ## Contexte
 
 Dans le cours STT-6230, chaque étudiant tient un portfolio GitHub individuel pendant toute
-la session. Chaque semaine, il y ajoute une trace concrète (lecture, exercice ou activité),
-un fichier produit personnellement, une courte explication et une vérification.
-Le portfolio documente ainsi la progression semaine après semaine.
+la session. Chaque semaine, il y ajoute une trace concrète, un fichier produit
+personnellement, une courte explication et une vérification.
 
-La trace retenue ici vient de la semaine **[XX]**, consacrée à **[thème de la semaine]**.
-<!-- À COMPLÉTER. Suggestion : la figure produite et interprétée sans IA après le défi 1
-(module « Introduction aux graphiques en R »), ou le travail sur les jointures et les
-valeurs manquantes. -->
+La trace retenue ici vient de la semaine **6**, consacrée aux **graphiques avec `ggplot2`**.
+J'ai repris les données `quakes` (1 000 séismes près des îles Fidji) préparées la semaine
+précédente avec le système graphique de base de R, pour comparer les deux façons de faire.
 
 ## Ce qui a été produit
 
-- un script R : `semaines/Semaine-XX/[nom-du-script].R` <!-- À COMPLÉTER -->
-- un README qui explique la démarche, comment relancer le script et ce que j'ai retenu
-- [une figure, un tableau ou un court rapport Quarto] <!-- À COMPLÉTER -->
+- un script R, `semaines/Semaine-06/Script R/graphiques-ggplot2.R`, qui produit six figures :
+  - une grille de facettes région × magnitude ;
+  - la traduction d'un exemple `lattice` en `ggplot2` ;
+  - des boîtes à moustaches avec les observations superposées ;
+  - un nuage de points avec une droite de régression globale et une courbe loess par région ;
+  - un diagramme en bâtons de la production de fruits en 2016, en R de base ;
+- un README qui explique la démarche, comment relancer le script et ce que j'ai retenu.
+
+![Nombre de stations qui ont détecté chaque séisme, selon sa magnitude. Droite noire : régression sur tous les séismes ; courbes colorées : lissage loess par région.](figures/semaine-06-stations-magnitude.png){fig-alt="Nuage de points du nombre de stations selon la magnitude, avec une droite de régression noire et deux courbes loess, une pour la région Ouest et une pour la région Est."}
 
 ## Outils et méthodes
 
-- **R** dans un projet RStudio, avec des **chemins relatifs**
-- **`dplyr`** pour [sélectionner, filtrer, regrouper, joindre…] <!-- À COMPLÉTER -->
-- **`ggplot2`** pour [type de figure] <!-- À COMPLÉTER -->
+- **R** dans un projet RStudio, avec des **chemins relatifs** qui partent de la racine du projet
+- **`ggplot2`** : esthétiques dans `aes()`, couches `geom_point()`, `geom_boxplot()`,
+  `geom_jitter()`, `geom_smooth()`, facettes avec `facet_grid()` et `facet_wrap()`,
+  annotation avec `annotate()`, enregistrement avec `ggsave()`
 - **Git et GitHub** : commits avec des messages qui décrivent la progression
+
+## Ce que montre la figure
+
+- Le nombre de stations qui détectent un séisme augmente nettement avec sa magnitude.
+- La relation n'est pas tout à fait linéaire : les courbes loess montent plus vite que la
+  droite au-delà d'une magnitude d'environ 5.
+- Pour les fortes magnitudes, les séismes de la région Est sont détectés par plus de stations
+  que ceux de la région Ouest.
 
 ## Ce qui a été vérifié
 
-<!-- À COMPLÉTER : décrire 2 ou 3 vérifications réellement faites, par exemple : -->
-
-- [nombre de lignes avant et après le nettoyage, absence de doublons]
-- [traitement explicite des valeurs manquantes]
-- [le script se relance du début à la fin dans une session R vide]
+- L'écart-type des résidus de la régression, affiché sur la figure, est recalculé à partir du
+  modèle : il vaut 11,5.
+- Pour le diagramme en bâtons, un contrôle vérifie que le regroupement des petits items dans
+  « Autres » conserve le total de la production.
+- Le script se relance du début à la fin depuis la racine du projet, dans une session R vide,
+  et recrée les six figures.
 
 ## Ce que la réalisation démontre
 
-Cette trace montre que je sais organiser un petit projet R **propre et reproductible** :
-le code se relance, les choix sont expliqués dans un README et l'historique Git permet
-de suivre le travail.
+Cette trace montre que je sais construire un graphique couche par couche et choisir où placer
+une esthétique. Ma principale difficulté était la droite de régression : placée avec
+`colour = region` dans `ggplot()`, elle se dédoublait en une droite par région, parce que
+toutes les couches héritaient de la couleur. En déplaçant la couleur dans les seules couches
+concernées, j'ai obtenu une droite globale et une courbe par région.
 
 ## Limites et pistes d'amélioration
 
-- [limite réelle, p. ex. : le script n'est pas encore découpé en fonctions réutilisables] <!-- À COMPLÉTER -->
-- [piste, p. ex. : ajouter des vérifications automatiques avec `stopifnot()`]
+- Le seuil qui sépare les régions Ouest et Est (longitude 175) a été choisi à l'œil sur le
+  nuage des positions ; il resterait à le justifier par une source sur la géographie des Fidji.
+- Une question de la série (densités normales avec expressions mathématiques) n'a pas été traitée.
+- Les figures pourraient utiliser une palette adaptée aux daltoniens, par exemple
+  `scale_colour_viridis_d()`.

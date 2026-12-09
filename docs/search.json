@@ -39,14 +39,14 @@
     "href": "realisations.html#réalisations-commentées",
     "title": "Réalisations",
     "section": "Réalisations commentées",
-    "text": "Réalisations commentées\n\n\n\n1 · Trace du portfolio individuel\nOrigine : portfolio GitHub individuel (STT-6230)\nVersion publique résumée d’une trace du portfolio, qui reste un dépôt privé.\nLire la fiche →\n\n\n\n\n2 · Tutoriel sur l’ACP en R\nOrigine : projet d’équipe (STT-6230)\nUn tutoriel conçu en équipe pour apprendre à faire et à interpréter une analyse en composantes principales avec R.\nLire la fiche →"
+    "text": "Réalisations commentées\n\n\n\n1 · Trace du portfolio individuel\nOrigine : portfolio GitHub individuel (STT-6230)\nVersion publique résumée de la semaine 6 du portfolio (graphiques avec ggplot2 sur les séismes des îles Fidji). Le portfolio reste un dépôt privé.\nLire la fiche →\n\n\n\n\n2 · Tutoriel sur l’ACP en R\nOrigine : projet d’équipe (STT-6230)\nUn tutoriel conçu en équipe pour apprendre à faire et à interpréter une analyse en composantes principales avec R.\nLire la fiche →"
   },
   {
     "objectID": "realisations.html#autres-projets",
     "href": "realisations.html#autres-projets",
     "title": "Réalisations",
     "section": "Autres projets",
-    "text": "Autres projets\n\n\n\nTraitement automatique de la langue\nTravaux 1 et 2\nLire la fiche →\n\n\n\n\nAnalyse de données\nStage au HCP (modèle ARDL), plans d’expériences, détection d’objets (RDD2022)\nLire la fiche →"
+    "text": "Autres projets\n\n\n\nTraitement automatique de la langue\nCours IFT-7022 : modèles de langue et RAG\nLire la fiche →\n\n\n\n\nAnalyse de données\nStage au HCP (modèle ARDL), plans d’expériences, détection d’objets (RDD2022)\nLire la fiche →"
   },
   {
     "objectID": "realisations/projet-equipe-acp.html",
@@ -144,14 +144,14 @@
     "href": "cv.html",
     "title": "CV",
     "section": "",
-    "text": "Profil : étudiant à la maîtrise en statistique, formé en statistique et en économie appliquée. Intérêt pour l’analyse de données, la statistique officielle et l’analyse économique."
+    "text": "Profil : étudiant en statistique et en économie appliquée, inscrit en parallèle à une maîtrise à l’Université Laval et à un cycle d’ingénieur à l’INSEA. Intérêt pour l’analyse de données, la statistique officielle et l’analyse économique."
   },
   {
     "objectID": "cv.html#formation",
     "href": "cv.html#formation",
     "title": "CV",
     "section": "Formation",
-    "text": "Formation\n\n\n\n\n\n\n\n\nAnnées\nDiplôme\nÉtablissement\n\n\n\n\n2025 – 2027\nMaîtrise en statistique (en cours)\nUniversité Laval, Québec\n\n\n2023 – 2025\nCycle ingénieur en statistique et économie appliquée\nINSEA, Rabat, Maroc\n\n\n2021 – 2023\nLicence en mathématiques appliquées (DEUG obtenu)\n[Établissement, pays]"
+    "text": "Formation\n\n\n\n\n\n\n\n\nAnnées\nDiplôme\nÉtablissement\n\n\n\n\n2025 – 2027\nMaîtrise en statistique (en cours)\nUniversité Laval, Québec\n\n\n2023 – 2027\nCycle ingénieur en économie appliquée, statistique et big data (en cours)\nINSEA, Rabat, Maroc\n\n\n2021 – 2023\nLicence en mathématiques appliquées (DEUG obtenu)\n[Établissement, pays]"
   },
   {
     "objectID": "cv.html#expérience",
@@ -161,32 +161,39 @@
     "text": "Expérience\nStage de fin d’année · Haut-Commissariat au Plan, Maroc (2025)\nImpact de l’investissement sur la croissance économique du Maroc : comparaison internationale et modèle économétrique ARDL (EViews, Excel).\nStage d’observation · Institut National de la Statistique et de la Démographie, Burkina Faso (année à compléter)\nRevue de littérature sur la statistique officielle et sur les méthodes d’analyse de la pauvreté."
   },
   {
+    "objectID": "cv.html#engagement",
+    "href": "cv.html#engagement",
+    "title": "CV",
+    "section": "Engagement",
+    "text": "Engagement\nMembre du pôle Statistique & Stratégie d’entreprise · Dira Consulting"
+  },
+  {
     "objectID": "cv.html#compétences",
     "href": "cv.html#compétences",
     "title": "CV",
     "section": "Compétences",
-    "text": "Compétences\n\nStatistique : inférence, ACP, plans d’expériences, séries temporelles (ARDL)\nProgrammation : R (dplyr, ggplot2, Quarto), Python ([librairies]) \nOutils : Power BI, Excel, EViews, Git et GitHub\n\nLangues : français, anglais ([niveau])"
+    "text": "Compétences\n\nStatistique : inférence, ACP, plans d’expériences, séries temporelles (ARDL)\nApprentissage automatique : traitement automatique de la langue (LLM, RAG), détection d’objets\nProgrammation : R (dplyr, ggplot2, Quarto), Python (modèles de langue, RAG, Google Colab) \nOutils : Power BI, Excel, EViews, Git et GitHub\n\nLangues : français, anglais ([niveau])"
   },
   {
     "objectID": "index.html",
     "href": "index.html",
     "title": "Fahd Keneth Ouattara",
     "section": "",
-    "text": "Je suis étudiant à la maîtrise en statistique à l’Université Laval, après un cycle d’ingénieur en statistique et économie appliquée à l’INSEA (Rabat, Maroc). Je m’intéresse à l’analyse de données et à la statistique appliquée, et surtout aux analyses reproductibles : un code lisible, des rapports qui se régénèrent à partir des sources et un historique de travail suivi avec Git.\nCe site présente une sélection de travaux réalisés pendant la session d’automne 2026, principalement dans le cours STT-6230 – R pour scientifique."
+    "text": "Je suis étudiant à la maîtrise en statistique à l’Université Laval et, en parallèle, au cycle d’ingénieur en économie appliquée, statistique et big data de l’INSEA (Rabat, Maroc). Je m’intéresse à l’analyse de données et à la statistique appliquée, et surtout aux analyses reproductibles : un code lisible, des rapports qui se régénèrent à partir des sources et un historique de travail suivi avec Git.\nCe site présente une sélection de travaux réalisés pendant la session d’automne 2026, principalement dans les cours STT-6230 – Programmation pour la science des données et IFT-7022 – Traitement automatique de la langue naturelle."
   },
   {
     "objectID": "index.html#à-propos",
     "href": "index.html#à-propos",
     "title": "Fahd Keneth Ouattara",
     "section": "",
-    "text": "Je suis étudiant à la maîtrise en statistique à l’Université Laval, après un cycle d’ingénieur en statistique et économie appliquée à l’INSEA (Rabat, Maroc). Je m’intéresse à l’analyse de données et à la statistique appliquée, et surtout aux analyses reproductibles : un code lisible, des rapports qui se régénèrent à partir des sources et un historique de travail suivi avec Git.\nCe site présente une sélection de travaux réalisés pendant la session d’automne 2026, principalement dans le cours STT-6230 – R pour scientifique."
+    "text": "Je suis étudiant à la maîtrise en statistique à l’Université Laval et, en parallèle, au cycle d’ingénieur en économie appliquée, statistique et big data de l’INSEA (Rabat, Maroc). Je m’intéresse à l’analyse de données et à la statistique appliquée, et surtout aux analyses reproductibles : un code lisible, des rapports qui se régénèrent à partir des sources et un historique de travail suivi avec Git.\nCe site présente une sélection de travaux réalisés pendant la session d’automne 2026, principalement dans les cours STT-6230 – Programmation pour la science des données et IFT-7022 – Traitement automatique de la langue naturelle."
   },
   {
     "objectID": "index.html#en-bref",
     "href": "index.html#en-bref",
     "title": "Fahd Keneth Ouattara",
     "section": "En bref",
-    "text": "En bref\n\n\nStatistique\nRéduction de dimension (ACP), planification d’expériences, analyse exploratoire.\n\n\nProgrammation\nR (tidyverse : dplyr, ggplot2), Quarto, Git et GitHub.\n\n\nApprentissage automatique\nTraitement automatique de la langue, détection d’objets sur images."
+    "text": "En bref\n\n\nStatistique\nRéduction de dimension (ACP), planification d’expériences, analyse exploratoire.\n\n\nProgrammation\nR (tidyverse : dplyr, ggplot2), Quarto, Git et GitHub.\n\n\nApprentissage automatique\nModèles de langue (LLM) et RAG, détection d’objets sur images."
   },
   {
     "objectID": "index.html#réalisations-commentées",
@@ -207,91 +214,91 @@
     "href": "realisations/portfolio-individuel.html",
     "title": "Réalisation 1 · Trace du portfolio individuel",
     "section": "",
-    "text": "Trace reprise\n\n\n\nPortfolio portfolio-stt6230-…, dossier semaines/Semaine-XX/ \nLe portfolio est un dépôt privé. Cette page en présente donc une version publique résumée, sans republier le fichier original."
+    "text": "Trace reprise\n\n\n\nPortfolio portfolio-stt6230-fkoua, dossier semaines/Semaine-06/ : script Script R/graphiques-ggplot2.R et ses figures.\nLe portfolio est un dépôt privé. Cette page en présente donc une version publique résumée, sans republier le fichier original. Les données utilisées (quakes) sont fournies avec R et peuvent être publiées."
   },
   {
     "objectID": "realisations/portfolio-individuel.html#contexte",
     "href": "realisations/portfolio-individuel.html#contexte",
     "title": "Réalisation 1 · Trace du portfolio individuel",
     "section": "Contexte",
-    "text": "Contexte\nDans le cours STT-6230, chaque étudiant tient un portfolio GitHub individuel pendant toute la session. Chaque semaine, il y ajoute une trace concrète (lecture, exercice ou activité), un fichier produit personnellement, une courte explication et une vérification. Le portfolio documente ainsi la progression semaine après semaine.\nLa trace retenue ici vient de la semaine [XX], consacrée à [thème de la semaine]."
+    "text": "Contexte\nDans le cours STT-6230, chaque étudiant tient un portfolio GitHub individuel pendant toute la session. Chaque semaine, il y ajoute une trace concrète, un fichier produit personnellement, une courte explication et une vérification.\nLa trace retenue ici vient de la semaine 6, consacrée aux graphiques avec ggplot2. J’ai repris les données quakes (1 000 séismes près des îles Fidji) préparées la semaine précédente avec le système graphique de base de R, pour comparer les deux façons de faire."
   },
   {
     "objectID": "realisations/portfolio-individuel.html#ce-qui-a-été-produit",
     "href": "realisations/portfolio-individuel.html#ce-qui-a-été-produit",
     "title": "Réalisation 1 · Trace du portfolio individuel",
     "section": "Ce qui a été produit",
-    "text": "Ce qui a été produit\n\nun script R : semaines/Semaine-XX/[nom-du-script].R \nun README qui explique la démarche, comment relancer le script et ce que j’ai retenu\n[une figure, un tableau ou un court rapport Quarto]"
+    "text": "Ce qui a été produit\n\nun script R, semaines/Semaine-06/Script R/graphiques-ggplot2.R, qui produit six figures :\n\nune grille de facettes région × magnitude ;\nla traduction d’un exemple lattice en ggplot2 ;\ndes boîtes à moustaches avec les observations superposées ;\nun nuage de points avec une droite de régression globale et une courbe loess par région ;\nun diagramme en bâtons de la production de fruits en 2016, en R de base ;\n\nun README qui explique la démarche, comment relancer le script et ce que j’ai retenu.\n\n\n\n\nNombre de stations qui ont détecté chaque séisme, selon sa magnitude. Droite noire : régression sur tous les séismes ; courbes colorées : lissage loess par région."
   },
   {
     "objectID": "realisations/portfolio-individuel.html#outils-et-méthodes",
     "href": "realisations/portfolio-individuel.html#outils-et-méthodes",
     "title": "Réalisation 1 · Trace du portfolio individuel",
     "section": "Outils et méthodes",
-    "text": "Outils et méthodes\n\nR dans un projet RStudio, avec des chemins relatifs\ndplyr pour [sélectionner, filtrer, regrouper, joindre…] \nggplot2 pour [type de figure] \nGit et GitHub : commits avec des messages qui décrivent la progression"
+    "text": "Outils et méthodes\n\nR dans un projet RStudio, avec des chemins relatifs qui partent de la racine du projet\nggplot2 : esthétiques dans aes(), couches geom_point(), geom_boxplot(), geom_jitter(), geom_smooth(), facettes avec facet_grid() et facet_wrap(), annotation avec annotate(), enregistrement avec ggsave()\nGit et GitHub : commits avec des messages qui décrivent la progression"
+  },
+  {
+    "objectID": "realisations/portfolio-individuel.html#ce-que-montre-la-figure",
+    "href": "realisations/portfolio-individuel.html#ce-que-montre-la-figure",
+    "title": "Réalisation 1 · Trace du portfolio individuel",
+    "section": "Ce que montre la figure",
+    "text": "Ce que montre la figure\n\nLe nombre de stations qui détectent un séisme augmente nettement avec sa magnitude.\nLa relation n’est pas tout à fait linéaire : les courbes loess montent plus vite que la droite au-delà d’une magnitude d’environ 5.\nPour les fortes magnitudes, les séismes de la région Est sont détectés par plus de stations que ceux de la région Ouest."
   },
   {
     "objectID": "realisations/portfolio-individuel.html#ce-qui-a-été-vérifié",
     "href": "realisations/portfolio-individuel.html#ce-qui-a-été-vérifié",
     "title": "Réalisation 1 · Trace du portfolio individuel",
     "section": "Ce qui a été vérifié",
-    "text": "Ce qui a été vérifié\n\n\n[nombre de lignes avant et après le nettoyage, absence de doublons]\n[traitement explicite des valeurs manquantes]\n[le script se relance du début à la fin dans une session R vide]"
+    "text": "Ce qui a été vérifié\n\nL’écart-type des résidus de la régression, affiché sur la figure, est recalculé à partir du modèle : il vaut 11,5.\nPour le diagramme en bâtons, un contrôle vérifie que le regroupement des petits items dans « Autres » conserve le total de la production.\nLe script se relance du début à la fin depuis la racine du projet, dans une session R vide, et recrée les six figures."
   },
   {
     "objectID": "realisations/portfolio-individuel.html#ce-que-la-réalisation-démontre",
     "href": "realisations/portfolio-individuel.html#ce-que-la-réalisation-démontre",
     "title": "Réalisation 1 · Trace du portfolio individuel",
     "section": "Ce que la réalisation démontre",
-    "text": "Ce que la réalisation démontre\nCette trace montre que je sais organiser un petit projet R propre et reproductible : le code se relance, les choix sont expliqués dans un README et l’historique Git permet de suivre le travail."
+    "text": "Ce que la réalisation démontre\nCette trace montre que je sais construire un graphique couche par couche et choisir où placer une esthétique. Ma principale difficulté était la droite de régression : placée avec colour = region dans ggplot(), elle se dédoublait en une droite par région, parce que toutes les couches héritaient de la couleur. En déplaçant la couleur dans les seules couches concernées, j’ai obtenu une droite globale et une courbe par région."
   },
   {
     "objectID": "realisations/portfolio-individuel.html#limites-et-pistes-damélioration",
     "href": "realisations/portfolio-individuel.html#limites-et-pistes-damélioration",
     "title": "Réalisation 1 · Trace du portfolio individuel",
     "section": "Limites et pistes d’amélioration",
-    "text": "Limites et pistes d’amélioration\n\n[limite réelle, p. ex. : le script n’est pas encore découpé en fonctions réutilisables] \n[piste, p. ex. : ajouter des vérifications automatiques avec stopifnot()]"
+    "text": "Limites et pistes d’amélioration\n\nLe seuil qui sépare les régions Ouest et Est (longitude 175) a été choisi à l’œil sur le nuage des positions ; il resterait à le justifier par une source sur la géographie des Fidji.\nUne question de la série (densités normales avec expressions mathématiques) n’a pas été traitée.\nLes figures pourraient utiliser une palette adaptée aux daltoniens, par exemple scale_colour_viridis_d()."
   },
   {
     "objectID": "realisations/taln-travaux.html",
     "href": "realisations/taln-travaux.html",
-    "title": "Travaux 1 et 2 : traitement automatique de la langue naturelle",
+    "title": "Travaux pratiques en traitement automatique de la langue",
     "section": "",
-    "text": "Dans le cours [sigle et titre du cours], j’ai réalisé deux travaux pratiques en traitement automatique de la langue naturelle (TALN). Le TALN regroupe les méthodes qui permettent à un ordinateur d’analyser du texte : nettoyer, découper, représenter numériquement, puis classer ou modéliser."
+    "text": "Dans le cours IFT-7022 – Traitement automatique de la langue naturelle (TALN), j’ai réalisé des travaux pratiques en équipe sur les grands modèles de langue (LLM). Le TALN regroupe les méthodes qui permettent à un ordinateur de traiter du texte : le représenter, le comprendre et en générer.\nLes travaux ont été faits en Python, dans des notebooks Google Colab partagés par l’équipe."
   },
   {
     "objectID": "realisations/taln-travaux.html#contexte",
     "href": "realisations/taln-travaux.html#contexte",
-    "title": "Travaux 1 et 2 : traitement automatique de la langue naturelle",
+    "title": "Travaux pratiques en traitement automatique de la langue",
     "section": "",
-    "text": "Dans le cours [sigle et titre du cours], j’ai réalisé deux travaux pratiques en traitement automatique de la langue naturelle (TALN). Le TALN regroupe les méthodes qui permettent à un ordinateur d’analyser du texte : nettoyer, découper, représenter numériquement, puis classer ou modéliser."
+    "text": "Dans le cours IFT-7022 – Traitement automatique de la langue naturelle (TALN), j’ai réalisé des travaux pratiques en équipe sur les grands modèles de langue (LLM). Le TALN regroupe les méthodes qui permettent à un ordinateur de traiter du texte : le représenter, le comprendre et en générer.\nLes travaux ont été faits en Python, dans des notebooks Google Colab partagés par l’équipe."
   },
   {
-    "objectID": "realisations/taln-travaux.html#travail-1-titre",
-    "href": "realisations/taln-travaux.html#travail-1-titre",
-    "title": "Travaux 1 et 2 : traitement automatique de la langue naturelle",
-    "section": "Travail 1 : [titre]",
-    "text": "Travail 1 : [titre]\nObjectif : [ce que le travail demandait, p. ex. prétraitement et analyse exploratoire d’un corpus]\nDonnées : [corpus utilisé, taille, langue]\nDémarche :\n\n[Prétraitement : tokenisation, minuscules, retrait des mots vides, lemmatisation…]\n[Représentation : sac de mots, TF-IDF, plongements…]\n[Analyse ou modèle appliqué]\n\nCe qui a été remis : [rapport, notebook, code, résultats]\nRésultat principal : [chiffre clé ou conclusion]"
+    "objectID": "realisations/taln-travaux.html#tp2-entraîner-un-modèle-de-langue",
+    "href": "realisations/taln-travaux.html#tp2-entraîner-un-modèle-de-langue",
+    "title": "Travaux pratiques en traitement automatique de la langue",
+    "section": "TP2 : entraîner un modèle de langue",
+    "text": "TP2 : entraîner un modèle de langue\nObjectif : préparer des données textuelles et entraîner un modèle de langue, puis évaluer ce qu’il produit.\nCe que j’en retiens : la qualité du modèle dépend autant de la préparation des données que du modèle lui-même."
   },
   {
-    "objectID": "realisations/taln-travaux.html#travail-2-titre",
-    "href": "realisations/taln-travaux.html#travail-2-titre",
-    "title": "Travaux 1 et 2 : traitement automatique de la langue naturelle",
-    "section": "Travail 2 : [titre]",
-    "text": "Travail 2 : [titre]\nObjectif : [ce que le travail demandait, p. ex. classification de textes]\nDonnées : [corpus utilisé]\nDémarche :\n\n[Étape 1]\n[Étape 2]\n[Évaluation : métriques utilisées, comparaison de modèles]\n\nCe qui a été remis : [rapport, notebook, code, résultats]\nRésultat principal : [chiffre clé ou conclusion]"
-  },
-  {
-    "objectID": "realisations/taln-travaux.html#ce-que-jen-retiens",
-    "href": "realisations/taln-travaux.html#ce-que-jen-retiens",
-    "title": "Travaux 1 et 2 : traitement automatique de la langue naturelle",
-    "section": "Ce que j’en retiens",
-    "text": "Ce que j’en retiens\n[Une ou deux phrases sur ce que ces travaux t’ont appris.]"
+    "objectID": "realisations/taln-travaux.html#tp3-comparer-une-approche-rag-et-une-approche-sans-rag",
+    "href": "realisations/taln-travaux.html#tp3-comparer-une-approche-rag-et-une-approche-sans-rag",
+    "title": "Travaux pratiques en traitement automatique de la langue",
+    "section": "TP3 : comparer une approche RAG et une approche sans RAG",
+    "text": "TP3 : comparer une approche RAG et une approche sans RAG\nObjectif : comparer les réponses d’un modèle de langue avec et sans génération augmentée par la recherche (RAG, Retrieval-Augmented Generation). Avec le RAG, le modèle cherche d’abord des passages pertinents dans un ensemble de documents, puis s’appuie sur eux pour répondre.\nCe qui est évalué : la justesse et la pertinence des réponses dans les deux configurations.\nTravail en cours, remise prévue le 6 décembre 2026."
   },
   {
     "objectID": "realisations/taln-travaux.html#outils",
     "href": "realisations/taln-travaux.html#outils",
-    "title": "Travaux 1 et 2 : traitement automatique de la langue naturelle",
+    "title": "Travaux pratiques en traitement automatique de la langue",
     "section": "Outils",
-    "text": "Outils\n[Langage et bibliothèques utilisés, p. ex. Python (NLTK, spaCy, scikit-learn) ou R (tidytext, quanteda)]"
+    "text": "Outils\nPython, Google Colab, bibliothèques de traitement de la langue et de modèles de langue."
   },
   {
     "objectID": "references.html",

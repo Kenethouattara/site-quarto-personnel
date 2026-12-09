@@ -286,7 +286,7 @@ ul.task-list li input[type="checkbox"] {
         <li class="dropdown-header">Autres projets</li>
         <li>
     <a class="dropdown-item" href="../realisations/taln-travaux.html">
- <span class="dropdown-text">Traitement automatique de la langue</span></a>
+ <span class="dropdown-text">Traitement automatique de la langue (IFT-7022)</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../realisations/analyse-donnees.html">
@@ -329,6 +329,7 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#contexte" id="toc-contexte" class="nav-link active" data-scroll-target="#contexte">Contexte</a></li>
   <li><a href="#ce-qui-a-été-produit" id="toc-ce-qui-a-été-produit" class="nav-link" data-scroll-target="#ce-qui-a-été-produit">Ce qui a été produit</a></li>
   <li><a href="#outils-et-méthodes" id="toc-outils-et-méthodes" class="nav-link" data-scroll-target="#outils-et-méthodes">Outils et méthodes</a></li>
+  <li><a href="#ce-que-montre-la-figure" id="toc-ce-que-montre-la-figure" class="nav-link" data-scroll-target="#ce-que-montre-la-figure">Ce que montre la figure</a></li>
   <li><a href="#ce-qui-a-été-vérifié" id="toc-ce-qui-a-été-vérifié" class="nav-link" data-scroll-target="#ce-qui-a-été-vérifié">Ce qui a été vérifié</a></li>
   <li><a href="#ce-que-la-réalisation-démontre" id="toc-ce-que-la-réalisation-démontre" class="nav-link" data-scroll-target="#ce-que-la-réalisation-démontre">Ce que la réalisation démontre</a></li>
   <li><a href="#limites-et-pistes-damélioration" id="toc-limites-et-pistes-damélioration" class="nav-link" data-scroll-target="#limites-et-pistes-damélioration">Limites et pistes d’amélioration</a></li>
@@ -342,7 +343,7 @@ ul.task-list li input[type="checkbox"] {
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <h1 class="title">Réalisation 1 · Trace du portfolio individuel</h1>
-<p class="subtitle lead">Origine : portfolio GitHub individuel du cours STT-6230</p>
+<p class="subtitle lead">Origine : portfolio GitHub individuel du cours STT-6230, semaine 6</p>
 </div>
 
 
@@ -369,52 +370,69 @@ Trace reprise
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p><strong>Portfolio <code>portfolio-stt6230-…</code>, dossier <code>semaines/Semaine-XX/</code></strong> <!-- À COMPLÉTER : numéro et titre exacts --></p>
-<p>Le portfolio est un dépôt <strong>privé</strong>. Cette page en présente donc une <strong>version publique résumée</strong>, sans republier le fichier original.</p>
+<p><strong>Portfolio <code>portfolio-stt6230-fkoua</code>, dossier <code>semaines/Semaine-06/</code></strong> : script <code>Script R/graphiques-ggplot2.R</code> et ses figures.</p>
+<p>Le portfolio est un dépôt <strong>privé</strong>. Cette page en présente donc une <strong>version publique résumée</strong>, sans republier le fichier original. Les données utilisées (<code>quakes</code>) sont fournies avec R et peuvent être publiées.</p>
 </div>
 </div>
 <section id="contexte" class="level2">
 <h2 class="anchored" data-anchor-id="contexte">Contexte</h2>
-<p>Dans le cours STT-6230, chaque étudiant tient un portfolio GitHub individuel pendant toute la session. Chaque semaine, il y ajoute une trace concrète (lecture, exercice ou activité), un fichier produit personnellement, une courte explication et une vérification. Le portfolio documente ainsi la progression semaine après semaine.</p>
-<p>La trace retenue ici vient de la semaine <strong>[XX]</strong>, consacrée à <strong>[thème de la semaine]</strong>. <!-- À COMPLÉTER. Suggestion : la figure produite et interprétée sans IA après le défi 1
-(module « Introduction aux graphiques en R »), ou le travail sur les jointures et les
-valeurs manquantes. --></p>
+<p>Dans le cours STT-6230, chaque étudiant tient un portfolio GitHub individuel pendant toute la session. Chaque semaine, il y ajoute une trace concrète, un fichier produit personnellement, une courte explication et une vérification.</p>
+<p>La trace retenue ici vient de la semaine <strong>6</strong>, consacrée aux <strong>graphiques avec <code>ggplot2</code></strong>. J’ai repris les données <code>quakes</code> (1 000 séismes près des îles Fidji) préparées la semaine précédente avec le système graphique de base de R, pour comparer les deux façons de faire.</p>
 </section>
 <section id="ce-qui-a-été-produit" class="level2">
 <h2 class="anchored" data-anchor-id="ce-qui-a-été-produit">Ce qui a été produit</h2>
 <ul>
-<li>un script R : <code>semaines/Semaine-XX/[nom-du-script].R</code> <!-- À COMPLÉTER --></li>
-<li>un README qui explique la démarche, comment relancer le script et ce que j’ai retenu</li>
-<li>[une figure, un tableau ou un court rapport Quarto] <!-- À COMPLÉTER --></li>
+<li>un script R, <code>semaines/Semaine-06/Script R/graphiques-ggplot2.R</code>, qui produit six figures :
+<ul>
+<li>une grille de facettes région × magnitude ;</li>
+<li>la traduction d’un exemple <code>lattice</code> en <code>ggplot2</code> ;</li>
+<li>des boîtes à moustaches avec les observations superposées ;</li>
+<li>un nuage de points avec une droite de régression globale et une courbe loess par région ;</li>
+<li>un diagramme en bâtons de la production de fruits en 2016, en R de base ;</li>
+</ul></li>
+<li>un README qui explique la démarche, comment relancer le script et ce que j’ai retenu.</li>
 </ul>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/semaine-06-stations-magnitude.png" class="img-fluid figure-img" alt="Nuage de points du nombre de stations selon la magnitude, avec une droite de régression noire et deux courbes loess, une pour la région Ouest et une pour la région Est."></p>
+<figcaption>Nombre de stations qui ont détecté chaque séisme, selon sa magnitude. Droite noire : régression sur tous les séismes ; courbes colorées : lissage loess par région.</figcaption>
+</figure>
+</div>
 </section>
 <section id="outils-et-méthodes" class="level2">
 <h2 class="anchored" data-anchor-id="outils-et-méthodes">Outils et méthodes</h2>
 <ul>
-<li><strong>R</strong> dans un projet RStudio, avec des <strong>chemins relatifs</strong></li>
-<li><strong><code>dplyr</code></strong> pour [sélectionner, filtrer, regrouper, joindre…] <!-- À COMPLÉTER --></li>
-<li><strong><code>ggplot2</code></strong> pour [type de figure] <!-- À COMPLÉTER --></li>
+<li><strong>R</strong> dans un projet RStudio, avec des <strong>chemins relatifs</strong> qui partent de la racine du projet</li>
+<li><strong><code>ggplot2</code></strong> : esthétiques dans <code>aes()</code>, couches <code>geom_point()</code>, <code>geom_boxplot()</code>, <code>geom_jitter()</code>, <code>geom_smooth()</code>, facettes avec <code>facet_grid()</code> et <code>facet_wrap()</code>, annotation avec <code>annotate()</code>, enregistrement avec <code>ggsave()</code></li>
 <li><strong>Git et GitHub</strong> : commits avec des messages qui décrivent la progression</li>
+</ul>
+</section>
+<section id="ce-que-montre-la-figure" class="level2">
+<h2 class="anchored" data-anchor-id="ce-que-montre-la-figure">Ce que montre la figure</h2>
+<ul>
+<li>Le nombre de stations qui détectent un séisme augmente nettement avec sa magnitude.</li>
+<li>La relation n’est pas tout à fait linéaire : les courbes loess montent plus vite que la droite au-delà d’une magnitude d’environ 5.</li>
+<li>Pour les fortes magnitudes, les séismes de la région Est sont détectés par plus de stations que ceux de la région Ouest.</li>
 </ul>
 </section>
 <section id="ce-qui-a-été-vérifié" class="level2">
 <h2 class="anchored" data-anchor-id="ce-qui-a-été-vérifié">Ce qui a été vérifié</h2>
-<!-- À COMPLÉTER : décrire 2 ou 3 vérifications réellement faites, par exemple : -->
 <ul>
-<li>[nombre de lignes avant et après le nettoyage, absence de doublons]</li>
-<li>[traitement explicite des valeurs manquantes]</li>
-<li>[le script se relance du début à la fin dans une session R vide]</li>
+<li>L’écart-type des résidus de la régression, affiché sur la figure, est recalculé à partir du modèle : il vaut 11,5.</li>
+<li>Pour le diagramme en bâtons, un contrôle vérifie que le regroupement des petits items dans « Autres » conserve le total de la production.</li>
+<li>Le script se relance du début à la fin depuis la racine du projet, dans une session R vide, et recrée les six figures.</li>
 </ul>
 </section>
 <section id="ce-que-la-réalisation-démontre" class="level2">
 <h2 class="anchored" data-anchor-id="ce-que-la-réalisation-démontre">Ce que la réalisation démontre</h2>
-<p>Cette trace montre que je sais organiser un petit projet R <strong>propre et reproductible</strong> : le code se relance, les choix sont expliqués dans un README et l’historique Git permet de suivre le travail.</p>
+<p>Cette trace montre que je sais construire un graphique couche par couche et choisir où placer une esthétique. Ma principale difficulté était la droite de régression : placée avec <code>colour = region</code> dans <code>ggplot()</code>, elle se dédoublait en une droite par région, parce que toutes les couches héritaient de la couleur. En déplaçant la couleur dans les seules couches concernées, j’ai obtenu une droite globale et une courbe par région.</p>
 </section>
 <section id="limites-et-pistes-damélioration" class="level2">
 <h2 class="anchored" data-anchor-id="limites-et-pistes-damélioration">Limites et pistes d’amélioration</h2>
 <ul>
-<li>[limite réelle, p.&nbsp;ex. : le script n’est pas encore découpé en fonctions réutilisables] <!-- À COMPLÉTER --></li>
-<li>[piste, p.&nbsp;ex. : ajouter des vérifications automatiques avec <code>stopifnot()</code>]</li>
+<li>Le seuil qui sépare les régions Ouest et Est (longitude 175) a été choisi à l’œil sur le nuage des positions ; il resterait à le justifier par une source sur la géographie des Fidji.</li>
+<li>Une question de la série (densités normales avec expressions mathématiques) n’a pas été traitée.</li>
+<li>Les figures pourraient utiliser une palette adaptée aux daltoniens, par exemple <code>scale_colour_viridis_d()</code>.</li>
 </ul>
 
 

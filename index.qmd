@@ -16,14 +16,16 @@ about:
 
 ## À propos
 
-Je suis étudiant à la maîtrise en statistique à l'Université Laval, après un cycle
-d'ingénieur en statistique et économie appliquée à l'INSEA (Rabat, Maroc). Je m'intéresse à
+Je suis étudiant à la maîtrise en statistique à l'Université Laval et, en parallèle, au cycle
+d'ingénieur en économie appliquée, statistique et big data de l'INSEA (Rabat, Maroc).
+Je m'intéresse à
 l'**analyse de données** et à la **statistique appliquée**, et surtout aux analyses
 **reproductibles** : un code lisible, des rapports qui se régénèrent à partir des sources
 et un historique de travail suivi avec Git.
 
 Ce site présente une sélection de travaux réalisés pendant la session d'automne 2026,
-principalement dans le cours **STT-6230 – R pour scientifique**.
+principalement dans les cours **STT-6230 – Programmation pour la science des données** et
+**IFT-7022 – Traitement automatique de la langue naturelle**.
 
 ## En bref
 
@@ -41,7 +43,7 @@ R (tidyverse : `dplyr`, `ggplot2`), Quarto, Git et GitHub.
 
 ::: {.g-col-12 .g-col-md-4}
 ### Apprentissage automatique
-Traitement automatique de la langue, détection d'objets sur images.
+Modèles de langue (LLM) et RAG, détection d'objets sur images.
 :::
 
 :::

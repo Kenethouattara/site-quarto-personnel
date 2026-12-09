@@ -1,54 +1,46 @@
 ---
-title: "Travaux 1 et 2 : traitement automatique de la langue naturelle"
-subtitle: "Autre projet · travaux pratiques de cours"
+title: "Travaux pratiques en traitement automatique de la langue"
+subtitle: "Autre projet · cours IFT-7022, Université Laval, automne 2026"
 ---
-
-<!-- Cette page sert de gabarit : les crochets [ ] sont à remplacer par le contenu réel
-de tes travaux avant la publication. -->
 
 ## Contexte
 
-Dans le cours **[sigle et titre du cours]**, j'ai réalisé deux travaux pratiques en
-**traitement automatique de la langue naturelle (TALN)**. Le TALN regroupe les méthodes qui
-permettent à un ordinateur d'analyser du texte : nettoyer, découper, représenter
-numériquement, puis classer ou modéliser.
+Dans le cours **IFT-7022 – Traitement automatique de la langue naturelle (TALN)**, j'ai
+réalisé des travaux pratiques en équipe sur les **grands modèles de langue (LLM)**.
+Le TALN regroupe les méthodes qui permettent à un ordinateur de traiter du texte :
+le représenter, le comprendre et en générer.
 
-## Travail 1 : [titre]
+Les travaux ont été faits en Python, dans des notebooks **Google Colab** partagés
+par l'équipe.
 
-**Objectif** : [ce que le travail demandait, p. ex. prétraitement et analyse exploratoire d'un corpus]
+## TP2 : entraîner un modèle de langue
 
-**Données** : [corpus utilisé, taille, langue]
+**Objectif** : préparer des données textuelles et entraîner un modèle de langue,
+puis évaluer ce qu'il produit.
 
-**Démarche** :
+**Ce que j'en retiens** : la qualité du modèle dépend autant de la préparation des
+données que du modèle lui-même. <!-- À RELIRE : reformuler avec tes mots -->
 
-1. [Prétraitement : tokenisation, minuscules, retrait des mots vides, lemmatisation…]
-2. [Représentation : sac de mots, TF-IDF, plongements…]
-3. [Analyse ou modèle appliqué]
 
-**Ce qui a été remis** : [rapport, notebook, code, résultats]
+<!-- À COMPLÉTER : données utilisées, modèle de départ, ce qui a été remis
+(notebook, rapport) et un résultat clé. -->
 
-**Résultat principal** : [chiffre clé ou conclusion]
+## TP3 : comparer une approche RAG et une approche sans RAG
 
-## Travail 2 : [titre]
+**Objectif** : comparer les réponses d'un modèle de langue **avec** et **sans**
+génération augmentée par la recherche (RAG, *Retrieval-Augmented Generation*).
+Avec le RAG, le modèle cherche d'abord des passages pertinents dans un ensemble de
+documents, puis s'appuie sur eux pour répondre.
 
-**Objectif** : [ce que le travail demandait, p. ex. classification de textes]
+**Ce qui est évalué** : la justesse et la pertinence des réponses dans les deux
+configurations.
 
-**Données** : [corpus utilisé]
+*Travail en cours, remise prévue le 6 décembre 2026.*
 
-**Démarche** :
-
-1. [Étape 1]
-2. [Étape 2]
-3. [Évaluation : métriques utilisées, comparaison de modèles]
-
-**Ce qui a été remis** : [rapport, notebook, code, résultats]
-
-**Résultat principal** : [chiffre clé ou conclusion]
-
-## Ce que j'en retiens
-
-[Une ou deux phrases sur ce que ces travaux t'ont appris.]
+<!-- À COMPLÉTER après la remise : documents utilisés, mesure de comparaison
+et conclusion principale. -->
 
 ## Outils
 
-[Langage et bibliothèques utilisés, p. ex. Python (NLTK, spaCy, scikit-learn) ou R (tidytext, quanteda)]
+Python, Google Colab, bibliothèques de traitement de la langue et de modèles de langue.
+<!-- À COMPLÉTER : nommer les bibliothèques utilisées (p. ex. Hugging Face Transformers). -->

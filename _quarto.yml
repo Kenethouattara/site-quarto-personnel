@@ -27,7 +27,7 @@ website:
           - text: "---"
           - text: "Autres projets"
           - href: realisations/taln-travaux.qmd
-            text: "Traitement automatique de la langue"
+            text: "Traitement automatique de la langue (IFT-7022)"
           - href: realisations/analyse-donnees.qmd
             text: "Analyse de données"
       - href: reflexion.qmd

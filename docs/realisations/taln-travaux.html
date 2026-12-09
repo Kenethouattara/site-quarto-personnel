@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Travaux 1 et 2 : traitement automatique de la langue naturelle – Fahd Keneth Ouattara</title>
+<title>Travaux pratiques en traitement automatique de la langue – Fahd Keneth Ouattara</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -286,7 +286,7 @@ ul.task-list li input[type="checkbox"] {
         <li class="dropdown-header">Autres projets</li>
         <li>
     <a class="dropdown-item" href="../realisations/taln-travaux.html">
- <span class="dropdown-text">Traitement automatique de la langue</span></a>
+ <span class="dropdown-text">Traitement automatique de la langue (IFT-7022)</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../realisations/analyse-donnees.html">
@@ -327,9 +327,8 @@ ul.task-list li input[type="checkbox"] {
    
   <ul>
   <li><a href="#contexte" id="toc-contexte" class="nav-link active" data-scroll-target="#contexte">Contexte</a></li>
-  <li><a href="#travail-1-titre" id="toc-travail-1-titre" class="nav-link" data-scroll-target="#travail-1-titre">Travail 1 : [titre]</a></li>
-  <li><a href="#travail-2-titre" id="toc-travail-2-titre" class="nav-link" data-scroll-target="#travail-2-titre">Travail 2 : [titre]</a></li>
-  <li><a href="#ce-que-jen-retiens" id="toc-ce-que-jen-retiens" class="nav-link" data-scroll-target="#ce-que-jen-retiens">Ce que j’en retiens</a></li>
+  <li><a href="#tp2-entraîner-un-modèle-de-langue" id="toc-tp2-entraîner-un-modèle-de-langue" class="nav-link" data-scroll-target="#tp2-entraîner-un-modèle-de-langue">TP2 : entraîner un modèle de langue</a></li>
+  <li><a href="#tp3-comparer-une-approche-rag-et-une-approche-sans-rag" id="toc-tp3-comparer-une-approche-rag-et-une-approche-sans-rag" class="nav-link" data-scroll-target="#tp3-comparer-une-approche-rag-et-une-approche-sans-rag">TP3 : comparer une approche RAG et une approche sans RAG</a></li>
   <li><a href="#outils" id="toc-outils" class="nav-link" data-scroll-target="#outils">Outils</a></li>
   </ul>
 </nav>
@@ -340,8 +339,8 @@ ul.task-list li input[type="checkbox"] {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Travaux 1 et 2 : traitement automatique de la langue naturelle</h1>
-<p class="subtitle lead">Autre projet · travaux pratiques de cours</p>
+<h1 class="title">Travaux pratiques en traitement automatique de la langue</h1>
+<p class="subtitle lead">Autre projet · cours IFT-7022, Université Laval, automne 2026</p>
 </div>
 
 
@@ -358,45 +357,29 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<!-- Cette page sert de gabarit : les crochets [ ] sont à remplacer par le contenu réel
-de tes travaux avant la publication. -->
 <section id="contexte" class="level2">
 <h2 class="anchored" data-anchor-id="contexte">Contexte</h2>
-<p>Dans le cours <strong>[sigle et titre du cours]</strong>, j’ai réalisé deux travaux pratiques en <strong>traitement automatique de la langue naturelle (TALN)</strong>. Le TALN regroupe les méthodes qui permettent à un ordinateur d’analyser du texte : nettoyer, découper, représenter numériquement, puis classer ou modéliser.</p>
+<p>Dans le cours <strong>IFT-7022 – Traitement automatique de la langue naturelle (TALN)</strong>, j’ai réalisé des travaux pratiques en équipe sur les <strong>grands modèles de langue (LLM)</strong>. Le TALN regroupe les méthodes qui permettent à un ordinateur de traiter du texte : le représenter, le comprendre et en générer.</p>
+<p>Les travaux ont été faits en Python, dans des notebooks <strong>Google Colab</strong> partagés par l’équipe.</p>
 </section>
-<section id="travail-1-titre" class="level2">
-<h2 class="anchored" data-anchor-id="travail-1-titre">Travail 1 : [titre]</h2>
-<p><strong>Objectif</strong> : [ce que le travail demandait, p.&nbsp;ex. prétraitement et analyse exploratoire d’un corpus]</p>
-<p><strong>Données</strong> : [corpus utilisé, taille, langue]</p>
-<p><strong>Démarche</strong> :</p>
-<ol type="1">
-<li>[Prétraitement : tokenisation, minuscules, retrait des mots vides, lemmatisation…]</li>
-<li>[Représentation : sac de mots, TF-IDF, plongements…]</li>
-<li>[Analyse ou modèle appliqué]</li>
-</ol>
-<p><strong>Ce qui a été remis</strong> : [rapport, notebook, code, résultats]</p>
-<p><strong>Résultat principal</strong> : [chiffre clé ou conclusion]</p>
+<section id="tp2-entraîner-un-modèle-de-langue" class="level2">
+<h2 class="anchored" data-anchor-id="tp2-entraîner-un-modèle-de-langue">TP2 : entraîner un modèle de langue</h2>
+<p><strong>Objectif</strong> : préparer des données textuelles et entraîner un modèle de langue, puis évaluer ce qu’il produit.</p>
+<p><strong>Ce que j’en retiens</strong> : la qualité du modèle dépend autant de la préparation des données que du modèle lui-même. <!-- À RELIRE : reformuler avec tes mots --></p>
+<!-- À COMPLÉTER : données utilisées, modèle de départ, ce qui a été remis
+(notebook, rapport) et un résultat clé. -->
 </section>
-<section id="travail-2-titre" class="level2">
-<h2 class="anchored" data-anchor-id="travail-2-titre">Travail 2 : [titre]</h2>
-<p><strong>Objectif</strong> : [ce que le travail demandait, p.&nbsp;ex. classification de textes]</p>
-<p><strong>Données</strong> : [corpus utilisé]</p>
-<p><strong>Démarche</strong> :</p>
-<ol type="1">
-<li>[Étape 1]</li>
-<li>[Étape 2]</li>
-<li>[Évaluation : métriques utilisées, comparaison de modèles]</li>
-</ol>
-<p><strong>Ce qui a été remis</strong> : [rapport, notebook, code, résultats]</p>
-<p><strong>Résultat principal</strong> : [chiffre clé ou conclusion]</p>
-</section>
-<section id="ce-que-jen-retiens" class="level2">
-<h2 class="anchored" data-anchor-id="ce-que-jen-retiens">Ce que j’en retiens</h2>
-<p>[Une ou deux phrases sur ce que ces travaux t’ont appris.]</p>
+<section id="tp3-comparer-une-approche-rag-et-une-approche-sans-rag" class="level2">
+<h2 class="anchored" data-anchor-id="tp3-comparer-une-approche-rag-et-une-approche-sans-rag">TP3 : comparer une approche RAG et une approche sans RAG</h2>
+<p><strong>Objectif</strong> : comparer les réponses d’un modèle de langue <strong>avec</strong> et <strong>sans</strong> génération augmentée par la recherche (RAG, <em>Retrieval-Augmented Generation</em>). Avec le RAG, le modèle cherche d’abord des passages pertinents dans un ensemble de documents, puis s’appuie sur eux pour répondre.</p>
+<p><strong>Ce qui est évalué</strong> : la justesse et la pertinence des réponses dans les deux configurations.</p>
+<p><em>Travail en cours, remise prévue le 6 décembre 2026.</em></p>
+<!-- À COMPLÉTER après la remise : documents utilisés, mesure de comparaison
+et conclusion principale. -->
 </section>
 <section id="outils" class="level2">
 <h2 class="anchored" data-anchor-id="outils">Outils</h2>
-<p>[Langage et bibliothèques utilisés, p.&nbsp;ex. Python (NLTK, spaCy, scikit-learn) ou R (tidytext, quanteda)]</p>
+<p>Python, Google Colab, bibliothèques de traitement de la langue et de modèles de langue. <!-- À COMPLÉTER : nommer les bibliothèques utilisées (p. ex. Hugging Face Transformers). --></p>
 
 
 </section>
