@@ -1,0 +1,79 @@
+---
+title: "Investissement et croissance au Maroc"
+subtitle: "Stage de fin d'année au Haut-Commissariat au Plan (HCP), Rabat, juin à octobre 2025"
+description: "Comparaison internationale de l'investissement du Maroc (ICOR) et modèle ARDL sur 1970-2023 : +1 % d'investissement, environ +0,4 % de PIB à long terme."
+categories: [Stage, Économétrie, EViews]
+image: ../images/thumbnails/hcp.svg
+image-alt: "Barres et courbe de croissance"
+---
+
+[← Retour aux projets](../index.qmd#projets){.retour-projets}
+
+## Contexte
+
+J'ai fait mon stage de fin d'année de l'INSEA en binôme au Haut-Commissariat au Plan, l'institution
+chargée de la statistique officielle et de la planification au Maroc.
+
+## La question que nous avons étudiée
+
+Quel est l'effet de l'**investissement** sur la **croissance économique du Maroc**, et
+l'investissement y est-il efficace par rapport à d'autres pays ?
+
+## Démarche
+
+1. **Comparaison internationale (Excel)** : nous avons comparé la part de l'investissement (FBCF) dans le PIB et
+   **ICOR** (*Incremental Capital Output Ratio*, le capital nécessaire pour produire un point
+   de croissance) du Maroc à celles de pays à revenu intermédiaire (Tunisie, Sénégal,
+   Inde, Bénin, Égypte…) et à la Chine, la Serbie et l'Afrique du Sud, sur trois périodes
+   (2000-2009, 2010-2019, 2010-2023).
+2. **Modèle ARDL (EViews 12)** : nous avons utilisé les données annuelles de la Banque mondiale, 1970-2023
+   (54 observations), en logarithmes : PIB, FBCF et valeur ajoutée agricole.
+   - tests ADF : PIB et valeur ajoutée agricole I(1), FBCF I(0), donc aucune série I(2) ;
+   - nous avons choisi les retards par l'AIC (au plus 2 retards, tous les coefficients significatifs) ;
+   - **test aux bornes de Pesaran** (F = 7,11, au-dessus de la borne supérieure à 5 %) :
+     il existe une relation de long terme ;
+   - nous avons estimé un modèle à correction d'erreur pour la dynamique de court terme ;
+   - diagnostics : pas d'hétéroscédasticité (ARCH), pas d'autocorrélation
+     (Breusch-Godfrey), résidus normaux (Jarque-Bera, p = 0,86), coefficients stables (CUSUM).
+
+## Résultats
+
+**Comparaison** : nous trouvons que de 2010 à 2023, le Maroc investit 27,5 % de son PIB pour une croissance
+moyenne de 2,9 %. C'est une position médiane : mieux que la Tunisie ou la Serbie, mais loin
+de la Chine, du Sénégal ou du Vietnam. Son ICOR moyen passe de 12,5 (2010-2019) à 11,8
+(2010-2023), signe d'un léger gain d'efficacité. Le bâtiment et les travaux publics
+représentent près de la moitié de l'investissement.
+
+**Relation de long terme** :
+
+$$\text{LPIB} = 0{,}398\,\text{LFBCF} + 0{,}395\,\text{LVA agricole}$$
+
+Une hausse de 1 % de l'investissement est associée à une hausse d'environ **0,4 % du PIB**
+à long terme. La valeur ajoutée agricole a un effet du même ordre.
+
+**Court terme** : l'effet immédiat de l'investissement est de 0,37 %, puis il s'atténue
+l'année suivante (−0,20). Le terme de correction d'erreur vaut **−0,455** : environ 45 % d'un
+écart à l'équilibre est corrigé chaque année, soit un retour à l'équilibre en un peu plus de
+deux ans.
+
+## Ce que je retiens
+
+- Le test aux bornes permet d'étudier la cointégration avec des séries I(0) et I(1)
+  mélangées, ce qui était notre cas.
+- Un bon ajustement (R² = 0,99 sur des séries en niveau) ne suffit pas : ce sont les
+  diagnostics des résidus et la stabilité qui rendent le modèle crédible.
+- Limites : un modèle à deux variables explicatives ne capte pas tout (capital humain,
+  IDE, chocs climatiques) et la relation n'est pas causale au sens strict.
+
+## Ce que j'ai remis
+
+Nous avons rédigé le rapport de stage en binôme et nous l'avons soutenu devant un jury de l'INSEA.
+
+## Outils
+
+EViews 12, Excel, données de la Banque mondiale.
+
+## Confidentialité
+
+Je ne republie pas ici les données internes du HCP (investissement par secteur). Les
+chiffres du modèle viennent des données publiques de la Banque mondiale.

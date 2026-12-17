@@ -6,8 +6,9 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
+<meta name="description" content="Un tutoriel learnr, en ligne, qui apprend à calculer et à interpréter une analyse en composantes principales avec R. J’ai rédigé les parties 3 et 4.">
 
-<title>Réalisation 2 · Tutoriel sur l’ACP en R – Fahd Keneth Ouattara</title>
+<title>Tutoriel interactif sur l’ACP en R – Fahd Keneth Ouattara</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -19,6 +20,41 @@ ul.task-list li input[type="checkbox"] {
   width: 0.8em;
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
 </style>
 
@@ -41,9 +77,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-37eea08aefeeee20ff55810ff984fec1.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-bb05f5d0074da2129d766b238819cd35.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-d34bf5fa23929f33ad2b3f80c188d338.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-bb05f5d0074da2129d766b238819cd35.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-36d921cfdb0ad065ee6df8f5ff18e8c4.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-08217418b6919dfd5439028713de0f36.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-36d921cfdb0ad065ee6df8f5ff18e8c4.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -256,44 +292,35 @@ ul.task-list li input[type="checkbox"] {
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll me-auto">
   <li class="nav-item">
-    <a class="nav-link" href="../index.html"> 
+    <a class="nav-link" href="../index.html#a-propos"> 
 <span class="menu-text">À propos</span></a>
   </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html#experiences"> 
+<span class="menu-text">Expériences</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html#projets"> 
+<span class="menu-text">Projets</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html#competences"> 
+<span class="menu-text">Compétences</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html#formation"> 
+<span class="menu-text">Formation</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html#contact"> 
+<span class="menu-text">Contact</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item">
     <a class="nav-link" href="../cv.html"> 
 <span class="menu-text">CV</span></a>
   </li>  
-  <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-réalisations" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">Réalisations</span>
-    </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-réalisations">    
-        <li>
-    <a class="dropdown-item" href="../realisations.html">
- <span class="dropdown-text">Vue d’ensemble</span></a>
-  </li>  
-        <li><hr class="dropdown-divider"></li>
-        <li class="dropdown-header">Réalisations commentées</li>
-        <li>
-    <a class="dropdown-item" href="../realisations/portfolio-individuel.html">
- <span class="dropdown-text">1 · Trace du portfolio individuel</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../realisations/projet-equipe-acp.html">
- <span class="dropdown-text">2 · Projet d’équipe : tutoriel ACP</span></a>
-  </li>  
-        <li><hr class="dropdown-divider"></li>
-        <li class="dropdown-header">Autres projets</li>
-        <li>
-    <a class="dropdown-item" href="../realisations/taln-travaux.html">
- <span class="dropdown-text">Traitement automatique de la langue (IFT-7022)</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../realisations/analyse-donnees.html">
- <span class="dropdown-text">Analyse de données</span></a>
-  </li>  
-    </ul>
-  </li>
   <li class="nav-item">
     <a class="nav-link" href="../reflexion.html"> 
 <span class="menu-text">Réflexion</span></a>
@@ -302,8 +329,6 @@ ul.task-list li input[type="checkbox"] {
     <a class="nav-link" href="../references.html"> 
 <span class="menu-text">Références</span></a>
   </li>  
-</ul>
-            <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item compact">
     <a class="nav-link" href="https://github.com/Kenethouattara"> <i class="bi bi-github" role="img" aria-label="GitHub">
 </i> 
@@ -327,11 +352,13 @@ ul.task-list li input[type="checkbox"] {
    
   <ul>
   <li><a href="#contexte" id="toc-contexte" class="nav-link active" data-scroll-target="#contexte">Contexte</a></li>
-  <li><a href="#ce-qui-a-été-produit" id="toc-ce-qui-a-été-produit" class="nav-link" data-scroll-target="#ce-qui-a-été-produit">Ce qui a été produit</a></li>
-  <li><a href="#outils-et-méthodes" id="toc-outils-et-méthodes" class="nav-link" data-scroll-target="#outils-et-méthodes">Outils et méthodes</a></li>
-  <li><a href="#ce-qui-a-été-vérifié" id="toc-ce-qui-a-été-vérifié" class="nav-link" data-scroll-target="#ce-qui-a-été-vérifié">Ce qui a été vérifié</a></li>
+  <li><a href="#ma-contribution" id="toc-ma-contribution" class="nav-link" data-scroll-target="#ma-contribution">Ma contribution</a></li>
+  <li><a href="#le-cœur-du-calcul-partie-3" id="toc-le-cœur-du-calcul-partie-3" class="nav-link" data-scroll-target="#le-cœur-du-calcul-partie-3">Le cœur du calcul (partie 3)</a></li>
+  <li><a href="#interprétation-partie-4" id="toc-interprétation-partie-4" class="nav-link" data-scroll-target="#interprétation-partie-4">Interprétation (partie 4)</a></li>
+  <li><a href="#application-aux-données-du-recensement-partie-5" id="toc-application-aux-données-du-recensement-partie-5" class="nav-link" data-scroll-target="#application-aux-données-du-recensement-partie-5">Application aux données du recensement (partie 5)</a></li>
   <li><a href="#justification-technique-stt-6230" id="toc-justification-technique-stt-6230" class="nav-link" data-scroll-target="#justification-technique-stt-6230">Justification technique (STT-6230)</a></li>
-  <li><a href="#ce-que-la-réalisation-démontre" id="toc-ce-que-la-réalisation-démontre" class="nav-link" data-scroll-target="#ce-que-la-réalisation-démontre">Ce que la réalisation démontre</a></li>
+  <li><a href="#ce-que-jai-vérifié" id="toc-ce-que-jai-vérifié" class="nav-link" data-scroll-target="#ce-que-jai-vérifié">Ce que j’ai vérifié</a></li>
+  <li><a href="#ce-que-ça-montre" id="toc-ce-que-ça-montre" class="nav-link" data-scroll-target="#ce-que-ça-montre">Ce que ça montre</a></li>
   <li><a href="#limites-et-pistes-damélioration" id="toc-limites-et-pistes-damélioration" class="nav-link" data-scroll-target="#limites-et-pistes-damélioration">Limites et pistes d’amélioration</a></li>
   </ul>
 </nav>
@@ -342,10 +369,21 @@ ul.task-list li input[type="checkbox"] {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Réalisation 2 · Tutoriel sur l’ACP en R</h1>
-<p class="subtitle lead">Origine : projet d’équipe du cours STT-6230</p>
-</div>
+<h1 class="title">Tutoriel interactif sur l’ACP en R</h1>
+<p class="subtitle lead">Réalisation commentée 2 · projet d’équipe STT-4230/6230 (équipe 05)</p>
+  <div class="quarto-categories">
+    <div class="quarto-category">Réalisation commentée</div>
+    <div class="quarto-category">Académique</div>
+    <div class="quarto-category">Équipe</div>
+    <div class="quarto-category">R</div>
+  </div>
+  </div>
 
+<div>
+  <div class="description">
+    Un tutoriel learnr, en ligne, qui apprend à calculer et à interpréter une analyse en composantes principales avec R. J’ai rédigé les parties 3 et 4.
+  </div>
+</div>
 
 
 <div class="quarto-title-meta">
@@ -360,54 +398,155 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
+<p><a href="../index.html#projets" class="retour-projets">← Retour aux projets</a></p>
+<p><a href="https://r-pour-scientifiques.shinyapps.io/tutoriel_acp/" class="btn btn-primary"><i class="bi bi-play-circle" aria-hidden="true"></i> Ouvrir le tutoriel en ligne</a></p>
 <section id="contexte" class="level2">
 <h2 class="anchored" data-anchor-id="contexte">Contexte</h2>
-<p>Le projet d’équipe est la plus grosse évaluation du cours STT-6230 (30 %). Chaque équipe produit, dans un dépôt GitHub partagé, un livrable reproductible dans un format approuvé : rapport, tableau de bord, application, tutoriel ou outil R. Notre équipe a choisi un <strong>tutoriel sur l’analyse en composantes principales (ACP) en R</strong>, qui guide un débutant étape par étape.</p>
+<p>Le projet d’équipe est la plus grosse évaluation du cours STT-4230/6230. Avec mon équipe de trois, nous avons produit, dans un dépôt GitHub partagé, un livrable reproductible : un <strong>tutoriel interactif sur l’analyse en composantes principales (ACP)</strong>, écrit avec <strong>learnr</strong> et publié sur shinyapps.io. Il s’adresse à des étudiants qui connaissent les bases de R mais découvrent l’ACP.</p>
+<p>Dans le tutoriel, nous utilisons plusieurs jeux de données : <code>iris</code> et <code>mtcars</code> pour présenter le principe, <code>decathlon</code> (FactoMineR) pour le calcul pas à pas et l’interprétation, puis les <strong>293 divisions de recensement du Canada</strong> (Recensement 2021, Statistique Canada) pour l’application à des données réelles, dont celles du Québec.</p>
 </section>
-<section id="ce-qui-a-été-produit" class="level2">
-<h2 class="anchored" data-anchor-id="ce-qui-a-été-produit">Ce qui a été produit</h2>
+<section id="ma-contribution" class="level2">
+<h2 class="anchored" data-anchor-id="ma-contribution">Ma contribution</h2>
+<p>J’ai rédigé les <strong>parties 3 (Mise en œuvre) et 4 (Interprétation des résultats)</strong>, sur le jeu <code>decathlon</code> :</p>
 <ul>
-<li>le <strong>tutoriel sur l’ACP</strong> : préparation des données, calcul de l’ACP, choix du nombre d’axes et interprétation des résultats à l’aide de graphiques;</li>
-<li>le <strong>dépôt d’équipe</strong> : README, script de préparation des données, documentation, issues et suivi des contributions;</li>
-<li>une <strong>présentation</strong> et une <strong>revue de code</strong> lors de la défense en semaine 14.</li>
+<li><strong>Partie 3</strong> : préparation du tableau, centrage-réduction, matrice des corrélations, valeurs et vecteurs propres, coordonnées des individus et des variables, puis vérification avec <code>FactoMineR::PCA()</code>;</li>
+<li><strong>Partie 4</strong> : choix du nombre d’axes (trois critères), qualité de représentation (cos²) et contributions des variables et des individus, retour aux données brutes, biplot, limites;</li>
+<li>des <strong>quiz notés</strong> et des <strong>exercices</strong> à chaque étape;</li>
+<li>la préparation des données de ces parties (<code>scripts/02_preparation_decathlon.R</code>).</li>
 </ul>
-<!-- À COMPLÉTER : format exact du tutoriel, jeu de données utilisé et lien public
-si l'équipe l'autorise. -->
-<p><strong>Ma contribution</strong> : [parties rédigées, code écrit, revue des contributions des autres] <!-- À COMPLÉTER --></p>
+<p>Les deux autres membres ont rédigé le principe de la méthode (partie 2), puis l’application aux données du recensement (parties 5 et 6).</p>
 </section>
-<section id="outils-et-méthodes" class="level2">
-<h2 class="anchored" data-anchor-id="outils-et-méthodes">Outils et méthodes</h2>
-<p>R, Quarto, Git et GitHub (branches, issues, pull requests), et l’ACP comme méthode statistique.</p>
+<section id="le-cœur-du-calcul-partie-3" class="level2">
+<h2 class="anchored" data-anchor-id="le-cœur-du-calcul-partie-3">Le cœur du calcul (partie 3)</h2>
+<p>Je calcule d’abord l’ACP <strong>avec R de base</strong>, pour que chaque étape soit visible, puis je la vérifie avec FactoMineR. Voici l’essentiel du code, en version courte :</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>Partie 3 · ACP pas à pas sur le décathlon</strong></pre>
+</div>
+<div class="sourceCode" id="cb1" data-filename="Partie 3 · ACP pas à pas sur le décathlon"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Données</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>X <span class="ot">&lt;-</span> donnees_deca[, <span class="dv">2</span><span class="sc">:</span><span class="dv">11</span>]</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">rownames</span>(X) <span class="ot">&lt;-</span> donnees_deca<span class="sc">$</span>athlete</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Centrer et réduire</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>ecart_type_n <span class="ot">&lt;-</span> <span class="cf">function</span>(x) <span class="fu">sqrt</span>(<span class="fu">mean</span>((x <span class="sc">-</span> <span class="fu">mean</span>(x))<span class="sc">^</span><span class="dv">2</span>))  <span class="co"># écart-type calculé avec n</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>Z <span class="ot">&lt;-</span> <span class="fu">apply</span>(X, <span class="dv">2</span>, <span class="cf">function</span>(x) (x <span class="sc">-</span> <span class="fu">mean</span>(x)) <span class="sc">/</span> <span class="fu">ecart_type_n</span>(x))</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Matrice des corrélations et valeurs propres</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>R  <span class="ot">&lt;-</span> <span class="fu">t</span>(Z) <span class="sc">%*%</span> Z <span class="sc">/</span> <span class="fu">nrow</span>(Z)</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>vp <span class="ot">&lt;-</span> <span class="fu">eigen</span>(R, <span class="at">symmetric =</span> <span class="cn">TRUE</span>)<span class="sc">$</span>values</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>inertie <span class="ot">&lt;-</span> <span class="dv">100</span> <span class="sc">*</span> vp <span class="sc">/</span> <span class="fu">sum</span>(vp)  <span class="co"># part de variance de chaque axe</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="co"># Vérification avec FactoMineR</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(FactoMineR)</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>acp <span class="ot">&lt;-</span> <span class="fu">PCA</span>(X, <span class="at">scale.unit =</span> <span class="cn">TRUE</span>, <span class="at">ncp =</span> <span class="dv">10</span>, <span class="at">graph =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="fu">all.equal</span>(acp<span class="sc">$</span>eig[, <span class="dv">1</span>], vp, <span class="at">check.attributes =</span> <span class="cn">FALSE</span>)</span></code><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>Ensuite, dans le tutoriel, je trace ces graphiques, à chaque fois avec un exercice et un quiz :</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true">Part de variance</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false">Nuage des athlètes</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-3" role="tab" aria-controls="tabset-1-3" aria-selected="false">Cercle des corrélations</a></li></ul>
+<div class="tab-content">
+<div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/acp-eboulis.png" class="img-fluid figure-img" alt="Diagramme en barres : 32,7 % pour l'axe 1, 17,4 % pour l'axe 2, puis des parts décroissantes."></p>
+<figcaption>Part de variance expliquée par chacun des 10 axes.</figcaption>
+</figure>
+</div>
+</div>
+<div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/acp-nuage-individus.png" class="img-fluid figure-img" alt="Nuage de points des athlètes : Sebrle, Clay et Karpov à droite, Bourguignon à gauche."></p>
+<figcaption>Les performances sur le premier plan factoriel, colorées selon la compétition (JO ou Décastar).</figcaption>
+</figure>
+</div>
+</div>
+<div id="tabset-1-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-3-tab">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/acp-cercle-correlations.png" class="img-fluid figure-img" alt="Cercle des corrélations : les courses à gauche, la longueur et les lancers à droite, les points le long de l'axe 1."></p>
+<figcaption>Les 10 épreuves sur le premier plan; les points, en variable supplémentaire, suivent l’axe 1.</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<p><em>J’ai refait ces figures pour le site avec le code R du tutoriel et les mêmes données.</em></p>
 </section>
-<section id="ce-qui-a-été-vérifié" class="level2">
-<h2 class="anchored" data-anchor-id="ce-qui-a-été-vérifié">Ce qui a été vérifié</h2>
-<ul>
-<li>le code du tutoriel se relance du début à la fin sans erreur;</li>
-<li>les résultats et les interprétations ont été relus par l’équipe;</li>
-<li>[autre vérification réellement faite] <!-- À COMPLÉTER --></li>
-</ul>
+<section id="interprétation-partie-4" class="level2">
+<h2 class="anchored" data-anchor-id="interprétation-partie-4">Interprétation (partie 4)</h2>
+<p>Les deux premiers axes expliquent 32,7 % et 17,4 % de la variance. Je combine trois critères pour choisir le nombre d’axes :</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Critère</th>
+<th>Ce que l’on calcule</th>
+<th>Axes suggérés</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Kaiser</td>
+<td>valeurs propres supérieures à 1</td>
+<td>4</td>
+</tr>
+<tr class="even">
+<td>Éboulis</td>
+<td>coude de la courbe des valeurs propres</td>
+<td>4</td>
+</tr>
+<tr class="odd">
+<td>Part cumulée</td>
+<td>seuil de 70 % de la variance</td>
+<td>4</td>
+</tr>
+</tbody>
+</table>
+<p>Nous retenons <strong>4 axes</strong>, qui expliquent <strong>74,7 %</strong> de la variance totale, lus sur deux plans (1-2 et 3-4). Sur le premier axe, les épreuves de vitesse (100 m, 110 m haies, 400 m) s’opposent à la longueur : un temps court est une bonne performance, donc les athlètes rapides sont aussi ceux qui sautent loin. Les points, très corrélés à l’axe 1, montrent que <strong>l’axe 1 résume la performance globale</strong> : les médaillés olympiques (Sebrle, Clay, Karpov) sont à droite.</p>
+</section>
+<section id="application-aux-données-du-recensement-partie-5" class="level2">
+<h2 class="anchored" data-anchor-id="application-aux-données-du-recensement-partie-5">Application aux données du recensement (partie 5)</h2>
+<p>La partie 5, rédigée par un coéquipier, applique la même démarche aux <strong>293 divisions de recensement du Canada</strong> (12 variables actives : revenu, emploi, âge, scolarité, immigration, ménages). La question : <em>quelles provinces se ressemblent sur le plan socioéconomique ?</em> Il retient trois axes (80,6 % de la variance). L’axe 1 oppose les divisions actives et aisées aux divisions vieillissantes; l’axe 2 traduit un gradient de défavorisation.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/acp-recensement-provinces.png" class="img-fluid figure-img" alt="Nuage des 293 divisions de recensement; le Nunavut et les Territoires du Nord-Ouest en haut, le Québec en bas à gauche, l'Alberta à droite."></p>
+<figcaption>Divisions de recensement sur le premier plan, avec le centre de chaque province. Le Québec est en bas à gauche : population plus âgée, mais moins défavorisée que la moyenne.</figcaption>
+</figure>
+</div>
+<p><em>Adapté de Statistique Canada, Profil du recensement 2021 (98-401-X2021004), 2021. Cela ne constitue pas une approbation de ce produit par Statistique Canada.</em></p>
 </section>
 <section id="justification-technique-stt-6230" class="level2">
 <h2 class="anchored" data-anchor-id="justification-technique-stt-6230">Justification technique (STT-6230)</h2>
-<!-- À VÉRIFIER : adapter ces choix à ceux réellement faits par l'équipe. -->
 <ul>
-<li><strong>Standardiser les variables</strong> : elles n’ont pas la même unité. Sans standardisation, les variables aux plus grandes valeurs domineraient l’analyse.</li>
-<li><strong>Calcul avec <code>prcomp()</code></strong> : cette fonction est incluse dans R, donc le tutoriel ne demande aucun package de plus pour le calcul. Elle est aussi recommandée pour sa précision numérique.</li>
-<li><strong>Validation</strong> : les résultats ont été recalculés d’une seconde façon, à partir de la matrice de corrélation (<code>eigen()</code>), pour confirmer qu’ils sont identiques.</li>
+<li><strong>Standardiser les variables</strong> : les épreuves n’ont pas la même unité (secondes et mètres) ni la même dispersion. Sans standardisation, le 1500 m, aux plus grandes valeurs, dominerait l’analyse.</li>
+<li><strong>Calcul en R de base, vérifié avec FactoMineR</strong> : <code>eigen()</code> sur la matrice des corrélations rend chaque étape visible pour un débutant; <code>PCA()</code> sert ensuite de contrôle, avec <code>all.equal()</code>.</li>
+<li><strong>Points en variable supplémentaire</strong> : le total des points est calculé à partir des 10 épreuves; actif, il compterait la performance deux fois.</li>
+<li><strong>Reproductibilité</strong> : <code>renv.lock</code> fige les versions des packages, et le tutoriel se relance avec <code>rmarkdown::run("reports/tutoriel_acp.Rmd")</code>.</li>
 </ul>
 </section>
-<section id="ce-que-la-réalisation-démontre" class="level2">
-<h2 class="anchored" data-anchor-id="ce-que-la-réalisation-démontre">Ce que la réalisation démontre</h2>
-<p>Je sais appliquer une méthode statistique, l’expliquer simplement à un public débutant et travailler à plusieurs sur un même dépôt de code.</p>
+<section id="ce-que-jai-vérifié" class="level2">
+<h2 class="anchored" data-anchor-id="ce-que-jai-vérifié">Ce que j’ai vérifié</h2>
+<ul>
+<li>les valeurs propres et les coordonnées calculées en R de base sont identiques à celles de <code>PCA()</code> (<code>all.equal()</code> renvoie <code>TRUE</code>);</li>
+<li>les données préparées ne contiennent ni valeur manquante ni athlète en double;</li>
+<li>le tutoriel se relance de bout en bout et nous l’avons déployé en ligne.</li>
+</ul>
+</section>
+<section id="ce-que-ça-montre" class="level2">
+<h2 class="anchored" data-anchor-id="ce-que-ça-montre">Ce que ça montre</h2>
+<p>Je sais appliquer une méthode statistique, l’expliquer pas à pas à un public débutant, vérifier mes calculs par une seconde méthode et travailler à plusieurs sur un même dépôt.</p>
 </section>
 <section id="limites-et-pistes-damélioration" class="level2">
 <h2 class="anchored" data-anchor-id="limites-et-pistes-damélioration">Limites et pistes d’amélioration</h2>
-<p>[Une limite réelle du tutoriel, p.&nbsp;ex. un seul jeu de données d’exemple] <!-- À COMPLÉTER --></p>
+<ul>
+<li>Le jeu <code>decathlon</code> ne compte que 41 athlètes : les contributions individuelles y sont instables.</li>
+<li>Les quiz vérifient la compréhension, mais pas la capacité à refaire l’analyse sur un nouveau jeu de données; un exercice final « libre » serait utile.</li>
+</ul>
 
 
 </section>
 
-</main> <!-- /main -->
+<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Retour au sommet</a></main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
@@ -493,7 +632,7 @@ si l'équipe l'autorise. -->
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp("https:\/\/Kenethouattara\.github\.io\/site-quarto-personnel\/");
+        var filterRegex = new RegExp("https:\/\/kenethouattara\.github\.io\/site-quarto-personnel\/");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }

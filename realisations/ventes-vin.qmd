@@ -1,0 +1,102 @@
+---
+title: "Prévision des ventes de vin en Australie"
+subtitle: "Devoir de séries chronologiques, Université Laval (individuel)"
+description: "Ventes mensuelles de vin fortifié en Australie (1980-1994) : SARIMA, ETS, TBATS et STL comparés sur deux années mises de côté. STL donne les meilleures prévisions."
+categories: [Académique, R, Séries temporelles]
+image: figures/vin-previsions.png
+image-alt: "Prévisions STL et SARIMA comparées aux ventes observées en 1993 et 1994"
+---
+
+[← Retour aux projets](../index.qmd#projets){.retour-projets}
+
+## Contexte
+
+La série donne les **ventes mensuelles de vin fortifié en Australie**, en milliers de litres,
+de janvier 1980 à juillet 1995. Elle provient de la *Time Series Data Library* de
+Rob Hyndman. Mon but est de trouver le modèle qui prévoit le mieux les ventes futures.
+
+![Ventes mensuelles de vin fortifié en Australie, 1980-1994.](figures/vin-serie.png){fig-alt="Série mensuelle des ventes, en baisse avec un pic chaque mois de juillet"}
+
+La série baisse nettement sur la période (d'environ 5 000 à 3 000 milliers de litres pour
+les pics). Elle a une **saisonnalité forte et régulière**, avec un pic chaque année en
+**juillet** (l'hiver austral). L'amplitude des variations diminue avec le niveau, ce qui
+indique une structure **multiplicative**.
+
+## Démarche
+
+1. **Préparation** : je retire l'année 1995, qui est incomplète. Le λ de Box-Cox est proche de 0,
+   donc je travaille sur le **logarithme** des ventes.
+2. **Découpage** : j'utilise 1980 à 1992 pour l'apprentissage et je garde **1993 et 1994 pour le test** (24 mois que les
+   modèles ne voient pas pendant l'ajustement).
+3. **Approche de Box et Jenkins** : une différenciation saisonnière (D = 1) suffit. Les tests
+   ADF (p = 0,01) et KPSS (p = 0,10) concluent à la stationnarité. J'ai examiné cinq modèles
+   SARIMA à partir de l'ACF et de la PACF, et j'ai retenu le **SARIMA(1,0,0)(0,1,1)₁₂**
+   (coefficients significatifs, plus petit AIC, résidus de bruit blanc selon Ljung-Box).
+4. **Autres méthodes** : je compare aussi ETS, TBATS, STL, et trois méthodes de référence (naïve, naïve
+   saisonnière, moyenne).
+5. **Comparaison** : je compare les erreurs de prévision sur l'échantillon test.
+
+## Le cœur du code
+
+```{.r filename="scripts/vin_previsions.R (extrait)"}
+# Log de la série et découpage
+lvins <- log(vins)
+train <- window(lvins, end = c(1992, 12))
+test  <- window(lvins, start = c(1993, 1))
+h <- length(test)
+
+# Modèle SARIMA retenu
+sarima <- Arima(train, order = c(1, 0, 0), seasonal = c(0, 1, 1))
+
+# Prévisions des différentes méthodes
+prev_sarima <- forecast(sarima, h = h)
+prev_ets    <- forecast(ets(train), h = h)
+prev_tbats  <- forecast(tbats(train), h = h)
+prev_stl    <- stlf(train, h = h)
+
+# Erreur sur l'échantillon de test
+accuracy(prev_stl, test)
+```
+
+## Résultats
+
+Erreurs de prévision sur 1993-1994 (échelle logarithmique) :
+
+| Méthode | ME | MAE | RMSE | MASE |
+|---|---:|---:|---:|---:|
+| **STL** | −0,034 | **0,088** | **0,109** | **0,93** |
+| ETS | −0,026 | 0,097 | 0,116 | 1,01 |
+| TBATS | −0,017 | 0,100 | 0,119 | 1,05 |
+| Naïve saisonnière | −0,098 | 0,120 | 0,142 | 1,26 |
+| SARIMA(1,0,0)(0,1,1)₁₂ | −0,111 | 0,130 | 0,146 | 1,36 |
+| Naïve | −0,281 | 0,283 | 0,381 | 2,96 |
+| Moyenne | −0,328 | 0,328 | 0,416 | 3,43 |
+
+![Prévisions STL et SARIMA face aux ventes observées en 1993-1994.](figures/vin-previsions.png){fig-alt="Les deux prévisions suivent le cycle saisonnier observé ; SARIMA surestime un peu les pics"}
+
+**STL** donne les plus petites erreurs, devant ETS et TBATS. Le SARIMA reproduit bien le
+cycle saisonnier, mais il **surestime** les ventes (ME négatif) : il prolonge moins bien la
+baisse de la tendance. Les trois méthodes de référence confirment que les modèles apportent
+un vrai gain, surtout par rapport aux prévisions naïves.
+
+## Ce que je retiens
+
+- Un modèle bien diagnostiqué (SARIMA) n'est pas forcément le meilleur pour **prévoir** :
+  seule l'évaluation sur un échantillon test permet de trancher.
+- Une méthode simple qui sépare tendance et saisonnalité (STL) peut battre des modèles plus
+  complexes.
+- Les méthodes de référence (naïve, moyenne) sont indispensables pour juger si un modèle
+  apporte quelque chose.
+
+::: {.callout-note}
+J'ai **recalculé pour le site** les chiffres et les figures de cette page avec mon script
+`scripts/vin_previsions.R`, sur la même série et le même découpage que dans mon devoir. Le classement
+des méthodes est le même que dans mon rapport. Les écarts sont faibles (par exemple, RMSE de STL :
+0,109 ici, 0,109 dans mon rapport).
+:::
+
+## Compétences mobilisées
+
+R (`forecast`, `tseries`, `ggplot2`) · transformation de Box-Cox · tests de stationnarité
+(ADF, KPSS) · identification et diagnostic de modèles SARIMA · lissage exponentiel (ETS) ·
+TBATS · décomposition STL · validation sur un échantillon test.

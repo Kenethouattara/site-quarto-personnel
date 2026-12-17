@@ -1,0 +1,71 @@
+---
+title: "Détection de dégradations routières"
+subtitle: "Projet d'équipe en apprentissage automatique · jeu de données RDD2022 · équipe 11"
+description: "Localiser et classer fissures et nids-de-poule dans des photos de routes avec YOLO11n : 0,540 de mAP@50 sur le test, puis un essai sur une route du Québec."
+categories: [Académique, Équipe, Python]
+image: figures/rdd-vignette.png
+image-alt: "Photo de route avec des boîtes de détection"
+---
+
+[← Retour aux projets](../index.qmd#projets){.retour-projets}
+
+## Contexte et objectif
+
+Au Québec, les cycles de gel et de dégel abîment les routes chaque année. Avant de réparer,
+il faut savoir où sont les défauts, et ce repérage se fait encore surtout à l'œil.
+Avec mon équipe de cinq, nous avons entraîné un modèle qui **localise et classe automatiquement quatre
+types de dégradations** sur des photos de routes : fissure longitudinale (D00), fissure
+transversale (D10), fissure en réseau (D20) et nid-de-poule (D40). Pour chaque défaut, le
+modèle prédit sa classe et une boîte englobante.
+
+## Données
+
+Le jeu public **RDD2022** compte **38 385 images annotées** venant de 6 pays et
+**55 006 boîtes**. Plusieurs difficultés : 4 fois plus de D00 que de D40, des
+nids-de-poule minuscules (0,5 % de la photo en médiane), 30 % d'images sans aucun défaut,
+et des photos de Norvège 20 fois plus grandes que les autres.
+
+## Démarche
+
+1. **Découpage sans fuite** : nous avons regroupé les photos quasi identiques (pHash, puis ORB
+   et RANSAC) avant de les répartir 80/10/10 entre entraînement, validation et test.
+2. **Comparaison des modèles** : nous avons comparé Faster R-CNN, YOLOv8n et **YOLO11n**. Nous
+   avons écarté Faster R-CNN (2 h 53 pour une seule époque); **YOLO11n** obtient les meilleurs scores.
+3. **Optimisation** de YOLO11n : nous avons essayé une pondération de la perte selon la fréquence des classes,
+   module d'attention LSKA, et **redécoupage en tuiles des images de Norvège**, la piste
+   la plus efficace (+0,06 de mAP@50).
+4. **Entraînement final** : nous avons entraîné le modèle sur tout le jeu d'entraînement (100 époques, Adam), en gardant
+   les poids qui minimisent la perte de validation (époque 61).
+5. **Évaluation** : nous avons évalué le modèle sur le jeu de test, mis de côté pendant tout le développement.
+
+## Résultats
+
+| Mesure (jeu de test) | Valeur |
+|---|---|
+| mAP@50 | **0,540** |
+| mAP@50-95 | 0,279 |
+| AP50 · fissure en réseau (D20) | 0,671 |
+| AP50 · nid-de-poule (D40) | 0,465 |
+
+![Exemples sur le jeu de test : vert = vérité terrain, rouge = prédiction.](figures/rdd-exemples-test.png){fig-alt="Trois photos de routes : un nid-de-poule manqué, une fausse alerte et une détection réussie."}
+
+- Les classes se confondent très peu (au plus 3 %). L'erreur principale est le **défaut
+  manqué** : 57 % des nids-de-poule sont pris pour du fond.
+- **Test sur une route du Québec** : sur 22 photos de drone de la Forêt Montmorency, jamais
+  vues par le modèle, nous obtenons une mAP@50 de 0,478, soit 6 points de moins qu'au test.
+
+![Route de la Forêt Montmorency (drone) : vert = vérité terrain, rouge = prédiction. Les longues fissures transversales sont souvent manquées.](figures/rdd-quebec-drone.png){fig-alt="Trois photos de drone d'une route du Québec avec les fissures annotées et prédites."}
+
+## Ce que nous avons remis
+
+Nous avons réalisé et présenté un poster scientifique en équipe.
+
+## Outils
+
+Python, Ultralytics (YOLOv8, YOLO11), Faster R-CNN, pHash, ORB et RANSAC pour le dédoublonnage.
+
+## Limites
+
+- Nos contraintes de calcul ont limité la comparaison des architectures et la répétition
+  des expériences.
+- Notre test au Québec ne porte que sur une route et deux classes (D00 et D10).

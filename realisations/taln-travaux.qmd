@@ -1,46 +1,94 @@
 ---
-title: "Travaux pratiques en traitement automatique de la langue"
-subtitle: "Autre projet · cours IFT-7022, Université Laval, automne 2026"
+title: "Modèles de langue et RAG"
+subtitle: "Travaux pratiques 2 et 3 du cours IFT-7022, Université Laval, automne 2026"
+description: "Un système de question-réponse construit pas à pas : Pythia-410m entraîné puis affiné, puis Qwen2.5-3B avec et sans RAG. Le F1 passe de 0,12 à 0,60."
+categories: [Académique, Équipe, Python]
+image: figures/taln-f1.png
+image-alt: "Diagramme du F1 moyen selon l'approche"
 ---
+
+[← Retour aux projets](../index.qmd#projets){.retour-projets}
 
 ## Contexte
 
-Dans le cours **IFT-7022 – Traitement automatique de la langue naturelle (TALN)**, j'ai
-réalisé des travaux pratiques en équipe sur les **grands modèles de langue (LLM)**.
-Le TALN regroupe les méthodes qui permettent à un ordinateur de traiter du texte :
-le représenter, le comprendre et en générer.
+Dans le cours **IFT-7022 - Traitement automatique de la langue naturelle**, j'ai fait deux
+travaux pratiques sur la même tâche : répondre à **50 questions** sur les grands modèles de
+langue (GPT, Transformer, RLHF, DeepSeek, etc.) et comparer les réponses générées aux
+réponses de référence, avec la **précision**, le **rappel** et le **F1** calculés sur les mots.
 
-Les travaux ont été faits en Python, dans des notebooks **Google Colab** partagés
-par l'équipe.
+J'ai fait ces travaux en Python, avec **Hugging Face Transformers**, dans des notebooks
+**Google Colab**. J'ai réalisé le TP2 en équipe de trois.
 
-## TP2 : entraîner un modèle de langue
+![F1 moyen sur les 50 questions, du modèle de départ au système RAG retenu.](figures/taln-f1.png){fig-alt="Diagramme en barres : 0,117, 0,169, 0,256, 0,286 puis 0,598 pour le RAG."}
 
-**Objectif** : préparer des données textuelles et entraîner un modèle de langue,
-puis évaluer ce qu'il produit.
+## TP2 : adapter un petit modèle de langue
 
-**Ce que j'en retiens** : la qualité du modèle dépend autant de la préparation des
-données que du modèle lui-même. <!-- À RELIRE : reformuler avec tes mots -->
+Nous partons de **EleutherAI/pythia-410m** (environ 410 millions de paramètres) et
+améliorons ses réponses en trois étapes :
 
+| Tâche | Ce qui change | F1 moyen |
+|---|---|---|
+| 1 | modèle pré-entraîné utilisé tel quel | 0,117 |
+| 2 | poursuite du pré-entraînement sur des articles Wikipédia du domaine | 0,169 |
+| 3 | affinage par instructions sur un sous-ensemble d'**Alpaca** | 0,256 |
 
-<!-- À COMPLÉTER : données utilisées, modèle de départ, ce qui a été remis
-(notebook, rapport) et un résultat clé. -->
+**Ce que j'en retiens** : le pré-entraînement apprend au modèle le vocabulaire du domaine
+(il ne confond plus le *Transformer* avec un transformateur électrique), mais c'est
+l'affinage par instructions qui lui apprend le **format** question-réponse. Les réponses
+gardent encore des répétitions et des hallucinations.
 
-## TP3 : comparer une approche RAG et une approche sans RAG
+## TP3 : comparer une approche avec et sans RAG
 
-**Objectif** : comparer les réponses d'un modèle de langue **avec** et **sans**
-génération augmentée par la recherche (RAG, *Retrieval-Augmented Generation*).
-Avec le RAG, le modèle cherche d'abord des passages pertinents dans un ensemble de
-documents, puis s'appuie sur eux pour répondre.
+Le TP3 garde les mêmes questions mais interdit tout entraînement. Nous utilisons un modèle
+plus gros, **Qwen/Qwen2.5-3B-Instruct** (3,09 milliards de paramètres), de deux façons :
 
-**Ce qui est évalué** : la justesse et la pertinence des réponses dans les deux
-configurations.
+- **sans RAG** : le modèle répond avec ses seules connaissances;
+- **avec RAG** (*génération augmentée par la recherche*) : pour chaque question, nous cherchons
+  d'abord les passages Wikipédia pertinents parmi 747, puis nous les donnons au modèle.
 
-*Travail en cours, remise prévue le 6 décembre 2026.*
+Nous faisons la recherche en deux temps : un encodeur (**BGE**) et un index **FAISS** trouvent
+20 candidats, puis un *reranker* les reclasse plus finement.
 
-<!-- À COMPLÉTER après la remise : documents utilisés, mesure de comparaison
-et conclusion principale. -->
+```{.python filename="rag.ipynb · Recherche puis reclassement"}
+def retrieve_candidates(question, n_candidates=20):
+    # Recherche FAISS : (indice du passage, score cosinus), du plus au moins pertinent
+    q_emb = embedder.encode([question], prompt=QUERY_PREFIX, normalize_embeddings=True,
+                            convert_to_numpy=True).astype("float32")
+    scores, ids = index.search(q_emb, n_candidates)
+    return [(int(i), float(s)) for i, s in zip(ids[0], scores[0])]
+
+def rerank(question, candidates):
+    # Reclasse les candidats avec le cross-encodeur (score de pertinence plus fin)
+    scores = reranker.predict([(question, passage_texts[i]) for i, _ in candidates])
+    order = np.argsort(-scores)
+    return [(candidates[j][0], float(scores[j])) for j in order]
+```
+
+Nous avons testé 8 configurations (1, 3, 5 ou 10 passages, avec ou sans *reranker*).
+
+| Approche | F1 moyen |
+|---|---|
+| Qwen2.5-3B sans RAG | 0,286 |
+| Qwen2.5-3B avec RAG (5 passages, avec *reranker*) | **0,598** |
+
+- Les **8 configurations RAG** battent toutes l'approche sans RAG (F1 de 0,475 à 0,598).
+- Le RAG fait mieux sur **47 questions sur 50**. Le gain moyen de F1 est de **+0,31**
+  (intervalle de confiance à 95 % par bootstrap : 0,26 à 0,37), et le test des rangs signés
+  de Wilcoxon donne p ≈ 2 × 10⁻⁹.
+- Le *reranker* améliore le F1 pour chaque nombre de passages.
+
+**Conclusion** : passer de Pythia à Qwen sans RAG n'apporte que +0,03 de F1, alors que le
+modèle est 7,6 fois plus gros. **C'est l'accès aux documents, plus que la taille du modèle,
+qui fait la différence** : sans RAG, le modèle ignore les faits postérieurs à ses données
+d'entraînement.
 
 ## Outils
 
-Python, Google Colab, bibliothèques de traitement de la langue et de modèles de langue.
-<!-- À COMPLÉTER : nommer les bibliothèques utilisées (p. ex. Hugging Face Transformers). -->
+Python, Google Colab, Hugging Face Transformers, sentence-transformers, FAISS, pandas, SciPy.
+
+## Limites
+
+- J'ai choisi le nombre de passages sur les 50 questions de test, faute de jeu de
+  validation séparé : le score retenu est donc un peu optimiste.
+- Le F1 sur les mots pénalise les bonnes réponses formulées autrement; j'ai ajouté une
+  similarité sémantique en complément.

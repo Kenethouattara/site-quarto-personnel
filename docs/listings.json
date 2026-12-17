@@ -1,0 +1,26 @@
+[
+  {
+    "listing": "/realisations.html",
+    "items": [
+      "/realisations/portfolio-individuel.html",
+      "/realisations/projet-equipe-acp.html",
+      "/realisations/taln-travaux.html",
+      "/realisations/stage-hcp.html",
+      "/realisations/detection-routes.html",
+      "/realisations/lacs-quebec.html",
+      "/realisations/ventes-vin.html"
+    ]
+  },
+  {
+    "listing": "/index.html",
+    "items": [
+      "/realisations/portfolio-individuel.html",
+      "/realisations/projet-equipe-acp.html",
+      "/realisations/taln-travaux.html",
+      "/realisations/stage-hcp.html",
+      "/realisations/detection-routes.html",
+      "/realisations/lacs-quebec.html",
+      "/realisations/ventes-vin.html"
+    ]
+  }
+]

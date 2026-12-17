@@ -6,8 +6,9 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
+<meta name="description" content="Un système de question-réponse construit pas à pas : Pythia-410m entraîné puis affiné, puis Qwen2.5-3B avec et sans RAG. Le F1 passe de 0,12 à 0,60.">
 
-<title>Travaux pratiques en traitement automatique de la langue – Fahd Keneth Ouattara</title>
+<title>Modèles de langue et RAG – Fahd Keneth Ouattara</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -19,6 +20,41 @@ ul.task-list li input[type="checkbox"] {
   width: 0.8em;
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
 </style>
 
@@ -41,9 +77,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-37eea08aefeeee20ff55810ff984fec1.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-bb05f5d0074da2129d766b238819cd35.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-d34bf5fa23929f33ad2b3f80c188d338.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-bb05f5d0074da2129d766b238819cd35.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-36d921cfdb0ad065ee6df8f5ff18e8c4.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-08217418b6919dfd5439028713de0f36.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-36d921cfdb0ad065ee6df8f5ff18e8c4.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -256,44 +292,35 @@ ul.task-list li input[type="checkbox"] {
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll me-auto">
   <li class="nav-item">
-    <a class="nav-link" href="../index.html"> 
+    <a class="nav-link" href="../index.html#a-propos"> 
 <span class="menu-text">À propos</span></a>
   </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html#experiences"> 
+<span class="menu-text">Expériences</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html#projets"> 
+<span class="menu-text">Projets</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html#competences"> 
+<span class="menu-text">Compétences</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html#formation"> 
+<span class="menu-text">Formation</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html#contact"> 
+<span class="menu-text">Contact</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item">
     <a class="nav-link" href="../cv.html"> 
 <span class="menu-text">CV</span></a>
   </li>  
-  <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-réalisations" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">Réalisations</span>
-    </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-réalisations">    
-        <li>
-    <a class="dropdown-item" href="../realisations.html">
- <span class="dropdown-text">Vue d’ensemble</span></a>
-  </li>  
-        <li><hr class="dropdown-divider"></li>
-        <li class="dropdown-header">Réalisations commentées</li>
-        <li>
-    <a class="dropdown-item" href="../realisations/portfolio-individuel.html">
- <span class="dropdown-text">1 · Trace du portfolio individuel</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../realisations/projet-equipe-acp.html">
- <span class="dropdown-text">2 · Projet d’équipe : tutoriel ACP</span></a>
-  </li>  
-        <li><hr class="dropdown-divider"></li>
-        <li class="dropdown-header">Autres projets</li>
-        <li>
-    <a class="dropdown-item" href="../realisations/taln-travaux.html">
- <span class="dropdown-text">Traitement automatique de la langue (IFT-7022)</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../realisations/analyse-donnees.html">
- <span class="dropdown-text">Analyse de données</span></a>
-  </li>  
-    </ul>
-  </li>
   <li class="nav-item">
     <a class="nav-link" href="../reflexion.html"> 
 <span class="menu-text">Réflexion</span></a>
@@ -302,8 +329,6 @@ ul.task-list li input[type="checkbox"] {
     <a class="nav-link" href="../references.html"> 
 <span class="menu-text">Références</span></a>
   </li>  
-</ul>
-            <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item compact">
     <a class="nav-link" href="https://github.com/Kenethouattara"> <i class="bi bi-github" role="img" aria-label="GitHub">
 </i> 
@@ -327,9 +352,10 @@ ul.task-list li input[type="checkbox"] {
    
   <ul>
   <li><a href="#contexte" id="toc-contexte" class="nav-link active" data-scroll-target="#contexte">Contexte</a></li>
-  <li><a href="#tp2-entraîner-un-modèle-de-langue" id="toc-tp2-entraîner-un-modèle-de-langue" class="nav-link" data-scroll-target="#tp2-entraîner-un-modèle-de-langue">TP2 : entraîner un modèle de langue</a></li>
-  <li><a href="#tp3-comparer-une-approche-rag-et-une-approche-sans-rag" id="toc-tp3-comparer-une-approche-rag-et-une-approche-sans-rag" class="nav-link" data-scroll-target="#tp3-comparer-une-approche-rag-et-une-approche-sans-rag">TP3 : comparer une approche RAG et une approche sans RAG</a></li>
+  <li><a href="#tp2-adapter-un-petit-modèle-de-langue" id="toc-tp2-adapter-un-petit-modèle-de-langue" class="nav-link" data-scroll-target="#tp2-adapter-un-petit-modèle-de-langue">TP2 : adapter un petit modèle de langue</a></li>
+  <li><a href="#tp3-comparer-une-approche-avec-et-sans-rag" id="toc-tp3-comparer-une-approche-avec-et-sans-rag" class="nav-link" data-scroll-target="#tp3-comparer-une-approche-avec-et-sans-rag">TP3 : comparer une approche avec et sans RAG</a></li>
   <li><a href="#outils" id="toc-outils" class="nav-link" data-scroll-target="#outils">Outils</a></li>
+  <li><a href="#limites" id="toc-limites" class="nav-link" data-scroll-target="#limites">Limites</a></li>
   </ul>
 </nav>
     </div>
@@ -339,10 +365,20 @@ ul.task-list li input[type="checkbox"] {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Travaux pratiques en traitement automatique de la langue</h1>
-<p class="subtitle lead">Autre projet · cours IFT-7022, Université Laval, automne 2026</p>
-</div>
+<h1 class="title">Modèles de langue et RAG</h1>
+<p class="subtitle lead">Travaux pratiques 2 et 3 du cours IFT-7022, Université Laval, automne 2026</p>
+  <div class="quarto-categories">
+    <div class="quarto-category">Académique</div>
+    <div class="quarto-category">Équipe</div>
+    <div class="quarto-category">Python</div>
+  </div>
+  </div>
 
+<div>
+  <div class="description">
+    Un système de question-réponse construit pas à pas : Pythia-410m entraîné puis affiné, puis Qwen2.5-3B avec et sans RAG. Le F1 passe de 0,12 à 0,60.
+  </div>
+</div>
 
 
 <div class="quarto-title-meta">
@@ -357,34 +393,120 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
+<p><a href="../index.html#projets" class="retour-projets">← Retour aux projets</a></p>
 <section id="contexte" class="level2">
 <h2 class="anchored" data-anchor-id="contexte">Contexte</h2>
-<p>Dans le cours <strong>IFT-7022 – Traitement automatique de la langue naturelle (TALN)</strong>, j’ai réalisé des travaux pratiques en équipe sur les <strong>grands modèles de langue (LLM)</strong>. Le TALN regroupe les méthodes qui permettent à un ordinateur de traiter du texte : le représenter, le comprendre et en générer.</p>
-<p>Les travaux ont été faits en Python, dans des notebooks <strong>Google Colab</strong> partagés par l’équipe.</p>
+<p>Dans le cours <strong>IFT-7022 - Traitement automatique de la langue naturelle</strong>, j’ai fait deux travaux pratiques sur la même tâche : répondre à <strong>50 questions</strong> sur les grands modèles de langue (GPT, Transformer, RLHF, DeepSeek, etc.) et comparer les réponses générées aux réponses de référence, avec la <strong>précision</strong>, le <strong>rappel</strong> et le <strong>F1</strong> calculés sur les mots.</p>
+<p>J’ai fait ces travaux en Python, avec <strong>Hugging Face Transformers</strong>, dans des notebooks <strong>Google Colab</strong>. J’ai réalisé le TP2 en équipe de trois.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/taln-f1.png" class="img-fluid figure-img" alt="Diagramme en barres : 0,117, 0,169, 0,256, 0,286 puis 0,598 pour le RAG."></p>
+<figcaption>F1 moyen sur les 50 questions, du modèle de départ au système RAG retenu.</figcaption>
+</figure>
+</div>
 </section>
-<section id="tp2-entraîner-un-modèle-de-langue" class="level2">
-<h2 class="anchored" data-anchor-id="tp2-entraîner-un-modèle-de-langue">TP2 : entraîner un modèle de langue</h2>
-<p><strong>Objectif</strong> : préparer des données textuelles et entraîner un modèle de langue, puis évaluer ce qu’il produit.</p>
-<p><strong>Ce que j’en retiens</strong> : la qualité du modèle dépend autant de la préparation des données que du modèle lui-même. <!-- À RELIRE : reformuler avec tes mots --></p>
-<!-- À COMPLÉTER : données utilisées, modèle de départ, ce qui a été remis
-(notebook, rapport) et un résultat clé. -->
+<section id="tp2-adapter-un-petit-modèle-de-langue" class="level2">
+<h2 class="anchored" data-anchor-id="tp2-adapter-un-petit-modèle-de-langue">TP2 : adapter un petit modèle de langue</h2>
+<p>Nous partons de <strong>EleutherAI/pythia-410m</strong> (environ 410 millions de paramètres) et améliorons ses réponses en trois étapes :</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Tâche</th>
+<th>Ce qui change</th>
+<th>F1 moyen</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>modèle pré-entraîné utilisé tel quel</td>
+<td>0,117</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>poursuite du pré-entraînement sur des articles Wikipédia du domaine</td>
+<td>0,169</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>affinage par instructions sur un sous-ensemble d’<strong>Alpaca</strong></td>
+<td>0,256</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Ce que j’en retiens</strong> : le pré-entraînement apprend au modèle le vocabulaire du domaine (il ne confond plus le <em>Transformer</em> avec un transformateur électrique), mais c’est l’affinage par instructions qui lui apprend le <strong>format</strong> question-réponse. Les réponses gardent encore des répétitions et des hallucinations.</p>
 </section>
-<section id="tp3-comparer-une-approche-rag-et-une-approche-sans-rag" class="level2">
-<h2 class="anchored" data-anchor-id="tp3-comparer-une-approche-rag-et-une-approche-sans-rag">TP3 : comparer une approche RAG et une approche sans RAG</h2>
-<p><strong>Objectif</strong> : comparer les réponses d’un modèle de langue <strong>avec</strong> et <strong>sans</strong> génération augmentée par la recherche (RAG, <em>Retrieval-Augmented Generation</em>). Avec le RAG, le modèle cherche d’abord des passages pertinents dans un ensemble de documents, puis s’appuie sur eux pour répondre.</p>
-<p><strong>Ce qui est évalué</strong> : la justesse et la pertinence des réponses dans les deux configurations.</p>
-<p><em>Travail en cours, remise prévue le 6 décembre 2026.</em></p>
-<!-- À COMPLÉTER après la remise : documents utilisés, mesure de comparaison
-et conclusion principale. -->
+<section id="tp3-comparer-une-approche-avec-et-sans-rag" class="level2">
+<h2 class="anchored" data-anchor-id="tp3-comparer-une-approche-avec-et-sans-rag">TP3 : comparer une approche avec et sans RAG</h2>
+<p>Le TP3 garde les mêmes questions mais interdit tout entraînement. Nous utilisons un modèle plus gros, <strong>Qwen/Qwen2.5-3B-Instruct</strong> (3,09 milliards de paramètres), de deux façons :</p>
+<ul>
+<li><strong>sans RAG</strong> : le modèle répond avec ses seules connaissances;</li>
+<li><strong>avec RAG</strong> (<em>génération augmentée par la recherche</em>) : pour chaque question, nous cherchons d’abord les passages Wikipédia pertinents parmi 747, puis nous les donnons au modèle.</li>
+</ul>
+<p>Nous faisons la recherche en deux temps : un encodeur (<strong>BGE</strong>) et un index <strong>FAISS</strong> trouvent 20 candidats, puis un <em>reranker</em> les reclasse plus finement.</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>rag.ipynb · Recherche puis reclassement</strong></pre>
+</div>
+<div class="sourceCode" id="cb1" data-filename="rag.ipynb · Recherche puis reclassement"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> retrieve_candidates(question, n_candidates<span class="op">=</span><span class="dv">20</span>):</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Recherche FAISS : (indice du passage, score cosinus), du plus au moins pertinent</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    q_emb <span class="op">=</span> embedder.encode([question], prompt<span class="op">=</span>QUERY_PREFIX, normalize_embeddings<span class="op">=</span><span class="va">True</span>,</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>                            convert_to_numpy<span class="op">=</span><span class="va">True</span>).astype(<span class="st">"float32"</span>)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    scores, ids <span class="op">=</span> index.search(q_emb, n_candidates)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> [(<span class="bu">int</span>(i), <span class="bu">float</span>(s)) <span class="cf">for</span> i, s <span class="kw">in</span> <span class="bu">zip</span>(ids[<span class="dv">0</span>], scores[<span class="dv">0</span>])]</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> rerank(question, candidates):</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Reclasse les candidats avec le cross-encodeur (score de pertinence plus fin)</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>    scores <span class="op">=</span> reranker.predict([(question, passage_texts[i]) <span class="cf">for</span> i, _ <span class="kw">in</span> candidates])</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>    order <span class="op">=</span> np.argsort(<span class="op">-</span>scores)</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> [(candidates[j][<span class="dv">0</span>], <span class="bu">float</span>(scores[j])) <span class="cf">for</span> j <span class="kw">in</span> order]</span></code><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>Nous avons testé 8 configurations (1, 3, 5 ou 10 passages, avec ou sans <em>reranker</em>).</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Approche</th>
+<th>F1 moyen</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Qwen2.5-3B sans RAG</td>
+<td>0,286</td>
+</tr>
+<tr class="even">
+<td>Qwen2.5-3B avec RAG (5 passages, avec <em>reranker</em>)</td>
+<td><strong>0,598</strong></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Les <strong>8 configurations RAG</strong> battent toutes l’approche sans RAG (F1 de 0,475 à 0,598).</li>
+<li>Le RAG fait mieux sur <strong>47 questions sur 50</strong>. Le gain moyen de F1 est de <strong>+0,31</strong> (intervalle de confiance à 95 % par bootstrap : 0,26 à 0,37), et le test des rangs signés de Wilcoxon donne p ≈ 2 × 10⁻⁹.</li>
+<li>Le <em>reranker</em> améliore le F1 pour chaque nombre de passages.</li>
+</ul>
+<p><strong>Conclusion</strong> : passer de Pythia à Qwen sans RAG n’apporte que +0,03 de F1, alors que le modèle est 7,6 fois plus gros. <strong>C’est l’accès aux documents, plus que la taille du modèle, qui fait la différence</strong> : sans RAG, le modèle ignore les faits postérieurs à ses données d’entraînement.</p>
 </section>
 <section id="outils" class="level2">
 <h2 class="anchored" data-anchor-id="outils">Outils</h2>
-<p>Python, Google Colab, bibliothèques de traitement de la langue et de modèles de langue. <!-- À COMPLÉTER : nommer les bibliothèques utilisées (p. ex. Hugging Face Transformers). --></p>
+<p>Python, Google Colab, Hugging Face Transformers, sentence-transformers, FAISS, pandas, SciPy.</p>
+</section>
+<section id="limites" class="level2">
+<h2 class="anchored" data-anchor-id="limites">Limites</h2>
+<ul>
+<li>J’ai choisi le nombre de passages sur les 50 questions de test, faute de jeu de validation séparé : le score retenu est donc un peu optimiste.</li>
+<li>Le F1 sur les mots pénalise les bonnes réponses formulées autrement; j’ai ajouté une similarité sémantique en complément.</li>
+</ul>
 
 
 </section>
 
-</main> <!-- /main -->
+<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Retour au sommet</a></main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
@@ -470,7 +592,7 @@ et conclusion principale. -->
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp("https:\/\/Kenethouattara\.github\.io\/site-quarto-personnel\/");
+        var filterRegex = new RegExp("https:\/\/kenethouattara\.github\.io\/site-quarto-personnel\/");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }

@@ -1,19 +1,8 @@
 ---
-title: "Autres projets en analyse de données"
-subtitle: "Autres projets · stage, cours et projets d'équipe"
+title: "Autres travaux de cours"
+subtitle: "Plans d'expériences et méthodes d'analyse de données"
+draft: true   # page non publiée tant que les sections ne sont pas complétées
 ---
-
-## Investissement et croissance au Maroc (stage au HCP, 2025)
-
-**Contexte** : stage de fin d'année de l'INSEA, réalisé en binôme au Haut-Commissariat au Plan.
-
-**Ce qui a été fait** : une comparaison de l'investissement du Maroc avec celui d'autres
-pays, puis un modèle économétrique (ARDL) qui mesure l'effet de l'investissement sur
-la croissance, à court et à long terme.
-
-**Ce qui a été remis** : un rapport de stage soutenu devant un jury de l'INSEA.
-
-**Outils** : EViews, Excel.
 
 ## Planification des expériences (STT-4100/7230)
 
@@ -39,21 +28,3 @@ ACP, analyse des correspondances, classification k-moyennes ou hiérarchique, et
 **Démarche** : [méthodes appliquées et justification]
 
 **Ce qui a été remis** : [rapport, code, présentation]
-
-## Détection de dégradations routières (projet d'équipe en apprentissage automatique)
-
-**Contexte** : projet d'équipe en apprentissage automatique sur la **détection d'objets**
-dans des images de routes, avec le jeu de données public **RDD2022**
-(*Road Damage Dataset*).
-
-**Objectif** : repérer et classer automatiquement les dégradations de la chaussée
-(fissures, nids-de-poule, etc.) dans des photos.
-
-**Démarche** :
-
-1. Exploration du jeu de données : classes de dégradations, répartition des annotations.
-2. Préparation des images et des annotations pour l'entraînement.
-3. Entraînement d'un modèle de détection d'objets. <!-- À COMPLÉTER : modèle utilisé (YOLO, Faster R-CNN…) -->
-4. Évaluation du modèle. <!-- À COMPLÉTER : métriques (mAP, précision, rappel) et résultats -->
-
-**Ce qui a été remis** : [rapport, présentation, code] <!-- À COMPLÉTER -->

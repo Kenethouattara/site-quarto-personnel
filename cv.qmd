@@ -1,39 +1,90 @@
 ---
-title: "CV"
-subtitle: "Statistique · économie appliquée · analyse de données"
+subtitle: "Étudiant à la maîtrise en statistique (Université Laval), en double cursus avec le cycle ingénieur de l'INSEA (Rabat)"
 toc: false
+title: "CV"
 ---
 
-**Profil** : étudiant en statistique et en économie appliquée, inscrit en parallèle à une
-maîtrise à l'Université Laval et à un cycle d'ingénieur à l'INSEA. Intérêt pour l'analyse de
-données, la statistique officielle et l'analyse économique.
+[<i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> Télécharger le CV en PDF (une page)](files/cv-fahd-ouattara.pdf){.btn .btn-primary}
+
+
+Québec (QC) · [fahd-keneth.ouattara.1\@ulaval.ca](mailto:fahd-keneth.ouattara.1@ulaval.ca) · [GitHub](https://github.com/Kenethouattara)
+
+## Profil
+
+Étudiant à la maîtrise en statistique, je cherche un **emploi étudiant ou un stage en analyse
+de données**. Je programme en R et en Python, je sais transformer des données brutes en
+tableaux prêts pour l'analyse et je présente mes résultats avec ggplot2, Quarto et Power BI.
+Mes projets (détection des dégradations routières, état trophique des lacs du Québec, système
+question-réponse RAG) et mon stage au Haut-Commissariat au Plan m'ont appris à mener une
+analyse de bout en bout, de la préparation des données à l'interprétation des résultats.
 
 ## Formation
 
-| Années | Diplôme | Établissement |
-|---|---|---|
-| 2025 – 2027 | Maîtrise en statistique (en cours) | Université Laval, Québec |
-| 2023 – 2027 | Cycle ingénieur en économie appliquée, statistique et big data (en cours) | INSEA, Rabat, Maroc |
-| 2021 – 2023 | Licence en mathématiques appliquées (DEUG obtenu) | [Établissement, pays] <!-- À COMPLÉTER --> |
+- **Maîtrise en statistique**, Université Laval, Québec (depuis 2025, fin prévue en 2027) :
+  arrivé en échange en 2025, puis admis à la maîtrise. Cours de statistique mathématique
+  avancée, statistique non paramétrique, statistique computationnelle, théorie et méthodes de
+  la régression, méthodes d'analyse de données, séries chronologiques, planification des
+  expériences, apprentissage automatique et traitement du langage naturel.
+- **Cycle ingénieur d'État en économie appliquée, statistique et big data**, Institut national
+  de statistique et d'économie appliquée (INSEA), Rabat, Maroc (depuis 2023, fin prévue en 2027) : cours de statistique et d'économie qui fondent mon intérêt pour l'économie,
+  l'assurance et la finance.
+- **Licence en sciences mathématiques et informatique appliquée (L1 et L2)**, Université
+  Mohammed Ier, Oujda, Maroc (2021 à 2023) : formation qui m'a permis de réussir le concours
+  d'entrée au cycle ingénieur de l'INSEA.
 
-## Expérience
+## Expériences
 
-**Stage de fin d'année · Haut-Commissariat au Plan, Maroc** (2025)\
-Impact de l'investissement sur la croissance économique du Maroc : comparaison
-internationale et modèle économétrique ARDL (EViews, Excel).
+**Stagiaire en analyse économique** : Haut-Commissariat au Plan (HCP), Direction de la
+Prévision et de la Prospective, Rabat (juin à octobre 2025)
 
-**Stage d'observation · Institut National de la Statistique et de la Démographie, Burkina Faso** (année à compléter)\
-Revue de littérature sur la statistique officielle et sur les méthodes d'analyse de la pauvreté.
+- Étude en binôme de l'impact de l'investissement sur la croissance marocaine : comparaison
+  internationale de l'effort d'investissement (FBCF/PIB) et de son efficacité (ICOR), analyse
+  de la FBCF par secteur.
+- Modèle ARDL sur 1970-2023 (EViews) : tests de stationnarité, test de cointégration aux bornes
+  de Pesaran, modèle à correction d'erreur et tests de diagnostic.
 
-## Engagement
+**Stagiaire** : Institut national de la statistique et de la démographie (INSD), Ouagadougou,
+Burkina Faso (22 juillet au 1^er^ septembre 2024)
 
-**Membre du pôle Statistique & Stratégie d'entreprise · Dira Consulting**
+- Analyse des indicateurs de pauvreté monétaire et multidimensionnelle.
+- Découverte du processus de production des statistiques publiques (collecte, traitement,
+  diffusion) et revue de littérature sur les pratiques de plusieurs pays.
+
+**Membre fondateur, volet Statistique et stratégie** : Dira Consulting, cabinet de conseil en
+cours de création (depuis 2024)
+
+- Mise en place, avec des camarades, d'un cabinet orienté statistique et stratégie, assurance,
+  données, finance quantitative et IA.
+
+## Projets
+
+- **Détection automatique des dégradations routières** (projet d'équipe, 2026) : détection
+  d'objets par apprentissage profond sur le jeu de données RDD2022 (fissures, nids-de-poule),
+  évaluation par mAP.
+- **État trophique des lacs du Québec** (projet d'équipe, 2026) : fusion de données ouvertes
+  sur 725 lacs; régression logistique de Firth, forêts aléatoires, AdaBoost et SMOTE pour des
+  classes déséquilibrées.
+- **Système question-réponse RAG vs non-RAG** (2026) : LLM Qwen2.5 et recherche dense avec
+  FAISS; le RAG double le F1 et réduit fortement les hallucinations.
+- **Prévision des ventes de vin en Australie** (séries chronologiques) : modèles SARIMA, ETS,
+  TBATS et STL comparés sur un échantillon test.
+- **Tutoriel sur l'analyse en composantes principales en R** (projet d'équipe) : mise en place
+  d'un tutoriel en R et Quarto sur un dépôt GitHub partagé.
 
 ## Compétences
 
-- **Statistique** : inférence, ACP, plans d'expériences, séries temporelles (ARDL)
-- **Apprentissage automatique** : traitement automatique de la langue (LLM, RAG), détection d'objets
-- **Programmation** : R (`dplyr`, `ggplot2`, Quarto), Python (modèles de langue, RAG, Google Colab) <!-- À COMPLÉTER : librairies -->
-- **Outils** : Power BI, Excel, EViews, Git et GitHub
+- **Méthodes** : économétrie et séries temporelles (SARIMA, ETS, ARDL, cointégration),
+  régression linéaire et logistique, plans d'expériences et ANOVA, ACP, apprentissage
+  automatique supervisé, NLP (Transformers, LLM, RAG)
+- **Outils** : R (dplyr, ggplot2, Quarto), Python (scikit-learn, PyTorch, Hugging Face),
+  EViews, Power BI (Power Query, DAX), Excel, SQL, Git/GitHub, LaTeX
+- **Langues** : français (bon niveau); anglais (intermédiaire)
 
-**Langues** : français, anglais ([niveau]) <!-- À COMPLÉTER -->
+## Activités et bénévolat
+
+- **Membre**, club d'analytique du sport, Université Laval
+- **Bénévole**, Société statistique du Canada (SSC), organisation du congrès à l'Université Laval
+
+## Intérêts
+
+Sport (football, tennis), voyages, lecture

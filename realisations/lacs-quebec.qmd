@@ -1,0 +1,40 @@
+---
+title: "État trophique des lacs du Québec"
+subtitle: "Projet d'équipe, 2026 · classification supervisée sur données ouvertes"
+description: "Prédire l'état trophique de 725 lacs à partir de données ouvertes fusionnées : régression logistique de Firth, forêts aléatoires, AdaBoost et SMOTE."
+categories: [Académique, Équipe, Apprentissage automatique]
+image: ../images/thumbnails/lacs.svg
+image-alt: "Lac stylisé avec un dégradé de couleurs"
+---
+
+[← Retour aux projets](../index.qmd#projets){.retour-projets}
+
+## Contexte
+
+L'**état trophique** d'un lac décrit sa richesse en nutriments, du lac pauvre et limpide
+(oligotrophe) au lac riche, propice aux algues (eutrophe). Le suivre aide à repérer les
+lacs qui se dégradent.
+
+## Ce que nous avons fait
+
+- nous avons **fusionné plusieurs sources de données ouvertes** du Québec, pour obtenir un
+  tableau de **725 lacs**;
+- nous avons **classé l'état trophique** avec plusieurs modèles : régression logistique
+  de **Firth**, **forêts aléatoires** et **AdaBoost**;
+- nous avons traité les **classes déséquilibrées** avec **SMOTE** (création d'exemples
+  synthétiques pour les classes rares).
+
+## Pourquoi nous avons choisi ces méthodes
+
+- La **régression logistique de Firth** corrige le biais de la régression logistique
+  classique quand une classe est rare ou que les données sont presque séparables.
+- Les **forêts aléatoires** et **AdaBoost** captent des effets non linéaires et des
+  interactions entre variables, sans les spécifier à l'avance.
+- **SMOTE** évite qu'un modèle prédise toujours la classe majoritaire.
+
+## Les compétences que j'ai mobilisées
+
+- préparation et **fusion de plusieurs sources de données ouvertes**;
+- **classification supervisée** et comparaison de modèles;
+- gestion des **classes déséquilibrées**;
+- travail en équipe sur un projet de bout en bout.

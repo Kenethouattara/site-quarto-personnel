@@ -1,62 +1,22 @@
 ---
-title: "Réalisations"
-subtitle: "Une sélection de travaux publiables, présentés dans une forme courte"
+title: "Projets"
+subtitle: "Toutes les réalisations, filtrables par catégorie"
 toc: false
+listing:
+  contents:
+    - realisations/portfolio-individuel.qmd
+    - realisations/projet-equipe-acp.qmd
+    - realisations/taln-travaux.qmd
+    - realisations/stage-hcp.qmd
+    - realisations/detection-routes.qmd
+    - realisations/lacs-quebec.qmd
+    - realisations/ventes-vin.qmd
+  type: grid
+  sort: false
+  categories: true
+  fields: [image, title, description, categories]
 ---
 
-Chaque réalisation commentée suit la même structure : **contexte**, **ce qui a été produit**,
-**outils et méthodes**, **vérifications**, **ce que la réalisation démontre**, puis
-**limites et pistes d'amélioration**.
-
-## Réalisations commentées
-
-::: {.grid}
-
-::: {.g-col-12 .g-col-md-6}
-::: {.card-realisation}
-#### 1 · Trace du portfolio individuel
-*Origine : portfolio GitHub individuel (STT-6230)*
-
-Version publique résumée de la semaine 6 du portfolio (graphiques avec `ggplot2` sur les séismes des îles Fidji). Le portfolio reste un dépôt privé.
-
-[Lire la fiche →](realisations/portfolio-individuel.qmd)
-:::
-:::
-
-::: {.g-col-12 .g-col-md-6}
-::: {.card-realisation}
-#### 2 · Tutoriel sur l'ACP en R
-*Origine : projet d'équipe (STT-6230)*
-
-Un tutoriel conçu en équipe pour apprendre à faire et à interpréter une analyse
-en composantes principales avec R.
-
-[Lire la fiche →](realisations/projet-equipe-acp.qmd)
-:::
-:::
-
-:::
-
-## Autres projets
-
-::: {.grid}
-
-::: {.g-col-12 .g-col-md-6}
-::: {.card-realisation}
-#### Traitement automatique de la langue
-*Cours IFT-7022 : modèles de langue et RAG*
-
-[Lire la fiche →](realisations/taln-travaux.qmd)
-:::
-:::
-
-::: {.g-col-12 .g-col-md-6}
-::: {.card-realisation}
-#### Analyse de données
-*Stage au HCP (modèle ARDL), plans d'expériences, détection d'objets (RDD2022)*
-
-[Lire la fiche →](realisations/analyse-donnees.qmd)
-:::
-:::
-
-:::
+Mes deux premières fiches sont les **réalisations commentées** du cours STT-6230. Pour chaque
+projet, je garde la même structure : le contexte, ce que j'ai fait, les outils et méthodes, ce
+que j'ai vérifié, ce que ça montre, puis les limites.

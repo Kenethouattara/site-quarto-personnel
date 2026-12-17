@@ -1,16 +1,202 @@
 /* Couleur d'accent inspirée du rouge de l'Université Laval */
 :root {
   --accent: #b5121b;
+  --accent-doux: rgba(181, 18, 27, 0.08);
+  --bordure: rgba(127, 127, 127, 0.25);
 }
 
+/* ---------- Titres de section numérotés (01, 02...) ---------- */
 h2 {
   border-bottom: 2px solid var(--accent);
-  padding-bottom: 0.25rem;
-  margin-top: 2rem;
+  padding-bottom: 0.35rem;
+  margin-top: 3.5rem;
+  font-weight: 800;
+  scroll-margin-top: 5rem;
+}
+
+.num-section {
+  color: var(--accent);
+  font-size: 0.9em;
+  font-weight: 600;
+  margin-right: 0.5rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Bandeau d'accueil (hero) ---------- */
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2.5rem;
+  padding: 3rem 0 2rem;
+}
+
+.hero-texte {
+  flex: 1 1 60%;
+}
+
+.hero-sur-titre {
+  display: inline-block;
+  color: var(--accent);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  margin-bottom: 0.5rem;
+}
+
+h1.hero-titre {
+  font-size: clamp(2.2rem, 5vw, 3.6rem);
+  font-weight: 800;
+  line-height: 1.1;
+  margin: 0.25rem 0 1rem;
+  border: none;
+}
+
+.hero-accroche {
+  display: block;
+  font-size: 1.25rem;
+  margin-bottom: 1rem;
+  max-width: 38rem;
+}
+
+.hero-info {
+  display: inline-block;
+  margin: 0 1.25rem 1.25rem 0;
+  opacity: 0.8;
+}
+
+.hero .btn {
+  margin: 0 0.5rem 0.5rem 0;
+}
+
+.hero-portrait {
+  flex: 0 0 auto;
+}
+
+.hero-portrait img {
+  width: clamp(160px, 22vw, 260px);
+  height: auto;
+  border-radius: 50%;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+@media (max-width: 767px) {
+  .hero {
+    flex-direction: column-reverse;
+    text-align: center;
+    padding-top: 1.5rem;
+  }
+  .hero-accroche {
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+/* ---------- Encarts (En bref, compétences) ---------- */
+.encart {
+  border: 1px solid var(--bordure);
+  border-top: 4px solid var(--accent);
+  border-radius: 8px;
+  padding: 1.1rem 1.25rem 0.75rem;
+  height: 100%;
+}
+
+.encart h4 {
+  margin-top: 0;
+  font-weight: 700;
+}
+
+.encart ul {
+  padding-left: 1.1rem;
+}
+
+/* ---------- Frise (expériences, formation) ---------- */
+.timeline {
+  position: relative;
+  margin: 1.5rem 0;
+  padding-left: 1.75rem;
+  border-left: 2px solid var(--bordure);
+}
+
+.timeline-item {
+  position: relative;
+  margin-bottom: 1.75rem;
+}
+
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  left: calc(-1.75rem - 7px);
+  top: 0.35rem;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-doux);
+}
+
+.timeline-date {
+  font-weight: 600;
+  color: var(--accent);
+  margin-right: 0.5rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.timeline-item h4 {
+  margin: 0.35rem 0 0.35rem;
+  font-weight: 700;
+}
+
+/* ---------- Cartes de projets (listing Quarto) ---------- */
+#liste-projets .card {
+  border: 1px solid var(--bordure);
+  border-radius: 10px;
+  overflow: hidden;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+#liste-projets .card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
+}
+
+#liste-projets .card-img-top {
+  object-fit: cover;
+}
+
+.listing-category,
+.quarto-category {
+  border-color: var(--accent) !important;
+  color: var(--accent) !important;
+}
+
+/* ---------- Contact ---------- */
+.contact {
+  text-align: center;
+  padding: 2.5rem 1rem;
+  border-radius: 12px;
+  background: var(--accent-doux);
+  margin-bottom: 2rem;
+}
+
+.contact h4 {
+  font-size: 1.8rem;
+  font-weight: 800;
+}
+
+.contact .btn {
+  margin: 0.25rem;
+}
+
+/* ---------- Pages de projet ---------- */
+.retour-projets {
+  display: inline-block;
+  margin-bottom: 1rem;
+  font-weight: 600;
+  text-decoration: none;
 }
 
 .card-realisation {
-  border: 1px solid rgba(127, 127, 127, 0.3);
+  border: 1px solid var(--bordure);
   border-left: 4px solid var(--accent);
   border-radius: 6px;
   padding: 1rem 1.25rem;
@@ -21,7 +207,14 @@ h2 {
   margin-top: 0;
 }
 
-.btn-primary {
-  background-color: var(--accent);
-  border-color: var(--accent);
+/* ---------- Badge de disponibilité ---------- */
+.badge-dispo {
+  display: inline-block;
+  margin: 0.25rem 0 0.5rem;
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+  background: rgba(25, 135, 84, 0.12);
+  color: #198754;
+  font-weight: 600;
+  font-size: 0.95rem;
 }

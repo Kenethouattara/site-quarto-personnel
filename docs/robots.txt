@@ -1,1 +1,1 @@
-Sitemap: https://Kenethouattara.github.io/site-quarto-personnel/sitemap.xml
+Sitemap: https://kenethouattara.github.io/site-quarto-personnel/sitemap.xml

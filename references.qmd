@@ -4,10 +4,85 @@ title: "Références"
 
 ## Cours
 
-- Nicosia, A. (2026). *STT-4230 / STT-6230 – Programmation pour la science des données*.
+- Nicosia, A. (2026). *STT-4230 / STT-6230 - Programmation pour la science des données*.
   Université Laval. [Site du cours](https://aureliennicosiaulaval.github.io/programmation-pour-la-science-des-donnees/)
   - [Consignes du site Quarto personnel](https://aureliennicosiaulaval.github.io/programmation-pour-la-science-des-donnees/site-personnel.html)
   - [Évaluations](https://aureliennicosiaulaval.github.io/programmation-pour-la-science-des-donnees/evaluations.html)
+
+## Mon inspiration pour le site
+
+Pour construire mon site, je me suis inspiré de ce type de portfolio, avec une page d'accueil
+en sections numérotées et les projets présentés sous forme de cartes :
+
+- Toé, D. *Portfolio Markdown* : 50 modèles de portfolio gratuits (licence MIT), en français
+  et en anglais, avec un guide pour générer le site et le publier sur GitHub Pages.
+  [djamal029.github.io/portfolio-markdown-templates](https://djamal029.github.io/portfolio-markdown-templates/)
+  - le modèle « y » en français, dont je me suis inspiré :
+    [djamal029.github.io/portfolio-markdown-templates/y/fr](https://djamal029.github.io/portfolio-markdown-templates/y/fr/index.html)
+  - le dépôt avec les modèles et la documentation :
+    [github.com/Djamal029/portfolio-markdown-templates](https://github.com/Djamal029/portfolio-markdown-templates)
+
+Je n'ai pas repris son code : j'ai refait la même idée avec Quarto et R, et je l'ai adaptée à
+mon parcours.
+
+## Autres ressources qui m'ont guidé pour construire mon portfolio
+
+J'ai aussi consulté ces guides et ces articles pour améliorer mon site : comment présenter
+mes projets, publier avec Quarto et GitHub Pages, et garder un travail reproductible.
+
+- Bryer, J. (2025). *Building a portfolio with GitHub and Quarto*.
+  [jbryer.github.io/portfoliotalk](https://jbryer.github.io/portfoliotalk/posts/2025-02-19-Github_Portfolio.html)
+- Menghani, D. (2023). *Create your data science portfolio with Quarto* (Posit Meetup).
+  [opensource.posit.co](https://opensource.posit.co/resources/videos/2023-01-24_meetup-deepsha-menghani-microsoft-create-your-data-science-portfolio-with-quarto/)
+- Handel, A. *Portfolio Creation* (cours Modern Data Science Tools).
+  [andreashandel.github.io/mds-tools](https://andreashandel.github.io/mds-tools/courses/fc6-portfolio-creation/portfolio-creation/portfolio-creation.html)
+- Timbers, T., Ostblom, J., Lee, M. et al. *Reproducible and Trustworthy Workflows for Data
+  Science*, chapitre « Quarto and GitHub Pages ». UBC.
+  [ubc-dsci.github.io](https://ubc-dsci.github.io/reproducible-and-trustworthy-workflows-for-data-science/lectures/930-quarto-ghpages.html)
+- Sandve, G. K., Nekrutenko, A., Taylor, J. et Hovig, E. (2013). Ten Simple Rules for
+  Reproducible Computational Research. *PLOS Computational Biology*, 9(10), e1003285.
+  [doi:10.1371/journal.pcbi.1003285](https://doi.org/10.1371/journal.pcbi.1003285)
+- Wilson, G., Bryan, J., Cranston, K., Kitzes, J., Nederbragt, L. et Teal, T. K. (2017). Good
+  enough practices in scientific computing. *PLOS Computational Biology*, 13(6), e1005510.
+  [doi:10.1371/journal.pcbi.1005510](https://doi.org/10.1371/journal.pcbi.1005510)
+
+## Outils et documentation pour générer mon portfolio avec Quarto et R
+
+- Quarto. *Document Listings* : c'est ce que j'utilise pour afficher mes projets en cartes
+  et les filtrer par catégorie. [quarto.org/docs/websites/website-listings.html](https://quarto.org/docs/websites/website-listings.html)
+- Quarto. *Website Navigation* : le menu et les liens vers les sections de l'accueil.
+  [quarto.org/docs/websites/website-navigation.html](https://quarto.org/docs/websites/website-navigation.html)
+- Quarto. *HTML Theming* : le thème, les couleurs et le fichier `theme.scss`.
+  [quarto.org/docs/output-formats/html-themes.html](https://quarto.org/docs/output-formats/html-themes.html)
+- Quarto. *Typst Basics* : pour produire mon CV en PDF d'une page.
+  [quarto.org/docs/output-formats/typst.html](https://quarto.org/docs/output-formats/typst.html)
+- Bootstrap Icons : les icônes du site. [icons.getbootstrap.com](https://icons.getbootstrap.com/)
+- Documentation des packages R que j'utilise dans mes scripts :
+  [FactoMineR](http://factominer.free.fr/), [factoextra](https://rpkgs.datanovia.com/factoextra/),
+  [forecast](https://pkg.robjhyndman.com/forecast/), [ggplot2](https://ggplot2.tidyverse.org/).
+
+## Données que j'ai utilisées
+
+- **Séismes des îles Fidji** (`quakes`) : jeu de données fourni avec R (package `datasets`),
+  à partir des données du Harvard PRIM-H project. R Core Team (2026). *R: A Language and
+  Environment for Statistical Computing*. [r-project.org](https://www.r-project.org/)
+- **Décathlon** (`decathlon`) : jeu de données du package FactoMineR. Lê, S., Josse, J. et
+  Husson, F. (2008). FactoMineR: An R Package for Multivariate Analysis. *Journal of
+  Statistical Software*, 25(1), 1-18.
+- **Recensement de la population 2021** : Statistique Canada, données par division de
+  recensement, utilisées sous la [Licence du gouvernement ouvert - Canada](https://www.statcan.gc.ca/fr/reference/licence).
+- **RDD2022** (dégradations routières) : Arya, D. et al. (2024). RDD2022: A multi-national
+  image dataset for automatic road damage detection. *Geoscience Data Journal*, 11(4).
+- **Route de la Forêt Montmorency** (photos de drone) : Nooralishahi, P., Ramos, G. et
+  Maldague, X. (2022). *Dataset for drone-based inspection of road pavement structures for
+  cracks*. Mendeley Data. [doi:10.17632/csd32bm8zx.1](https://doi.org/10.17632/csd32bm8zx.1)
+- **Ventes de vin en Australie** (série « Fortified », 1980 à 1995) : Hyndman, R. J.
+  *Time Series Data Library*, récupérée avec le package `tsdl` (Hyndman, R. J. et Yang, Y.,
+  2018). [github.com/FinYang/tsdl](https://github.com/FinYang/tsdl)
+- **Investissement et croissance au Maroc** : Banque mondiale, *World Development Indicators*
+  (PIB, FBCF, valeur ajoutée agricole, 1970 à 2023). [data.worldbank.org](https://data.worldbank.org/)
+- **Affinage par instructions (TALN)** : Taori, R. et al. (2023). *Stanford Alpaca: An
+  Instruction-following LLaMA model*. [github.com/tatsu-lab/stanford_alpaca](https://github.com/tatsu-lab/stanford_alpaca)
 
 ## Quarto et GitHub Pages
 
@@ -19,6 +94,7 @@ title: "Références"
 
 - Wickham, H., Çetinkaya-Rundel, M. et Grolemund, G. (2023). *R for Data Science* (2e éd.). O'Reilly. [r4ds.hadley.nz](https://r4ds.hadley.nz/)
 - Wickham, H. (2016). *ggplot2: Elegant Graphics for Data Analysis*. Springer. [ggplot2-book.org](https://ggplot2-book.org/)
+- Hyndman, R. J. et Athanasopoulos, G. (2021). *Forecasting: Principles and Practice* (3e éd.). OTexts. [otexts.com/fpp3](https://otexts.com/fpp3/)
 
 ## Analyse en composantes principales
 

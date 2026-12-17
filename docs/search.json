@@ -30,289 +30,527 @@
   {
     "objectID": "realisations.html",
     "href": "realisations.html",
-    "title": "Réalisations",
+    "title": "Projets",
     "section": "",
-    "text": "Chaque réalisation commentée suit la même structure : contexte, ce qui a été produit, outils et méthodes, vérifications, ce que la réalisation démontre, puis limites et pistes d’amélioration."
+    "text": "Mes deux premières fiches sont les réalisations commentées du cours STT-6230. Pour chaque projet, je garde la même structure : le contexte, ce que j’ai fait, les outils et méthodes, ce que j’ai vérifié, ce que ça montre, puis les limites.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nGraphiques avec ggplot2 : les séismes des îles Fidji\n\n\n\nRéalisation commentée\n\nAcadémique\n\nR\n\n\n\nSix figures construites couche par couche avec ggplot2 à partir des données quakes, avec vérifications et script reproductible.\n\n\n\n\n\n\n\n\n\n\n\n\nTutoriel interactif sur l’ACP en R\n\n\n\nRéalisation commentée\n\nAcadémique\n\nÉquipe\n\nR\n\n\n\nUn tutoriel learnr, en ligne, qui apprend à calculer et à interpréter une analyse en composantes principales avec R. J’ai rédigé les parties 3 et 4.\n\n\n\n\n\n\n\n\n\n\n\n\nModèles de langue et RAG\n\n\n\nAcadémique\n\nÉquipe\n\nPython\n\n\n\nUn système de question-réponse construit pas à pas : Pythia-410m entraîné puis affiné, puis Qwen2.5-3B avec et sans RAG. Le F1 passe de 0,12 à 0,60.\n\n\n\n\n\n\n\n\n\n\n\n\nInvestissement et croissance au Maroc\n\n\n\nStage\n\nÉconométrie\n\nEViews\n\n\n\nComparaison internationale de l’investissement du Maroc (ICOR) et modèle ARDL sur 1970-2023 : +1 % d’investissement, environ +0,4 % de PIB à long terme.\n\n\n\n\n\n\n\n\n\n\n\n\nDétection de dégradations routières\n\n\n\nAcadémique\n\nÉquipe\n\nPython\n\n\n\nLocaliser et classer fissures et nids-de-poule dans des photos de routes avec YOLO11n : 0,540 de mAP@50 sur le test, puis un essai sur une route du Québec.\n\n\n\n\n\n\n\n\n\n\n\n\nÉtat trophique des lacs du Québec\n\n\n\nAcadémique\n\nÉquipe\n\nApprentissage automatique\n\n\n\nPrédire l’état trophique de 725 lacs à partir de données ouvertes fusionnées : régression logistique de Firth, forêts aléatoires, AdaBoost et SMOTE.\n\n\n\n\n\n\n\n\n\n\n\n\nPrévision des ventes de vin en Australie\n\n\n\nAcadémique\n\nR\n\nSéries temporelles\n\n\n\nVentes mensuelles de vin fortifié en Australie (1980-1994) : SARIMA, ETS, TBATS et STL comparés sur deux années mises de côté. STL donne les meilleures prévisions.\n\n\n\n\n\nAucun article correspondant\n Retour au sommet"
   },
   {
-    "objectID": "realisations.html#réalisations-commentées",
-    "href": "realisations.html#réalisations-commentées",
-    "title": "Réalisations",
-    "section": "Réalisations commentées",
-    "text": "Réalisations commentées\n\n\n\n1 · Trace du portfolio individuel\nOrigine : portfolio GitHub individuel (STT-6230)\nVersion publique résumée de la semaine 6 du portfolio (graphiques avec ggplot2 sur les séismes des îles Fidji). Le portfolio reste un dépôt privé.\nLire la fiche →\n\n\n\n\n2 · Tutoriel sur l’ACP en R\nOrigine : projet d’équipe (STT-6230)\nUn tutoriel conçu en équipe pour apprendre à faire et à interpréter une analyse en composantes principales avec R.\nLire la fiche →"
+    "objectID": "realisations/taln-travaux.html",
+    "href": "realisations/taln-travaux.html",
+    "title": "Modèles de langue et RAG",
+    "section": "",
+    "text": "← Retour aux projets"
   },
   {
-    "objectID": "realisations.html#autres-projets",
-    "href": "realisations.html#autres-projets",
-    "title": "Réalisations",
-    "section": "Autres projets",
-    "text": "Autres projets\n\n\n\nTraitement automatique de la langue\nCours IFT-7022 : modèles de langue et RAG\nLire la fiche →\n\n\n\n\nAnalyse de données\nStage au HCP (modèle ARDL), plans d’expériences, détection d’objets (RDD2022)\nLire la fiche →"
+    "objectID": "realisations/taln-travaux.html#contexte",
+    "href": "realisations/taln-travaux.html#contexte",
+    "title": "Modèles de langue et RAG",
+    "section": "Contexte",
+    "text": "Contexte\nDans le cours IFT-7022 - Traitement automatique de la langue naturelle, j’ai fait deux travaux pratiques sur la même tâche : répondre à 50 questions sur les grands modèles de langue (GPT, Transformer, RLHF, DeepSeek, etc.) et comparer les réponses générées aux réponses de référence, avec la précision, le rappel et le F1 calculés sur les mots.\nJ’ai fait ces travaux en Python, avec Hugging Face Transformers, dans des notebooks Google Colab. J’ai réalisé le TP2 en équipe de trois.\n\n\n\nF1 moyen sur les 50 questions, du modèle de départ au système RAG retenu."
+  },
+  {
+    "objectID": "realisations/taln-travaux.html#tp2-adapter-un-petit-modèle-de-langue",
+    "href": "realisations/taln-travaux.html#tp2-adapter-un-petit-modèle-de-langue",
+    "title": "Modèles de langue et RAG",
+    "section": "TP2 : adapter un petit modèle de langue",
+    "text": "TP2 : adapter un petit modèle de langue\nNous partons de EleutherAI/pythia-410m (environ 410 millions de paramètres) et améliorons ses réponses en trois étapes :\n\n\n\n\n\n\n\n\nTâche\nCe qui change\nF1 moyen\n\n\n\n\n1\nmodèle pré-entraîné utilisé tel quel\n0,117\n\n\n2\npoursuite du pré-entraînement sur des articles Wikipédia du domaine\n0,169\n\n\n3\naffinage par instructions sur un sous-ensemble d’Alpaca\n0,256\n\n\n\nCe que j’en retiens : le pré-entraînement apprend au modèle le vocabulaire du domaine (il ne confond plus le Transformer avec un transformateur électrique), mais c’est l’affinage par instructions qui lui apprend le format question-réponse. Les réponses gardent encore des répétitions et des hallucinations."
+  },
+  {
+    "objectID": "realisations/taln-travaux.html#tp3-comparer-une-approche-avec-et-sans-rag",
+    "href": "realisations/taln-travaux.html#tp3-comparer-une-approche-avec-et-sans-rag",
+    "title": "Modèles de langue et RAG",
+    "section": "TP3 : comparer une approche avec et sans RAG",
+    "text": "TP3 : comparer une approche avec et sans RAG\nLe TP3 garde les mêmes questions mais interdit tout entraînement. Nous utilisons un modèle plus gros, Qwen/Qwen2.5-3B-Instruct (3,09 milliards de paramètres), de deux façons :\n\nsans RAG : le modèle répond avec ses seules connaissances;\navec RAG (génération augmentée par la recherche) : pour chaque question, nous cherchons d’abord les passages Wikipédia pertinents parmi 747, puis nous les donnons au modèle.\n\nNous faisons la recherche en deux temps : un encodeur (BGE) et un index FAISS trouvent 20 candidats, puis un reranker les reclasse plus finement.\n\n\nrag.ipynb · Recherche puis reclassement\n\ndef retrieve_candidates(question, n_candidates=20):\n    # Recherche FAISS : (indice du passage, score cosinus), du plus au moins pertinent\n    q_emb = embedder.encode([question], prompt=QUERY_PREFIX, normalize_embeddings=True,\n                            convert_to_numpy=True).astype(\"float32\")\n    scores, ids = index.search(q_emb, n_candidates)\n    return [(int(i), float(s)) for i, s in zip(ids[0], scores[0])]\n\ndef rerank(question, candidates):\n    # Reclasse les candidats avec le cross-encodeur (score de pertinence plus fin)\n    scores = reranker.predict([(question, passage_texts[i]) for i, _ in candidates])\n    order = np.argsort(-scores)\n    return [(candidates[j][0], float(scores[j])) for j in order]\n\nNous avons testé 8 configurations (1, 3, 5 ou 10 passages, avec ou sans reranker).\n\n\n\nApproche\nF1 moyen\n\n\n\n\nQwen2.5-3B sans RAG\n0,286\n\n\nQwen2.5-3B avec RAG (5 passages, avec reranker)\n0,598\n\n\n\n\nLes 8 configurations RAG battent toutes l’approche sans RAG (F1 de 0,475 à 0,598).\nLe RAG fait mieux sur 47 questions sur 50. Le gain moyen de F1 est de +0,31 (intervalle de confiance à 95 % par bootstrap : 0,26 à 0,37), et le test des rangs signés de Wilcoxon donne p ≈ 2 × 10⁻⁹.\nLe reranker améliore le F1 pour chaque nombre de passages.\n\nConclusion : passer de Pythia à Qwen sans RAG n’apporte que +0,03 de F1, alors que le modèle est 7,6 fois plus gros. C’est l’accès aux documents, plus que la taille du modèle, qui fait la différence : sans RAG, le modèle ignore les faits postérieurs à ses données d’entraînement."
+  },
+  {
+    "objectID": "realisations/taln-travaux.html#outils",
+    "href": "realisations/taln-travaux.html#outils",
+    "title": "Modèles de langue et RAG",
+    "section": "Outils",
+    "text": "Outils\nPython, Google Colab, Hugging Face Transformers, sentence-transformers, FAISS, pandas, SciPy."
+  },
+  {
+    "objectID": "realisations/taln-travaux.html#limites",
+    "href": "realisations/taln-travaux.html#limites",
+    "title": "Modèles de langue et RAG",
+    "section": "Limites",
+    "text": "Limites\n\nJ’ai choisi le nombre de passages sur les 50 questions de test, faute de jeu de validation séparé : le score retenu est donc un peu optimiste.\nLe F1 sur les mots pénalise les bonnes réponses formulées autrement; j’ai ajouté une similarité sémantique en complément."
   },
   {
     "objectID": "realisations/projet-equipe-acp.html",
     "href": "realisations/projet-equipe-acp.html",
-    "title": "Réalisation 2 · Tutoriel sur l’ACP en R",
+    "title": "Tutoriel interactif sur l’ACP en R",
     "section": "",
-    "text": "Le projet d’équipe est la plus grosse évaluation du cours STT-6230 (30 %). Chaque équipe produit, dans un dépôt GitHub partagé, un livrable reproductible dans un format approuvé : rapport, tableau de bord, application, tutoriel ou outil R. Notre équipe a choisi un tutoriel sur l’analyse en composantes principales (ACP) en R, qui guide un débutant étape par étape."
+    "text": "← Retour aux projets\nOuvrir le tutoriel en ligne"
   },
   {
     "objectID": "realisations/projet-equipe-acp.html#contexte",
     "href": "realisations/projet-equipe-acp.html#contexte",
-    "title": "Réalisation 2 · Tutoriel sur l’ACP en R",
-    "section": "",
-    "text": "Le projet d’équipe est la plus grosse évaluation du cours STT-6230 (30 %). Chaque équipe produit, dans un dépôt GitHub partagé, un livrable reproductible dans un format approuvé : rapport, tableau de bord, application, tutoriel ou outil R. Notre équipe a choisi un tutoriel sur l’analyse en composantes principales (ACP) en R, qui guide un débutant étape par étape."
+    "title": "Tutoriel interactif sur l’ACP en R",
+    "section": "Contexte",
+    "text": "Contexte\nLe projet d’équipe est la plus grosse évaluation du cours STT-4230/6230. Avec mon équipe de trois, nous avons produit, dans un dépôt GitHub partagé, un livrable reproductible : un tutoriel interactif sur l’analyse en composantes principales (ACP), écrit avec learnr et publié sur shinyapps.io. Il s’adresse à des étudiants qui connaissent les bases de R mais découvrent l’ACP.\nDans le tutoriel, nous utilisons plusieurs jeux de données : iris et mtcars pour présenter le principe, decathlon (FactoMineR) pour le calcul pas à pas et l’interprétation, puis les 293 divisions de recensement du Canada (Recensement 2021, Statistique Canada) pour l’application à des données réelles, dont celles du Québec."
   },
   {
-    "objectID": "realisations/projet-equipe-acp.html#ce-qui-a-été-produit",
-    "href": "realisations/projet-equipe-acp.html#ce-qui-a-été-produit",
-    "title": "Réalisation 2 · Tutoriel sur l’ACP en R",
-    "section": "Ce qui a été produit",
-    "text": "Ce qui a été produit\n\nle tutoriel sur l’ACP : préparation des données, calcul de l’ACP, choix du nombre d’axes et interprétation des résultats à l’aide de graphiques;\nle dépôt d’équipe : README, script de préparation des données, documentation, issues et suivi des contributions;\nune présentation et une revue de code lors de la défense en semaine 14.\n\n\nMa contribution : [parties rédigées, code écrit, revue des contributions des autres]"
+    "objectID": "realisations/projet-equipe-acp.html#ma-contribution",
+    "href": "realisations/projet-equipe-acp.html#ma-contribution",
+    "title": "Tutoriel interactif sur l’ACP en R",
+    "section": "Ma contribution",
+    "text": "Ma contribution\nJ’ai rédigé les parties 3 (Mise en œuvre) et 4 (Interprétation des résultats), sur le jeu decathlon :\n\nPartie 3 : préparation du tableau, centrage-réduction, matrice des corrélations, valeurs et vecteurs propres, coordonnées des individus et des variables, puis vérification avec FactoMineR::PCA();\nPartie 4 : choix du nombre d’axes (trois critères), qualité de représentation (cos²) et contributions des variables et des individus, retour aux données brutes, biplot, limites;\ndes quiz notés et des exercices à chaque étape;\nla préparation des données de ces parties (scripts/02_preparation_decathlon.R).\n\nLes deux autres membres ont rédigé le principe de la méthode (partie 2), puis l’application aux données du recensement (parties 5 et 6)."
   },
   {
-    "objectID": "realisations/projet-equipe-acp.html#outils-et-méthodes",
-    "href": "realisations/projet-equipe-acp.html#outils-et-méthodes",
-    "title": "Réalisation 2 · Tutoriel sur l’ACP en R",
-    "section": "Outils et méthodes",
-    "text": "Outils et méthodes\nR, Quarto, Git et GitHub (branches, issues, pull requests), et l’ACP comme méthode statistique."
+    "objectID": "realisations/projet-equipe-acp.html#le-cœur-du-calcul-partie-3",
+    "href": "realisations/projet-equipe-acp.html#le-cœur-du-calcul-partie-3",
+    "title": "Tutoriel interactif sur l’ACP en R",
+    "section": "Le cœur du calcul (partie 3)",
+    "text": "Le cœur du calcul (partie 3)\nJe calcule d’abord l’ACP avec R de base, pour que chaque étape soit visible, puis je la vérifie avec FactoMineR. Voici l’essentiel du code, en version courte :\n\n\nPartie 3 · ACP pas à pas sur le décathlon\n\n# Données\nX &lt;- donnees_deca[, 2:11]\nrownames(X) &lt;- donnees_deca$athlete\n\n# Centrer et réduire\necart_type_n &lt;- function(x) sqrt(mean((x - mean(x))^2))  # écart-type calculé avec n\nZ &lt;- apply(X, 2, function(x) (x - mean(x)) / ecart_type_n(x))\n\n# Matrice des corrélations et valeurs propres\nR  &lt;- t(Z) %*% Z / nrow(Z)\nvp &lt;- eigen(R, symmetric = TRUE)$values\ninertie &lt;- 100 * vp / sum(vp)  # part de variance de chaque axe\n\n# Vérification avec FactoMineR\nlibrary(FactoMineR)\nacp &lt;- PCA(X, scale.unit = TRUE, ncp = 10, graph = FALSE)\nall.equal(acp$eig[, 1], vp, check.attributes = FALSE)\n\nEnsuite, dans le tutoriel, je trace ces graphiques, à chaque fois avec un exercice et un quiz :\n\nPart de varianceNuage des athlètesCercle des corrélations\n\n\n\n\n\nPart de variance expliquée par chacun des 10 axes.\n\n\n\n\n\n\n\nLes performances sur le premier plan factoriel, colorées selon la compétition (JO ou Décastar).\n\n\n\n\n\n\n\nLes 10 épreuves sur le premier plan; les points, en variable supplémentaire, suivent l’axe 1.\n\n\n\n\n\nJ’ai refait ces figures pour le site avec le code R du tutoriel et les mêmes données."
   },
   {
-    "objectID": "realisations/projet-equipe-acp.html#ce-qui-a-été-vérifié",
-    "href": "realisations/projet-equipe-acp.html#ce-qui-a-été-vérifié",
-    "title": "Réalisation 2 · Tutoriel sur l’ACP en R",
-    "section": "Ce qui a été vérifié",
-    "text": "Ce qui a été vérifié\n\nle code du tutoriel se relance du début à la fin sans erreur;\nles résultats et les interprétations ont été relus par l’équipe;\n[autre vérification réellement faite]"
+    "objectID": "realisations/projet-equipe-acp.html#interprétation-partie-4",
+    "href": "realisations/projet-equipe-acp.html#interprétation-partie-4",
+    "title": "Tutoriel interactif sur l’ACP en R",
+    "section": "Interprétation (partie 4)",
+    "text": "Interprétation (partie 4)\nLes deux premiers axes expliquent 32,7 % et 17,4 % de la variance. Je combine trois critères pour choisir le nombre d’axes :\n\n\n\nCritère\nCe que l’on calcule\nAxes suggérés\n\n\n\n\nKaiser\nvaleurs propres supérieures à 1\n4\n\n\nÉboulis\ncoude de la courbe des valeurs propres\n4\n\n\nPart cumulée\nseuil de 70 % de la variance\n4\n\n\n\nNous retenons 4 axes, qui expliquent 74,7 % de la variance totale, lus sur deux plans (1-2 et 3-4). Sur le premier axe, les épreuves de vitesse (100 m, 110 m haies, 400 m) s’opposent à la longueur : un temps court est une bonne performance, donc les athlètes rapides sont aussi ceux qui sautent loin. Les points, très corrélés à l’axe 1, montrent que l’axe 1 résume la performance globale : les médaillés olympiques (Sebrle, Clay, Karpov) sont à droite."
+  },
+  {
+    "objectID": "realisations/projet-equipe-acp.html#application-aux-données-du-recensement-partie-5",
+    "href": "realisations/projet-equipe-acp.html#application-aux-données-du-recensement-partie-5",
+    "title": "Tutoriel interactif sur l’ACP en R",
+    "section": "Application aux données du recensement (partie 5)",
+    "text": "Application aux données du recensement (partie 5)\nLa partie 5, rédigée par un coéquipier, applique la même démarche aux 293 divisions de recensement du Canada (12 variables actives : revenu, emploi, âge, scolarité, immigration, ménages). La question : quelles provinces se ressemblent sur le plan socioéconomique ? Il retient trois axes (80,6 % de la variance). L’axe 1 oppose les divisions actives et aisées aux divisions vieillissantes; l’axe 2 traduit un gradient de défavorisation.\n\n\n\nDivisions de recensement sur le premier plan, avec le centre de chaque province. Le Québec est en bas à gauche : population plus âgée, mais moins défavorisée que la moyenne.\n\n\nAdapté de Statistique Canada, Profil du recensement 2021 (98-401-X2021004), 2021. Cela ne constitue pas une approbation de ce produit par Statistique Canada."
   },
   {
     "objectID": "realisations/projet-equipe-acp.html#justification-technique-stt-6230",
     "href": "realisations/projet-equipe-acp.html#justification-technique-stt-6230",
-    "title": "Réalisation 2 · Tutoriel sur l’ACP en R",
+    "title": "Tutoriel interactif sur l’ACP en R",
     "section": "Justification technique (STT-6230)",
-    "text": "Justification technique (STT-6230)\n\n\nStandardiser les variables : elles n’ont pas la même unité. Sans standardisation, les variables aux plus grandes valeurs domineraient l’analyse.\nCalcul avec prcomp() : cette fonction est incluse dans R, donc le tutoriel ne demande aucun package de plus pour le calcul. Elle est aussi recommandée pour sa précision numérique.\nValidation : les résultats ont été recalculés d’une seconde façon, à partir de la matrice de corrélation (eigen()), pour confirmer qu’ils sont identiques."
+    "text": "Justification technique (STT-6230)\n\nStandardiser les variables : les épreuves n’ont pas la même unité (secondes et mètres) ni la même dispersion. Sans standardisation, le 1500 m, aux plus grandes valeurs, dominerait l’analyse.\nCalcul en R de base, vérifié avec FactoMineR : eigen() sur la matrice des corrélations rend chaque étape visible pour un débutant; PCA() sert ensuite de contrôle, avec all.equal().\nPoints en variable supplémentaire : le total des points est calculé à partir des 10 épreuves; actif, il compterait la performance deux fois.\nReproductibilité : renv.lock fige les versions des packages, et le tutoriel se relance avec rmarkdown::run(\"reports/tutoriel_acp.Rmd\")."
   },
   {
-    "objectID": "realisations/projet-equipe-acp.html#ce-que-la-réalisation-démontre",
-    "href": "realisations/projet-equipe-acp.html#ce-que-la-réalisation-démontre",
-    "title": "Réalisation 2 · Tutoriel sur l’ACP en R",
-    "section": "Ce que la réalisation démontre",
-    "text": "Ce que la réalisation démontre\nJe sais appliquer une méthode statistique, l’expliquer simplement à un public débutant et travailler à plusieurs sur un même dépôt de code."
+    "objectID": "realisations/projet-equipe-acp.html#ce-que-jai-vérifié",
+    "href": "realisations/projet-equipe-acp.html#ce-que-jai-vérifié",
+    "title": "Tutoriel interactif sur l’ACP en R",
+    "section": "Ce que j’ai vérifié",
+    "text": "Ce que j’ai vérifié\n\nles valeurs propres et les coordonnées calculées en R de base sont identiques à celles de PCA() (all.equal() renvoie TRUE);\nles données préparées ne contiennent ni valeur manquante ni athlète en double;\nle tutoriel se relance de bout en bout et nous l’avons déployé en ligne."
+  },
+  {
+    "objectID": "realisations/projet-equipe-acp.html#ce-que-ça-montre",
+    "href": "realisations/projet-equipe-acp.html#ce-que-ça-montre",
+    "title": "Tutoriel interactif sur l’ACP en R",
+    "section": "Ce que ça montre",
+    "text": "Ce que ça montre\nJe sais appliquer une méthode statistique, l’expliquer pas à pas à un public débutant, vérifier mes calculs par une seconde méthode et travailler à plusieurs sur un même dépôt."
   },
   {
     "objectID": "realisations/projet-equipe-acp.html#limites-et-pistes-damélioration",
     "href": "realisations/projet-equipe-acp.html#limites-et-pistes-damélioration",
-    "title": "Réalisation 2 · Tutoriel sur l’ACP en R",
+    "title": "Tutoriel interactif sur l’ACP en R",
     "section": "Limites et pistes d’amélioration",
-    "text": "Limites et pistes d’amélioration\n[Une limite réelle du tutoriel, p. ex. un seul jeu de données d’exemple]"
+    "text": "Limites et pistes d’amélioration\n\nLe jeu decathlon ne compte que 41 athlètes : les contributions individuelles y sont instables.\nLes quiz vérifient la compréhension, mais pas la capacité à refaire l’analyse sur un nouveau jeu de données; un exercice final « libre » serait utile."
   },
   {
-    "objectID": "realisations/analyse-donnees.html",
-    "href": "realisations/analyse-donnees.html",
-    "title": "Autres projets en analyse de données",
+    "objectID": "realisations/lacs-quebec.html",
+    "href": "realisations/lacs-quebec.html",
+    "title": "État trophique des lacs du Québec",
     "section": "",
-    "text": "Contexte : stage de fin d’année de l’INSEA, réalisé en binôme au Haut-Commissariat au Plan.\nCe qui a été fait : une comparaison de l’investissement du Maroc avec celui d’autres pays, puis un modèle économétrique (ARDL) qui mesure l’effet de l’investissement sur la croissance, à court et à long terme.\nCe qui a été remis : un rapport de stage soutenu devant un jury de l’INSEA.\nOutils : EViews, Excel."
+    "text": "← Retour aux projets"
   },
   {
-    "objectID": "realisations/analyse-donnees.html#investissement-et-croissance-au-maroc-stage-au-hcp-2025",
-    "href": "realisations/analyse-donnees.html#investissement-et-croissance-au-maroc-stage-au-hcp-2025",
-    "title": "Autres projets en analyse de données",
-    "section": "",
-    "text": "Contexte : stage de fin d’année de l’INSEA, réalisé en binôme au Haut-Commissariat au Plan.\nCe qui a été fait : une comparaison de l’investissement du Maroc avec celui d’autres pays, puis un modèle économétrique (ARDL) qui mesure l’effet de l’investissement sur la croissance, à court et à long terme.\nCe qui a été remis : un rapport de stage soutenu devant un jury de l’INSEA.\nOutils : EViews, Excel."
+    "objectID": "realisations/lacs-quebec.html#contexte",
+    "href": "realisations/lacs-quebec.html#contexte",
+    "title": "État trophique des lacs du Québec",
+    "section": "Contexte",
+    "text": "Contexte\nL’état trophique d’un lac décrit sa richesse en nutriments, du lac pauvre et limpide (oligotrophe) au lac riche, propice aux algues (eutrophe). Le suivre aide à repérer les lacs qui se dégradent."
   },
   {
-    "objectID": "realisations/analyse-donnees.html#planification-des-expériences-stt-41007230",
-    "href": "realisations/analyse-donnees.html#planification-des-expériences-stt-41007230",
-    "title": "Autres projets en analyse de données",
-    "section": "Planification des expériences (STT-4100/7230)",
-    "text": "Planification des expériences (STT-4100/7230)\nContexte : cours sur la planification et l’analyse d’expériences.\nObjectif : construire un plan qui permet de mesurer l’effet de plusieurs facteurs avec le moins d’essais possible, puis analyser les résultats.\nDémarche : [type de plan utilisé (factoriel, en blocs, etc.), analyse de la variance, vérification des hypothèses du modèle] \nCe qui a été remis : [rapport ou devoir]"
+    "objectID": "realisations/lacs-quebec.html#ce-que-nous-avons-fait",
+    "href": "realisations/lacs-quebec.html#ce-que-nous-avons-fait",
+    "title": "État trophique des lacs du Québec",
+    "section": "Ce que nous avons fait",
+    "text": "Ce que nous avons fait\n\nnous avons fusionné plusieurs sources de données ouvertes du Québec, pour obtenir un tableau de 725 lacs;\nnous avons classé l’état trophique avec plusieurs modèles : régression logistique de Firth, forêts aléatoires et AdaBoost;\nnous avons traité les classes déséquilibrées avec SMOTE (création d’exemples synthétiques pour les classes rares)."
   },
   {
-    "objectID": "realisations/analyse-donnees.html#méthodes-danalyse-de-données",
-    "href": "realisations/analyse-donnees.html#méthodes-danalyse-de-données",
-    "title": "Autres projets en analyse de données",
-    "section": "Méthodes d’analyse de données",
-    "text": "Méthodes d’analyse de données\n\nContexte : [cours ou cadre du projet]\nObjectif : [question à laquelle l’analyse répond]\nDémarche : [méthodes appliquées et justification]\nCe qui a été remis : [rapport, code, présentation]"
+    "objectID": "realisations/lacs-quebec.html#pourquoi-nous-avons-choisi-ces-méthodes",
+    "href": "realisations/lacs-quebec.html#pourquoi-nous-avons-choisi-ces-méthodes",
+    "title": "État trophique des lacs du Québec",
+    "section": "Pourquoi nous avons choisi ces méthodes",
+    "text": "Pourquoi nous avons choisi ces méthodes\n\nLa régression logistique de Firth corrige le biais de la régression logistique classique quand une classe est rare ou que les données sont presque séparables.\nLes forêts aléatoires et AdaBoost captent des effets non linéaires et des interactions entre variables, sans les spécifier à l’avance.\nSMOTE évite qu’un modèle prédise toujours la classe majoritaire."
   },
   {
-    "objectID": "realisations/analyse-donnees.html#détection-de-dégradations-routières-projet-déquipe-en-apprentissage-automatique",
-    "href": "realisations/analyse-donnees.html#détection-de-dégradations-routières-projet-déquipe-en-apprentissage-automatique",
-    "title": "Autres projets en analyse de données",
-    "section": "Détection de dégradations routières (projet d’équipe en apprentissage automatique)",
-    "text": "Détection de dégradations routières (projet d’équipe en apprentissage automatique)\nContexte : projet d’équipe en apprentissage automatique sur la détection d’objets dans des images de routes, avec le jeu de données public RDD2022 (Road Damage Dataset).\nObjectif : repérer et classer automatiquement les dégradations de la chaussée (fissures, nids-de-poule, etc.) dans des photos.\nDémarche :\n\nExploration du jeu de données : classes de dégradations, répartition des annotations.\nPréparation des images et des annotations pour l’entraînement.\nEntraînement d’un modèle de détection d’objets. \nÉvaluation du modèle. \n\nCe qui a été remis : [rapport, présentation, code]"
+    "objectID": "realisations/lacs-quebec.html#les-compétences-que-jai-mobilisées",
+    "href": "realisations/lacs-quebec.html#les-compétences-que-jai-mobilisées",
+    "title": "État trophique des lacs du Québec",
+    "section": "Les compétences que j’ai mobilisées",
+    "text": "Les compétences que j’ai mobilisées\n\npréparation et fusion de plusieurs sources de données ouvertes;\nclassification supervisée et comparaison de modèles;\ngestion des classes déséquilibrées;\ntravail en équipe sur un projet de bout en bout."
   },
   {
     "objectID": "cv.html",
     "href": "cv.html",
     "title": "CV",
     "section": "",
-    "text": "Profil : étudiant en statistique et en économie appliquée, inscrit en parallèle à une maîtrise à l’Université Laval et à un cycle d’ingénieur à l’INSEA. Intérêt pour l’analyse de données, la statistique officielle et l’analyse économique."
+    "text": "Télécharger le CV en PDF (une page)\nQuébec (QC) · fahd-keneth.ouattara.1@ulaval.ca · GitHub"
+  },
+  {
+    "objectID": "cv.html#profil",
+    "href": "cv.html#profil",
+    "title": "CV",
+    "section": "Profil",
+    "text": "Profil\nÉtudiant à la maîtrise en statistique, je cherche un emploi étudiant ou un stage en analyse de données. Je programme en R et en Python, je sais transformer des données brutes en tableaux prêts pour l’analyse et je présente mes résultats avec ggplot2, Quarto et Power BI. Mes projets (détection des dégradations routières, état trophique des lacs du Québec, système question-réponse RAG) et mon stage au Haut-Commissariat au Plan m’ont appris à mener une analyse de bout en bout, de la préparation des données à l’interprétation des résultats."
   },
   {
     "objectID": "cv.html#formation",
     "href": "cv.html#formation",
     "title": "CV",
     "section": "Formation",
-    "text": "Formation\n\n\n\n\n\n\n\n\nAnnées\nDiplôme\nÉtablissement\n\n\n\n\n2025 – 2027\nMaîtrise en statistique (en cours)\nUniversité Laval, Québec\n\n\n2023 – 2027\nCycle ingénieur en économie appliquée, statistique et big data (en cours)\nINSEA, Rabat, Maroc\n\n\n2021 – 2023\nLicence en mathématiques appliquées (DEUG obtenu)\n[Établissement, pays]"
+    "text": "Formation\n\nMaîtrise en statistique, Université Laval, Québec (depuis 2025, fin prévue en 2027) : arrivé en échange en 2025, puis admis à la maîtrise. Cours de statistique mathématique avancée, statistique non paramétrique, statistique computationnelle, théorie et méthodes de la régression, méthodes d’analyse de données, séries chronologiques, planification des expériences, apprentissage automatique et traitement du langage naturel.\nCycle ingénieur d’État en économie appliquée, statistique et big data, Institut national de statistique et d’économie appliquée (INSEA), Rabat, Maroc (depuis 2023, fin prévue en 2027) : cours de statistique et d’économie qui fondent mon intérêt pour l’économie, l’assurance et la finance.\nLicence en sciences mathématiques et informatique appliquée (L1 et L2), Université Mohammed Ier, Oujda, Maroc (2021 à 2023) : formation qui m’a permis de réussir le concours d’entrée au cycle ingénieur de l’INSEA."
   },
   {
-    "objectID": "cv.html#expérience",
-    "href": "cv.html#expérience",
+    "objectID": "cv.html#expériences",
+    "href": "cv.html#expériences",
     "title": "CV",
-    "section": "Expérience",
-    "text": "Expérience\nStage de fin d’année · Haut-Commissariat au Plan, Maroc (2025)\nImpact de l’investissement sur la croissance économique du Maroc : comparaison internationale et modèle économétrique ARDL (EViews, Excel).\nStage d’observation · Institut National de la Statistique et de la Démographie, Burkina Faso (année à compléter)\nRevue de littérature sur la statistique officielle et sur les méthodes d’analyse de la pauvreté."
+    "section": "Expériences",
+    "text": "Expériences\nStagiaire en analyse économique : Haut-Commissariat au Plan (HCP), Direction de la Prévision et de la Prospective, Rabat (juin à octobre 2025)\n\nÉtude en binôme de l’impact de l’investissement sur la croissance marocaine : comparaison internationale de l’effort d’investissement (FBCF/PIB) et de son efficacité (ICOR), analyse de la FBCF par secteur.\nModèle ARDL sur 1970-2023 (EViews) : tests de stationnarité, test de cointégration aux bornes de Pesaran, modèle à correction d’erreur et tests de diagnostic.\n\nStagiaire : Institut national de la statistique et de la démographie (INSD), Ouagadougou, Burkina Faso (22 juillet au 1er septembre 2024)\n\nAnalyse des indicateurs de pauvreté monétaire et multidimensionnelle.\nDécouverte du processus de production des statistiques publiques (collecte, traitement, diffusion) et revue de littérature sur les pratiques de plusieurs pays.\n\nMembre fondateur, volet Statistique et stratégie : Dira Consulting, cabinet de conseil en cours de création (depuis 2024)\n\nMise en place, avec des camarades, d’un cabinet orienté statistique et stratégie, assurance, données, finance quantitative et IA."
   },
   {
-    "objectID": "cv.html#engagement",
-    "href": "cv.html#engagement",
+    "objectID": "cv.html#projets",
+    "href": "cv.html#projets",
     "title": "CV",
-    "section": "Engagement",
-    "text": "Engagement\nMembre du pôle Statistique & Stratégie d’entreprise · Dira Consulting"
+    "section": "Projets",
+    "text": "Projets\n\nDétection automatique des dégradations routières (projet d’équipe, 2026) : détection d’objets par apprentissage profond sur le jeu de données RDD2022 (fissures, nids-de-poule), évaluation par mAP.\nÉtat trophique des lacs du Québec (projet d’équipe, 2026) : fusion de données ouvertes sur 725 lacs; régression logistique de Firth, forêts aléatoires, AdaBoost et SMOTE pour des classes déséquilibrées.\nSystème question-réponse RAG vs non-RAG (2026) : LLM Qwen2.5 et recherche dense avec FAISS; le RAG double le F1 et réduit fortement les hallucinations.\nPrévision des ventes de vin en Australie (séries chronologiques) : modèles SARIMA, ETS, TBATS et STL comparés sur un échantillon test.\nTutoriel sur l’analyse en composantes principales en R (projet d’équipe) : mise en place d’un tutoriel en R et Quarto sur un dépôt GitHub partagé."
   },
   {
     "objectID": "cv.html#compétences",
     "href": "cv.html#compétences",
     "title": "CV",
     "section": "Compétences",
-    "text": "Compétences\n\nStatistique : inférence, ACP, plans d’expériences, séries temporelles (ARDL)\nApprentissage automatique : traitement automatique de la langue (LLM, RAG), détection d’objets\nProgrammation : R (dplyr, ggplot2, Quarto), Python (modèles de langue, RAG, Google Colab) \nOutils : Power BI, Excel, EViews, Git et GitHub\n\nLangues : français, anglais ([niveau])"
+    "text": "Compétences\n\nMéthodes : économétrie et séries temporelles (SARIMA, ETS, ARDL, cointégration), régression linéaire et logistique, plans d’expériences et ANOVA, ACP, apprentissage automatique supervisé, NLP (Transformers, LLM, RAG)\nOutils : R (dplyr, ggplot2, Quarto), Python (scikit-learn, PyTorch, Hugging Face), EViews, Power BI (Power Query, DAX), Excel, SQL, Git/GitHub, LaTeX\nLangues : français (bon niveau); anglais (intermédiaire)"
+  },
+  {
+    "objectID": "cv.html#activités-et-bénévolat",
+    "href": "cv.html#activités-et-bénévolat",
+    "title": "CV",
+    "section": "Activités et bénévolat",
+    "text": "Activités et bénévolat\n\nMembre, club d’analytique du sport, Université Laval\nBénévole, Société statistique du Canada (SSC), organisation du congrès à l’Université Laval"
+  },
+  {
+    "objectID": "cv.html#intérêts",
+    "href": "cv.html#intérêts",
+    "title": "CV",
+    "section": "Intérêts",
+    "text": "Intérêts\nSport (football, tennis), voyages, lecture"
   },
   {
     "objectID": "index.html",
     "href": "index.html",
     "title": "Fahd Keneth Ouattara",
     "section": "",
-    "text": "Je suis étudiant à la maîtrise en statistique à l’Université Laval et, en parallèle, au cycle d’ingénieur en économie appliquée, statistique et big data de l’INSEA (Rabat, Maroc). Je m’intéresse à l’analyse de données et à la statistique appliquée, et surtout aux analyses reproductibles : un code lisible, des rapports qui se régénèrent à partir des sources et un historique de travail suivi avec Git.\nCe site présente une sélection de travaux réalisés pendant la session d’automne 2026, principalement dans les cours STT-6230 – Programmation pour la science des données et IFT-7022 – Traitement automatique de la langue naturelle."
+    "text": "Étudiant à la maîtrise en statistique · Université Laval, Québec\n Disponible pour un stage ou un emploi étudiant\n\n\nJe transforme des données en analyses claires et reproductibles : statistique, R, Python et apprentissage automatique, du nettoyage des données jusqu’au rapport.\n Québec, Canada  Maîtrise à Laval et cycle ingénieur à l’INSEA\n Télécharger mon CV Me contacter  GitHub"
   },
   {
-    "objectID": "index.html#à-propos",
-    "href": "index.html#à-propos",
+    "objectID": "index.html#a-propos",
+    "href": "index.html#a-propos",
     "title": "Fahd Keneth Ouattara",
+    "section": "01 À propos",
+    "text": "01 À propos\n\n\nJe suis étudiant à la maîtrise en statistique à l’Université Laval et, en parallèle, au cycle d’ingénieur en économie appliquée, statistique et big data de l’INSEA (Rabat, Maroc).\nJe m’intéresse à l’analyse de données et à la statistique appliquée, et surtout aux analyses reproductibles : un code lisible, des rapports qui se régénèrent à partir des sources et un historique de travail suivi avec Git.\nJe cherche un stage ou un emploi étudiant en analyse de données, en statistique ou en science des données, où je pourrai mettre ces compétences au service d’une équipe.\nSur ce site, je présente une sélection de travaux que j’ai réalisés pendant la session d’automne 2026, principalement dans les cours STT-6230 - Programmation pour la science des données et IFT-7022 - Traitement automatique de la langue naturelle, ainsi que mon stage au Haut-Commissariat au Plan du Maroc.\n\n\n\nEn bref\n\n2 stages (HCP, INSD)\n7 projets présentés\n Québec, Canada\n Français, anglais (intermédiaire)\n Disponible : stage ou emploi étudiant\n\nCV en PDF Me contacter"
+  },
+  {
+    "objectID": "index.html#experiences",
+    "href": "index.html#experiences",
+    "title": "Fahd Keneth Ouattara",
+    "section": "02 Expériences",
+    "text": "02 Expériences\n\n\nJuin - octobre 2025 Stage\n\nStagiaire en analyse économique · Haut-Commissariat au Plan, Rabat\nÀ la Direction de la Prévision et de la Prospective, j’ai mesuré en binôme l’effet de l’investissement sur la croissance du Maroc : comparaison internationale, puis modèle économétrique ARDL (EViews, Excel). Voir le projet →\n\n\n\nJuillet - septembre 2024 Stage d’observation\n\nStagiaire · Institut national de la statistique et de la démographie (INSD), Ouagadougou, Burkina Faso\nJ’ai analysé les indicateurs de pauvreté monétaire et multidimensionnelle, et j’ai découvert comment l’institut produit les statistiques publiques, de la collecte à la diffusion.\n\n\n\nDepuis 2024 Engagement\n\nMembre fondateur, volet Statistique et stratégie · Dira Consulting\nAvec des camarades, je participe à la mise en place d’un cabinet de conseil (en cours de création) orienté statistique, assurance, données, finance quantitative et IA.\n\n\n\nUniversité Laval Bénévolat\n\nClub d’analytique du sport · Société statistique du Canada\nJe suis membre du club d’analytique du sport, et j’ai été bénévole pour l’organisation du congrès de la Société statistique du Canada à l’Université Laval."
+  },
+  {
+    "objectID": "index.html#projets",
+    "href": "index.html#projets",
+    "title": "Fahd Keneth Ouattara",
+    "section": "03 Projets",
+    "text": "03 Projets\nMes deux premières fiches sont les réalisations commentées que je présente pour le cours STT-6230 : la trace de mon portfolio et notre projet d’équipe. Cliquez sur une catégorie (en haut à droite) pour filtrer les projets.\n\n\n\n\n\n\n\n\n\n\nGraphiques avec ggplot2 : les séismes des îles Fidji\n\n\n\nRéalisation commentée\n\nAcadémique\n\nR\n\n\n\nSix figures construites couche par couche avec ggplot2 à partir des données quakes, avec vérifications et script reproductible.\n\n\n\n\n\n\n\n\n\n\n\n\nTutoriel interactif sur l’ACP en R\n\n\n\nRéalisation commentée\n\nAcadémique\n\nÉquipe\n\nR\n\n\n\nUn tutoriel learnr, en ligne, qui apprend à calculer et à interpréter une analyse en composantes principales avec R. J’ai rédigé les parties 3 et 4.\n\n\n\n\n\n\n\n\n\n\n\n\nModèles de langue et RAG\n\n\n\nAcadémique\n\nÉquipe\n\nPython\n\n\n\nUn système de question-réponse construit pas à pas : Pythia-410m entraîné puis affiné, puis Qwen2.5-3B avec et sans RAG. Le F1 passe de 0,12 à 0,60.\n\n\n\n\n\n\n\n\n\n\n\n\nInvestissement et croissance au Maroc\n\n\n\nStage\n\nÉconométrie\n\nEViews\n\n\n\nComparaison internationale de l’investissement du Maroc (ICOR) et modèle ARDL sur 1970-2023 : +1 % d’investissement, environ +0,4 % de PIB à long terme.\n\n\n\n\n\n\n\n\n\n\n\n\nDétection de dégradations routières\n\n\n\nAcadémique\n\nÉquipe\n\nPython\n\n\n\nLocaliser et classer fissures et nids-de-poule dans des photos de routes avec YOLO11n : 0,540 de mAP@50 sur le test, puis un essai sur une route du Québec.\n\n\n\n\n\n\n\n\n\n\n\n\nÉtat trophique des lacs du Québec\n\n\n\nAcadémique\n\nÉquipe\n\nApprentissage automatique\n\n\n\nPrédire l’état trophique de 725 lacs à partir de données ouvertes fusionnées : régression logistique de Firth, forêts aléatoires, AdaBoost et SMOTE.\n\n\n\n\n\n\n\n\n\n\n\n\nPrévision des ventes de vin en Australie\n\n\n\nAcadémique\n\nR\n\nSéries temporelles\n\n\n\nVentes mensuelles de vin fortifié en Australie (1980-1994) : SARIMA, ETS, TBATS et STL comparés sur deux années mises de côté. STL donne les meilleures prévisions.\n\n\n\n\n\nAucun article correspondant"
+  },
+  {
+    "objectID": "index.html#competences",
+    "href": "index.html#competences",
+    "title": "Fahd Keneth Ouattara",
+    "section": "04 Compétences",
+    "text": "04 Compétences\n\n\n\nStatistique\n\nAnalyse exploratoire, inférence\nACP et réduction de dimension\nApprentissage automatique : détection d’objets, modèles de langue et RAG\nPlans d’expériences\nSéries temporelles (SARIMA, ETS, ARDL)\nRégression linéaire et logistique\nAnalyse de la pauvreté\n\n\n\n\n\nProgrammation\n\nR : dplyr, ggplot2, Quarto\nPython : Hugging Face Transformers, FAISS, YOLO (Ultralytics), pandas\nGit et GitHub\nPower BI, Excel, SQL, EViews\n\n\n\n\n\nLangues\n\nFrançais\nAnglais (intermédiaire)"
+  },
+  {
+    "objectID": "index.html#formation",
+    "href": "index.html#formation",
+    "title": "Fahd Keneth Ouattara",
+    "section": "05 Formation",
+    "text": "05 Formation\n\n\n2025 - 2027\n\nMaîtrise en statistique (en cours)\nUniversité Laval, Québec\n\n\n\n2023 - 2027\n\nCycle ingénieur en économie appliquée, statistique et big data (en cours)\nINSEA, Rabat, Maroc\n\n\n\n2021 - 2023\n\nLicence en sciences mathématiques et informatique appliquée (L1 et L2, DEUG)\nUniversité Mohammed Ier, Oujda, Maroc"
+  },
+  {
+    "objectID": "index.html#contact",
+    "href": "index.html#contact",
+    "title": "Fahd Keneth Ouattara",
+    "section": "06 Contact",
+    "text": "06 Contact\n\nDiscutons\nVous cherchez un stagiaire ou un étudiant en analyse de données ? Une question sur un projet ? Écrivez-moi.\n Courriel  GitHub"
+  },
+  {
+    "objectID": "realisations/detection-routes.html",
+    "href": "realisations/detection-routes.html",
+    "title": "Détection de dégradations routières",
     "section": "",
-    "text": "Je suis étudiant à la maîtrise en statistique à l’Université Laval et, en parallèle, au cycle d’ingénieur en économie appliquée, statistique et big data de l’INSEA (Rabat, Maroc). Je m’intéresse à l’analyse de données et à la statistique appliquée, et surtout aux analyses reproductibles : un code lisible, des rapports qui se régénèrent à partir des sources et un historique de travail suivi avec Git.\nCe site présente une sélection de travaux réalisés pendant la session d’automne 2026, principalement dans les cours STT-6230 – Programmation pour la science des données et IFT-7022 – Traitement automatique de la langue naturelle."
+    "text": "← Retour aux projets"
   },
   {
-    "objectID": "index.html#en-bref",
-    "href": "index.html#en-bref",
-    "title": "Fahd Keneth Ouattara",
-    "section": "En bref",
-    "text": "En bref\n\n\nStatistique\nRéduction de dimension (ACP), planification d’expériences, analyse exploratoire.\n\n\nProgrammation\nR (tidyverse : dplyr, ggplot2), Quarto, Git et GitHub.\n\n\nApprentissage automatique\nModèles de langue (LLM) et RAG, détection d’objets sur images."
+    "objectID": "realisations/detection-routes.html#contexte-et-objectif",
+    "href": "realisations/detection-routes.html#contexte-et-objectif",
+    "title": "Détection de dégradations routières",
+    "section": "Contexte et objectif",
+    "text": "Contexte et objectif\nAu Québec, les cycles de gel et de dégel abîment les routes chaque année. Avant de réparer, il faut savoir où sont les défauts, et ce repérage se fait encore surtout à l’œil. Avec mon équipe de cinq, nous avons entraîné un modèle qui localise et classe automatiquement quatre types de dégradations sur des photos de routes : fissure longitudinale (D00), fissure transversale (D10), fissure en réseau (D20) et nid-de-poule (D40). Pour chaque défaut, le modèle prédit sa classe et une boîte englobante."
   },
   {
-    "objectID": "index.html#réalisations-commentées",
-    "href": "index.html#réalisations-commentées",
-    "title": "Fahd Keneth Ouattara",
-    "section": "Réalisations commentées",
-    "text": "Réalisations commentées\n\n\n\n\nRéalisation\nOrigine\n\n\n\n\n1\nTrace du portfolio individuel\nPortfolio GitHub individuel\n\n\n2\nTutoriel sur l’ACP en R\nProjet d’équipe\n\n\n\nVoir toutes les réalisations →"
+    "objectID": "realisations/detection-routes.html#données",
+    "href": "realisations/detection-routes.html#données",
+    "title": "Détection de dégradations routières",
+    "section": "Données",
+    "text": "Données\nLe jeu public RDD2022 compte 38 385 images annotées venant de 6 pays et 55 006 boîtes. Plusieurs difficultés : 4 fois plus de D00 que de D40, des nids-de-poule minuscules (0,5 % de la photo en médiane), 30 % d’images sans aucun défaut, et des photos de Norvège 20 fois plus grandes que les autres."
   },
   {
-    "objectID": "index.html#à-propos-de-ce-site",
-    "href": "index.html#à-propos-de-ce-site",
-    "title": "Fahd Keneth Ouattara",
-    "section": "À propos de ce site",
-    "text": "À propos de ce site\nCe site est écrit en Quarto (fichiers .qmd). Il est rendu en HTML dans le dossier docs/ et publié avec GitHub Pages. Les choix techniques sont décrits dans la page Réflexion."
+    "objectID": "realisations/detection-routes.html#démarche",
+    "href": "realisations/detection-routes.html#démarche",
+    "title": "Détection de dégradations routières",
+    "section": "Démarche",
+    "text": "Démarche\n\nDécoupage sans fuite : nous avons regroupé les photos quasi identiques (pHash, puis ORB et RANSAC) avant de les répartir 80/10/10 entre entraînement, validation et test.\nComparaison des modèles : nous avons comparé Faster R-CNN, YOLOv8n et YOLO11n. Nous avons écarté Faster R-CNN (2 h 53 pour une seule époque); YOLO11n obtient les meilleurs scores.\nOptimisation de YOLO11n : nous avons essayé une pondération de la perte selon la fréquence des classes, module d’attention LSKA, et redécoupage en tuiles des images de Norvège, la piste la plus efficace (+0,06 de mAP@50).\nEntraînement final : nous avons entraîné le modèle sur tout le jeu d’entraînement (100 époques, Adam), en gardant les poids qui minimisent la perte de validation (époque 61).\nÉvaluation : nous avons évalué le modèle sur le jeu de test, mis de côté pendant tout le développement."
+  },
+  {
+    "objectID": "realisations/detection-routes.html#résultats",
+    "href": "realisations/detection-routes.html#résultats",
+    "title": "Détection de dégradations routières",
+    "section": "Résultats",
+    "text": "Résultats\n\n\n\nMesure (jeu de test)\nValeur\n\n\n\n\nmAP@50\n0,540\n\n\nmAP@50-95\n0,279\n\n\nAP50 · fissure en réseau (D20)\n0,671\n\n\nAP50 · nid-de-poule (D40)\n0,465\n\n\n\n\n\n\nExemples sur le jeu de test : vert = vérité terrain, rouge = prédiction.\n\n\n\nLes classes se confondent très peu (au plus 3 %). L’erreur principale est le défaut manqué : 57 % des nids-de-poule sont pris pour du fond.\nTest sur une route du Québec : sur 22 photos de drone de la Forêt Montmorency, jamais vues par le modèle, nous obtenons une mAP@50 de 0,478, soit 6 points de moins qu’au test.\n\n\n\n\nRoute de la Forêt Montmorency (drone) : vert = vérité terrain, rouge = prédiction. Les longues fissures transversales sont souvent manquées."
+  },
+  {
+    "objectID": "realisations/detection-routes.html#ce-que-nous-avons-remis",
+    "href": "realisations/detection-routes.html#ce-que-nous-avons-remis",
+    "title": "Détection de dégradations routières",
+    "section": "Ce que nous avons remis",
+    "text": "Ce que nous avons remis\nNous avons réalisé et présenté un poster scientifique en équipe."
+  },
+  {
+    "objectID": "realisations/detection-routes.html#outils",
+    "href": "realisations/detection-routes.html#outils",
+    "title": "Détection de dégradations routières",
+    "section": "Outils",
+    "text": "Outils\nPython, Ultralytics (YOLOv8, YOLO11), Faster R-CNN, pHash, ORB et RANSAC pour le dédoublonnage."
+  },
+  {
+    "objectID": "realisations/detection-routes.html#limites",
+    "href": "realisations/detection-routes.html#limites",
+    "title": "Détection de dégradations routières",
+    "section": "Limites",
+    "text": "Limites\n\nNos contraintes de calcul ont limité la comparaison des architectures et la répétition des expériences.\nNotre test au Québec ne porte que sur une route et deux classes (D00 et D10)."
   },
   {
     "objectID": "realisations/portfolio-individuel.html",
     "href": "realisations/portfolio-individuel.html",
-    "title": "Réalisation 1 · Trace du portfolio individuel",
+    "title": "Graphiques avec ggplot2 : les séismes des îles Fidji",
     "section": "",
-    "text": "Trace reprise\n\n\n\nPortfolio portfolio-stt6230-fkoua, dossier semaines/Semaine-06/ : script Script R/graphiques-ggplot2.R et ses figures.\nLe portfolio est un dépôt privé. Cette page en présente donc une version publique résumée, sans republier le fichier original. Les données utilisées (quakes) sont fournies avec R et peuvent être publiées."
+    "text": "← Retour aux projets"
   },
   {
     "objectID": "realisations/portfolio-individuel.html#contexte",
     "href": "realisations/portfolio-individuel.html#contexte",
-    "title": "Réalisation 1 · Trace du portfolio individuel",
+    "title": "Graphiques avec ggplot2 : les séismes des îles Fidji",
     "section": "Contexte",
-    "text": "Contexte\nDans le cours STT-6230, chaque étudiant tient un portfolio GitHub individuel pendant toute la session. Chaque semaine, il y ajoute une trace concrète, un fichier produit personnellement, une courte explication et une vérification.\nLa trace retenue ici vient de la semaine 6, consacrée aux graphiques avec ggplot2. J’ai repris les données quakes (1 000 séismes près des îles Fidji) préparées la semaine précédente avec le système graphique de base de R, pour comparer les deux façons de faire."
+    "text": "Contexte\nDans le cours STT-6230, je tiens un portfolio GitHub pendant toute la session. Chaque semaine, j’y ajoute une trace : un fichier que j’ai produit moi-même, une courte explication et une vérification.\nPour le site, j’ai choisi la semaine 6, sur les graphiques avec ggplot2. J’ai repris les données quakes (1 000 séismes près des îles Fidji) préparées la semaine précédente avec le système graphique de base de R, pour comparer les deux façons de faire."
   },
   {
-    "objectID": "realisations/portfolio-individuel.html#ce-qui-a-été-produit",
-    "href": "realisations/portfolio-individuel.html#ce-qui-a-été-produit",
-    "title": "Réalisation 1 · Trace du portfolio individuel",
-    "section": "Ce qui a été produit",
-    "text": "Ce qui a été produit\n\nun script R, semaines/Semaine-06/Script R/graphiques-ggplot2.R, qui produit six figures :\n\nune grille de facettes région × magnitude ;\nla traduction d’un exemple lattice en ggplot2 ;\ndes boîtes à moustaches avec les observations superposées ;\nun nuage de points avec une droite de régression globale et une courbe loess par région ;\nun diagramme en bâtons de la production de fruits en 2016, en R de base ;\n\nun README qui explique la démarche, comment relancer le script et ce que j’ai retenu.\n\n\n\n\nNombre de stations qui ont détecté chaque séisme, selon sa magnitude. Droite noire : régression sur tous les séismes ; courbes colorées : lissage loess par région."
+    "objectID": "realisations/portfolio-individuel.html#ce-que-jai-produit",
+    "href": "realisations/portfolio-individuel.html#ce-que-jai-produit",
+    "title": "Graphiques avec ggplot2 : les séismes des îles Fidji",
+    "section": "Ce que j’ai produit",
+    "text": "Ce que j’ai produit\n\nun script R, semaines/Semaine-06/Script R/graphiques-ggplot2.R, qui produit six figures :\n\nune grille de facettes région × magnitude ;\nla traduction d’un exemple lattice en ggplot2 ;\ndes boîtes à moustaches avec les observations superposées ;\nun nuage de points avec une droite de régression globale et une courbe loess par région ;\nun diagramme en bâtons de la production de fruits en 2016, en R de base ;\n\nun README où j’explique ma démarche, comment relancer le script et ce que j’ai retenu.\n\n\n\n\nNombre de stations qui ont détecté chaque séisme, selon sa magnitude. Droite noire : régression sur tous les séismes ; courbes colorées : lissage loess par région."
   },
   {
     "objectID": "realisations/portfolio-individuel.html#outils-et-méthodes",
     "href": "realisations/portfolio-individuel.html#outils-et-méthodes",
-    "title": "Réalisation 1 · Trace du portfolio individuel",
+    "title": "Graphiques avec ggplot2 : les séismes des îles Fidji",
     "section": "Outils et méthodes",
     "text": "Outils et méthodes\n\nR dans un projet RStudio, avec des chemins relatifs qui partent de la racine du projet\nggplot2 : esthétiques dans aes(), couches geom_point(), geom_boxplot(), geom_jitter(), geom_smooth(), facettes avec facet_grid() et facet_wrap(), annotation avec annotate(), enregistrement avec ggsave()\nGit et GitHub : commits avec des messages qui décrivent la progression"
   },
   {
-    "objectID": "realisations/portfolio-individuel.html#ce-que-montre-la-figure",
-    "href": "realisations/portfolio-individuel.html#ce-que-montre-la-figure",
-    "title": "Réalisation 1 · Trace du portfolio individuel",
-    "section": "Ce que montre la figure",
-    "text": "Ce que montre la figure\n\nLe nombre de stations qui détectent un séisme augmente nettement avec sa magnitude.\nLa relation n’est pas tout à fait linéaire : les courbes loess montent plus vite que la droite au-delà d’une magnitude d’environ 5.\nPour les fortes magnitudes, les séismes de la région Est sont détectés par plus de stations que ceux de la région Ouest."
+    "objectID": "realisations/portfolio-individuel.html#ce-que-je-vois-sur-la-figure",
+    "href": "realisations/portfolio-individuel.html#ce-que-je-vois-sur-la-figure",
+    "title": "Graphiques avec ggplot2 : les séismes des îles Fidji",
+    "section": "Ce que je vois sur la figure",
+    "text": "Ce que je vois sur la figure\n\nLe nombre de stations qui détectent un séisme augmente nettement avec sa magnitude.\nLa relation n’est pas tout à fait linéaire : les courbes loess montent plus vite que la droite au-delà d’une magnitude d’environ 5.\nPour les fortes magnitudes, les séismes de la région Est sont détectés par plus de stations que ceux de la région Ouest."
   },
   {
-    "objectID": "realisations/portfolio-individuel.html#ce-qui-a-été-vérifié",
-    "href": "realisations/portfolio-individuel.html#ce-qui-a-été-vérifié",
-    "title": "Réalisation 1 · Trace du portfolio individuel",
-    "section": "Ce qui a été vérifié",
-    "text": "Ce qui a été vérifié\n\nL’écart-type des résidus de la régression, affiché sur la figure, est recalculé à partir du modèle : il vaut 11,5.\nPour le diagramme en bâtons, un contrôle vérifie que le regroupement des petits items dans « Autres » conserve le total de la production.\nLe script se relance du début à la fin depuis la racine du projet, dans une session R vide, et recrée les six figures."
+    "objectID": "realisations/portfolio-individuel.html#ce-que-jai-vérifié",
+    "href": "realisations/portfolio-individuel.html#ce-que-jai-vérifié",
+    "title": "Graphiques avec ggplot2 : les séismes des îles Fidji",
+    "section": "Ce que j’ai vérifié",
+    "text": "Ce que j’ai vérifié\n\nJ’ai recalculé à partir du modèle l’écart-type des résidus de la régression qui est affiché sur la figure : il vaut 11,5.\nPour le diagramme en bâtons, j’ai ajouté un contrôle pour vérifier qu’en regroupant les petits items dans « Autres », je garde bien le total de la production.\nJ’ai relancé le script du début à la fin dans une session R vide, depuis la racine du projet, et il recrée bien les six figures."
   },
   {
-    "objectID": "realisations/portfolio-individuel.html#ce-que-la-réalisation-démontre",
-    "href": "realisations/portfolio-individuel.html#ce-que-la-réalisation-démontre",
-    "title": "Réalisation 1 · Trace du portfolio individuel",
-    "section": "Ce que la réalisation démontre",
-    "text": "Ce que la réalisation démontre\nCette trace montre que je sais construire un graphique couche par couche et choisir où placer une esthétique. Ma principale difficulté était la droite de régression : placée avec colour = region dans ggplot(), elle se dédoublait en une droite par région, parce que toutes les couches héritaient de la couleur. En déplaçant la couleur dans les seules couches concernées, j’ai obtenu une droite globale et une courbe par région."
+    "objectID": "realisations/portfolio-individuel.html#ce-que-ça-montre",
+    "href": "realisations/portfolio-individuel.html#ce-que-ça-montre",
+    "title": "Graphiques avec ggplot2 : les séismes des îles Fidji",
+    "section": "Ce que ça montre",
+    "text": "Ce que ça montre\nAvec cette trace, je montre que je sais construire un graphique couche par couche et choisir où placer une esthétique. Ma principale difficulté était la droite de régression : placée avec colour = region dans ggplot(), elle se dédoublait en une droite par région, parce que toutes les couches héritaient de la couleur. En déplaçant la couleur dans les seules couches concernées, j’ai obtenu une droite globale et une courbe par région."
   },
   {
     "objectID": "realisations/portfolio-individuel.html#limites-et-pistes-damélioration",
     "href": "realisations/portfolio-individuel.html#limites-et-pistes-damélioration",
-    "title": "Réalisation 1 · Trace du portfolio individuel",
+    "title": "Graphiques avec ggplot2 : les séismes des îles Fidji",
     "section": "Limites et pistes d’amélioration",
-    "text": "Limites et pistes d’amélioration\n\nLe seuil qui sépare les régions Ouest et Est (longitude 175) a été choisi à l’œil sur le nuage des positions ; il resterait à le justifier par une source sur la géographie des Fidji.\nUne question de la série (densités normales avec expressions mathématiques) n’a pas été traitée.\nLes figures pourraient utiliser une palette adaptée aux daltoniens, par exemple scale_colour_viridis_d()."
+    "text": "Limites et pistes d’amélioration\n\nJ’ai choisi à l’œil le seuil qui sépare les régions Ouest et Est (longitude 175) sur le nuage des positions ; il resterait à le justifier par une source sur la géographie des Fidji.\nJe n’ai pas traité une question de la série (densités normales avec expressions mathématiques).\nJe pourrais utiliser une palette adaptée aux daltoniens, par exemple scale_colour_viridis_d()."
   },
   {
-    "objectID": "realisations/taln-travaux.html",
-    "href": "realisations/taln-travaux.html",
-    "title": "Travaux pratiques en traitement automatique de la langue",
+    "objectID": "realisations/stage-hcp.html",
+    "href": "realisations/stage-hcp.html",
+    "title": "Investissement et croissance au Maroc",
     "section": "",
-    "text": "Dans le cours IFT-7022 – Traitement automatique de la langue naturelle (TALN), j’ai réalisé des travaux pratiques en équipe sur les grands modèles de langue (LLM). Le TALN regroupe les méthodes qui permettent à un ordinateur de traiter du texte : le représenter, le comprendre et en générer.\nLes travaux ont été faits en Python, dans des notebooks Google Colab partagés par l’équipe."
+    "text": "← Retour aux projets"
   },
   {
-    "objectID": "realisations/taln-travaux.html#contexte",
-    "href": "realisations/taln-travaux.html#contexte",
-    "title": "Travaux pratiques en traitement automatique de la langue",
-    "section": "",
-    "text": "Dans le cours IFT-7022 – Traitement automatique de la langue naturelle (TALN), j’ai réalisé des travaux pratiques en équipe sur les grands modèles de langue (LLM). Le TALN regroupe les méthodes qui permettent à un ordinateur de traiter du texte : le représenter, le comprendre et en générer.\nLes travaux ont été faits en Python, dans des notebooks Google Colab partagés par l’équipe."
+    "objectID": "realisations/stage-hcp.html#contexte",
+    "href": "realisations/stage-hcp.html#contexte",
+    "title": "Investissement et croissance au Maroc",
+    "section": "Contexte",
+    "text": "Contexte\nJ’ai fait mon stage de fin d’année de l’INSEA en binôme au Haut-Commissariat au Plan, l’institution chargée de la statistique officielle et de la planification au Maroc."
   },
   {
-    "objectID": "realisations/taln-travaux.html#tp2-entraîner-un-modèle-de-langue",
-    "href": "realisations/taln-travaux.html#tp2-entraîner-un-modèle-de-langue",
-    "title": "Travaux pratiques en traitement automatique de la langue",
-    "section": "TP2 : entraîner un modèle de langue",
-    "text": "TP2 : entraîner un modèle de langue\nObjectif : préparer des données textuelles et entraîner un modèle de langue, puis évaluer ce qu’il produit.\nCe que j’en retiens : la qualité du modèle dépend autant de la préparation des données que du modèle lui-même."
+    "objectID": "realisations/stage-hcp.html#la-question-que-nous-avons-étudiée",
+    "href": "realisations/stage-hcp.html#la-question-que-nous-avons-étudiée",
+    "title": "Investissement et croissance au Maroc",
+    "section": "La question que nous avons étudiée",
+    "text": "La question que nous avons étudiée\nQuel est l’effet de l’investissement sur la croissance économique du Maroc, et l’investissement y est-il efficace par rapport à d’autres pays ?"
   },
   {
-    "objectID": "realisations/taln-travaux.html#tp3-comparer-une-approche-rag-et-une-approche-sans-rag",
-    "href": "realisations/taln-travaux.html#tp3-comparer-une-approche-rag-et-une-approche-sans-rag",
-    "title": "Travaux pratiques en traitement automatique de la langue",
-    "section": "TP3 : comparer une approche RAG et une approche sans RAG",
-    "text": "TP3 : comparer une approche RAG et une approche sans RAG\nObjectif : comparer les réponses d’un modèle de langue avec et sans génération augmentée par la recherche (RAG, Retrieval-Augmented Generation). Avec le RAG, le modèle cherche d’abord des passages pertinents dans un ensemble de documents, puis s’appuie sur eux pour répondre.\nCe qui est évalué : la justesse et la pertinence des réponses dans les deux configurations.\nTravail en cours, remise prévue le 6 décembre 2026."
+    "objectID": "realisations/stage-hcp.html#démarche",
+    "href": "realisations/stage-hcp.html#démarche",
+    "title": "Investissement et croissance au Maroc",
+    "section": "Démarche",
+    "text": "Démarche\n\nComparaison internationale (Excel) : nous avons comparé la part de l’investissement (FBCF) dans le PIB et ICOR (Incremental Capital Output Ratio, le capital nécessaire pour produire un point de croissance) du Maroc à celles de pays à revenu intermédiaire (Tunisie, Sénégal, Inde, Bénin, Égypte…) et à la Chine, la Serbie et l’Afrique du Sud, sur trois périodes (2000-2009, 2010-2019, 2010-2023).\nModèle ARDL (EViews 12) : nous avons utilisé les données annuelles de la Banque mondiale, 1970-2023 (54 observations), en logarithmes : PIB, FBCF et valeur ajoutée agricole.\n\ntests ADF : PIB et valeur ajoutée agricole I(1), FBCF I(0), donc aucune série I(2) ;\nnous avons choisi les retards par l’AIC (au plus 2 retards, tous les coefficients significatifs) ;\ntest aux bornes de Pesaran (F = 7,11, au-dessus de la borne supérieure à 5 %) : il existe une relation de long terme ;\nnous avons estimé un modèle à correction d’erreur pour la dynamique de court terme ;\ndiagnostics : pas d’hétéroscédasticité (ARCH), pas d’autocorrélation (Breusch-Godfrey), résidus normaux (Jarque-Bera, p = 0,86), coefficients stables (CUSUM)."
   },
   {
-    "objectID": "realisations/taln-travaux.html#outils",
-    "href": "realisations/taln-travaux.html#outils",
-    "title": "Travaux pratiques en traitement automatique de la langue",
+    "objectID": "realisations/stage-hcp.html#résultats",
+    "href": "realisations/stage-hcp.html#résultats",
+    "title": "Investissement et croissance au Maroc",
+    "section": "Résultats",
+    "text": "Résultats\nComparaison : nous trouvons que de 2010 à 2023, le Maroc investit 27,5 % de son PIB pour une croissance moyenne de 2,9 %. C’est une position médiane : mieux que la Tunisie ou la Serbie, mais loin de la Chine, du Sénégal ou du Vietnam. Son ICOR moyen passe de 12,5 (2010-2019) à 11,8 (2010-2023), signe d’un léger gain d’efficacité. Le bâtiment et les travaux publics représentent près de la moitié de l’investissement.\nRelation de long terme :\n\\[\\text{LPIB} = 0{,}398\\,\\text{LFBCF} + 0{,}395\\,\\text{LVA agricole}\\]\nUne hausse de 1 % de l’investissement est associée à une hausse d’environ 0,4 % du PIB à long terme. La valeur ajoutée agricole a un effet du même ordre.\nCourt terme : l’effet immédiat de l’investissement est de 0,37 %, puis il s’atténue l’année suivante (−0,20). Le terme de correction d’erreur vaut −0,455 : environ 45 % d’un écart à l’équilibre est corrigé chaque année, soit un retour à l’équilibre en un peu plus de deux ans."
+  },
+  {
+    "objectID": "realisations/stage-hcp.html#ce-que-je-retiens",
+    "href": "realisations/stage-hcp.html#ce-que-je-retiens",
+    "title": "Investissement et croissance au Maroc",
+    "section": "Ce que je retiens",
+    "text": "Ce que je retiens\n\nLe test aux bornes permet d’étudier la cointégration avec des séries I(0) et I(1) mélangées, ce qui était notre cas.\nUn bon ajustement (R² = 0,99 sur des séries en niveau) ne suffit pas : ce sont les diagnostics des résidus et la stabilité qui rendent le modèle crédible.\nLimites : un modèle à deux variables explicatives ne capte pas tout (capital humain, IDE, chocs climatiques) et la relation n’est pas causale au sens strict."
+  },
+  {
+    "objectID": "realisations/stage-hcp.html#ce-que-jai-remis",
+    "href": "realisations/stage-hcp.html#ce-que-jai-remis",
+    "title": "Investissement et croissance au Maroc",
+    "section": "Ce que j’ai remis",
+    "text": "Ce que j’ai remis\nNous avons rédigé le rapport de stage en binôme et nous l’avons soutenu devant un jury de l’INSEA."
+  },
+  {
+    "objectID": "realisations/stage-hcp.html#outils",
+    "href": "realisations/stage-hcp.html#outils",
+    "title": "Investissement et croissance au Maroc",
     "section": "Outils",
-    "text": "Outils\nPython, Google Colab, bibliothèques de traitement de la langue et de modèles de langue."
+    "text": "Outils\nEViews 12, Excel, données de la Banque mondiale."
+  },
+  {
+    "objectID": "realisations/stage-hcp.html#confidentialité",
+    "href": "realisations/stage-hcp.html#confidentialité",
+    "title": "Investissement et croissance au Maroc",
+    "section": "Confidentialité",
+    "text": "Confidentialité\nJe ne republie pas ici les données internes du HCP (investissement par secteur). Les chiffres du modèle viennent des données publiques de la Banque mondiale."
+  },
+  {
+    "objectID": "realisations/ventes-vin.html",
+    "href": "realisations/ventes-vin.html",
+    "title": "Prévision des ventes de vin en Australie",
+    "section": "",
+    "text": "← Retour aux projets"
+  },
+  {
+    "objectID": "realisations/ventes-vin.html#contexte",
+    "href": "realisations/ventes-vin.html#contexte",
+    "title": "Prévision des ventes de vin en Australie",
+    "section": "Contexte",
+    "text": "Contexte\nLa série donne les ventes mensuelles de vin fortifié en Australie, en milliers de litres, de janvier 1980 à juillet 1995. Elle provient de la Time Series Data Library de Rob Hyndman. Mon but est de trouver le modèle qui prévoit le mieux les ventes futures.\n\n\n\nVentes mensuelles de vin fortifié en Australie, 1980-1994.\n\n\nLa série baisse nettement sur la période (d’environ 5 000 à 3 000 milliers de litres pour les pics). Elle a une saisonnalité forte et régulière, avec un pic chaque année en juillet (l’hiver austral). L’amplitude des variations diminue avec le niveau, ce qui indique une structure multiplicative."
+  },
+  {
+    "objectID": "realisations/ventes-vin.html#démarche",
+    "href": "realisations/ventes-vin.html#démarche",
+    "title": "Prévision des ventes de vin en Australie",
+    "section": "Démarche",
+    "text": "Démarche\n\nPréparation : je retire l’année 1995, qui est incomplète. Le λ de Box-Cox est proche de 0, donc je travaille sur le logarithme des ventes.\nDécoupage : j’utilise 1980 à 1992 pour l’apprentissage et je garde 1993 et 1994 pour le test (24 mois que les modèles ne voient pas pendant l’ajustement).\nApproche de Box et Jenkins : une différenciation saisonnière (D = 1) suffit. Les tests ADF (p = 0,01) et KPSS (p = 0,10) concluent à la stationnarité. J’ai examiné cinq modèles SARIMA à partir de l’ACF et de la PACF, et j’ai retenu le SARIMA(1,0,0)(0,1,1)₁₂ (coefficients significatifs, plus petit AIC, résidus de bruit blanc selon Ljung-Box).\nAutres méthodes : je compare aussi ETS, TBATS, STL, et trois méthodes de référence (naïve, naïve saisonnière, moyenne).\nComparaison : je compare les erreurs de prévision sur l’échantillon test."
+  },
+  {
+    "objectID": "realisations/ventes-vin.html#le-cœur-du-code",
+    "href": "realisations/ventes-vin.html#le-cœur-du-code",
+    "title": "Prévision des ventes de vin en Australie",
+    "section": "Le cœur du code",
+    "text": "Le cœur du code\n\n\nscripts/vin_previsions.R (extrait)\n\n# Log de la série et découpage\nlvins &lt;- log(vins)\ntrain &lt;- window(lvins, end = c(1992, 12))\ntest  &lt;- window(lvins, start = c(1993, 1))\nh &lt;- length(test)\n\n# Modèle SARIMA retenu\nsarima &lt;- Arima(train, order = c(1, 0, 0), seasonal = c(0, 1, 1))\n\n# Prévisions des différentes méthodes\nprev_sarima &lt;- forecast(sarima, h = h)\nprev_ets    &lt;- forecast(ets(train), h = h)\nprev_tbats  &lt;- forecast(tbats(train), h = h)\nprev_stl    &lt;- stlf(train, h = h)\n\n# Erreur sur l'échantillon de test\naccuracy(prev_stl, test)"
+  },
+  {
+    "objectID": "realisations/ventes-vin.html#résultats",
+    "href": "realisations/ventes-vin.html#résultats",
+    "title": "Prévision des ventes de vin en Australie",
+    "section": "Résultats",
+    "text": "Résultats\nErreurs de prévision sur 1993-1994 (échelle logarithmique) :\n\n\n\nMéthode\nME\nMAE\nRMSE\nMASE\n\n\n\n\nSTL\n−0,034\n0,088\n0,109\n0,93\n\n\nETS\n−0,026\n0,097\n0,116\n1,01\n\n\nTBATS\n−0,017\n0,100\n0,119\n1,05\n\n\nNaïve saisonnière\n−0,098\n0,120\n0,142\n1,26\n\n\nSARIMA(1,0,0)(0,1,1)₁₂\n−0,111\n0,130\n0,146\n1,36\n\n\nNaïve\n−0,281\n0,283\n0,381\n2,96\n\n\nMoyenne\n−0,328\n0,328\n0,416\n3,43\n\n\n\n\n\n\nPrévisions STL et SARIMA face aux ventes observées en 1993-1994.\n\n\nSTL donne les plus petites erreurs, devant ETS et TBATS. Le SARIMA reproduit bien le cycle saisonnier, mais il surestime les ventes (ME négatif) : il prolonge moins bien la baisse de la tendance. Les trois méthodes de référence confirment que les modèles apportent un vrai gain, surtout par rapport aux prévisions naïves."
+  },
+  {
+    "objectID": "realisations/ventes-vin.html#ce-que-je-retiens",
+    "href": "realisations/ventes-vin.html#ce-que-je-retiens",
+    "title": "Prévision des ventes de vin en Australie",
+    "section": "Ce que je retiens",
+    "text": "Ce que je retiens\n\nUn modèle bien diagnostiqué (SARIMA) n’est pas forcément le meilleur pour prévoir : seule l’évaluation sur un échantillon test permet de trancher.\nUne méthode simple qui sépare tendance et saisonnalité (STL) peut battre des modèles plus complexes.\nLes méthodes de référence (naïve, moyenne) sont indispensables pour juger si un modèle apporte quelque chose.\n\n\n\n\n\n\n\nNote\n\n\n\nJ’ai recalculé pour le site les chiffres et les figures de cette page avec mon script scripts/vin_previsions.R, sur la même série et le même découpage que dans mon devoir. Le classement des méthodes est le même que dans mon rapport. Les écarts sont faibles (par exemple, RMSE de STL : 0,109 ici, 0,109 dans mon rapport)."
+  },
+  {
+    "objectID": "realisations/ventes-vin.html#compétences-mobilisées",
+    "href": "realisations/ventes-vin.html#compétences-mobilisées",
+    "title": "Prévision des ventes de vin en Australie",
+    "section": "Compétences mobilisées",
+    "text": "Compétences mobilisées\nR (forecast, tseries, ggplot2) · transformation de Box-Cox · tests de stationnarité (ADF, KPSS) · identification et diagnostic de modèles SARIMA · lissage exponentiel (ETS) · TBATS · décomposition STL · validation sur un échantillon test."
   },
   {
     "objectID": "references.html",
     "href": "references.html",
     "title": "Références",
     "section": "",
-    "text": "Nicosia, A. (2026). STT-4230 / STT-6230 – Programmation pour la science des données. Université Laval. Site du cours\n\nConsignes du site Quarto personnel\nÉvaluations"
+    "text": "Nicosia, A. (2026). STT-4230 / STT-6230 - Programmation pour la science des données. Université Laval. Site du cours\n\nConsignes du site Quarto personnel\nÉvaluations"
   },
   {
     "objectID": "references.html#cours",
     "href": "references.html#cours",
     "title": "Références",
     "section": "",
-    "text": "Nicosia, A. (2026). STT-4230 / STT-6230 – Programmation pour la science des données. Université Laval. Site du cours\n\nConsignes du site Quarto personnel\nÉvaluations"
+    "text": "Nicosia, A. (2026). STT-4230 / STT-6230 - Programmation pour la science des données. Université Laval. Site du cours\n\nConsignes du site Quarto personnel\nÉvaluations"
+  },
+  {
+    "objectID": "references.html#mon-inspiration-pour-le-site",
+    "href": "references.html#mon-inspiration-pour-le-site",
+    "title": "Références",
+    "section": "Mon inspiration pour le site",
+    "text": "Mon inspiration pour le site\nPour construire mon site, je me suis inspiré de ce type de portfolio, avec une page d’accueil en sections numérotées et les projets présentés sous forme de cartes :\n\nToé, D. Portfolio Markdown : 50 modèles de portfolio gratuits (licence MIT), en français et en anglais, avec un guide pour générer le site et le publier sur GitHub Pages. djamal029.github.io/portfolio-markdown-templates\n\nle modèle « y » en français, dont je me suis inspiré : djamal029.github.io/portfolio-markdown-templates/y/fr\nle dépôt avec les modèles et la documentation : github.com/Djamal029/portfolio-markdown-templates\n\n\nJe n’ai pas repris son code : j’ai refait la même idée avec Quarto et R, et je l’ai adaptée à mon parcours."
+  },
+  {
+    "objectID": "references.html#autres-ressources-qui-mont-guidé-pour-construire-mon-portfolio",
+    "href": "references.html#autres-ressources-qui-mont-guidé-pour-construire-mon-portfolio",
+    "title": "Références",
+    "section": "Autres ressources qui m’ont guidé pour construire mon portfolio",
+    "text": "Autres ressources qui m’ont guidé pour construire mon portfolio\nJ’ai aussi consulté ces guides et ces articles pour améliorer mon site : comment présenter mes projets, publier avec Quarto et GitHub Pages, et garder un travail reproductible.\n\nBryer, J. (2025). Building a portfolio with GitHub and Quarto. jbryer.github.io/portfoliotalk\nMenghani, D. (2023). Create your data science portfolio with Quarto (Posit Meetup). opensource.posit.co\nHandel, A. Portfolio Creation (cours Modern Data Science Tools). andreashandel.github.io/mds-tools\nTimbers, T., Ostblom, J., Lee, M. et al. Reproducible and Trustworthy Workflows for Data Science, chapitre « Quarto and GitHub Pages ». UBC. ubc-dsci.github.io\nSandve, G. K., Nekrutenko, A., Taylor, J. et Hovig, E. (2013). Ten Simple Rules for Reproducible Computational Research. PLOS Computational Biology, 9(10), e1003285. doi:10.1371/journal.pcbi.1003285\nWilson, G., Bryan, J., Cranston, K., Kitzes, J., Nederbragt, L. et Teal, T. K. (2017). Good enough practices in scientific computing. PLOS Computational Biology, 13(6), e1005510. doi:10.1371/journal.pcbi.1005510"
+  },
+  {
+    "objectID": "references.html#outils-et-documentation-pour-générer-mon-portfolio-avec-quarto-et-r",
+    "href": "references.html#outils-et-documentation-pour-générer-mon-portfolio-avec-quarto-et-r",
+    "title": "Références",
+    "section": "Outils et documentation pour générer mon portfolio avec Quarto et R",
+    "text": "Outils et documentation pour générer mon portfolio avec Quarto et R\n\nQuarto. Document Listings : c’est ce que j’utilise pour afficher mes projets en cartes et les filtrer par catégorie. quarto.org/docs/websites/website-listings.html\nQuarto. Website Navigation : le menu et les liens vers les sections de l’accueil. quarto.org/docs/websites/website-navigation.html\nQuarto. HTML Theming : le thème, les couleurs et le fichier theme.scss. quarto.org/docs/output-formats/html-themes.html\nQuarto. Typst Basics : pour produire mon CV en PDF d’une page. quarto.org/docs/output-formats/typst.html\nBootstrap Icons : les icônes du site. icons.getbootstrap.com\nDocumentation des packages R que j’utilise dans mes scripts : FactoMineR, factoextra, forecast, ggplot2."
+  },
+  {
+    "objectID": "references.html#données-que-jai-utilisées",
+    "href": "references.html#données-que-jai-utilisées",
+    "title": "Références",
+    "section": "Données que j’ai utilisées",
+    "text": "Données que j’ai utilisées\n\nSéismes des îles Fidji (quakes) : jeu de données fourni avec R (package datasets), à partir des données du Harvard PRIM-H project. R Core Team (2026). R: A Language and Environment for Statistical Computing. r-project.org\nDécathlon (decathlon) : jeu de données du package FactoMineR. Lê, S., Josse, J. et Husson, F. (2008). FactoMineR: An R Package for Multivariate Analysis. Journal of Statistical Software, 25(1), 1-18.\nRecensement de la population 2021 : Statistique Canada, données par division de recensement, utilisées sous la Licence du gouvernement ouvert - Canada.\nRDD2022 (dégradations routières) : Arya, D. et al. (2024). RDD2022: A multi-national image dataset for automatic road damage detection. Geoscience Data Journal, 11(4).\nRoute de la Forêt Montmorency (photos de drone) : Nooralishahi, P., Ramos, G. et Maldague, X. (2022). Dataset for drone-based inspection of road pavement structures for cracks. Mendeley Data. doi:10.17632/csd32bm8zx.1\nVentes de vin en Australie (série « Fortified », 1980 à 1995) : Hyndman, R. J. Time Series Data Library, récupérée avec le package tsdl (Hyndman, R. J. et Yang, Y., 2018). github.com/FinYang/tsdl\nInvestissement et croissance au Maroc : Banque mondiale, World Development Indicators (PIB, FBCF, valeur ajoutée agricole, 1970 à 2023). data.worldbank.org\nAffinage par instructions (TALN) : Taori, R. et al. (2023). Stanford Alpaca: An Instruction-following LLaMA model. github.com/tatsu-lab/stanford_alpaca"
   },
   {
     "objectID": "references.html#quarto-et-github-pages",
@@ -326,7 +564,7 @@
     "href": "references.html#r",
     "title": "Références",
     "section": "R",
-    "text": "R\n\nWickham, H., Çetinkaya-Rundel, M. et Grolemund, G. (2023). R for Data Science (2e éd.). O’Reilly. r4ds.hadley.nz\nWickham, H. (2016). ggplot2: Elegant Graphics for Data Analysis. Springer. ggplot2-book.org"
+    "text": "R\n\nWickham, H., Çetinkaya-Rundel, M. et Grolemund, G. (2023). R for Data Science (2e éd.). O’Reilly. r4ds.hadley.nz\nWickham, H. (2016). ggplot2: Elegant Graphics for Data Analysis. Springer. ggplot2-book.org\nHyndman, R. J. et Athanasopoulos, G. (2021). Forecasting: Principles and Practice (3e éd.). OTexts. otexts.com/fpp3"
   },
   {
     "objectID": "references.html#analyse-en-composantes-principales",

@@ -1,56 +1,148 @@
 ---
-title: "Réalisation 2 · Tutoriel sur l'ACP en R"
-subtitle: "Origine : projet d'équipe du cours STT-6230"
+title: "Tutoriel interactif sur l'ACP en R"
+subtitle: "Réalisation commentée 2 · projet d'équipe STT-4230/6230 (équipe 05)"
+description: "Un tutoriel learnr, en ligne, qui apprend à calculer et à interpréter une analyse en composantes principales avec R. J'ai rédigé les parties 3 et 4."
+categories: [Réalisation commentée, Académique, Équipe, R]
+image: figures/acp-cercle-correlations.png
+image-alt: "Cercle des corrélations de l'ACP du décathlon"
 ---
+
+[← Retour aux projets](../index.qmd#projets){.retour-projets}
+
+[<i class="bi bi-play-circle" aria-hidden="true"></i> Ouvrir le tutoriel en ligne](https://r-pour-scientifiques.shinyapps.io/tutoriel_acp/){.btn .btn-primary}
 
 ## Contexte
 
-Le projet d'équipe est la plus grosse évaluation du cours STT-6230 (30 %). Chaque équipe
-produit, dans un dépôt GitHub partagé, un livrable reproductible dans un format approuvé :
-rapport, tableau de bord, application, tutoriel ou outil R. Notre équipe a choisi un
-**tutoriel sur l'analyse en composantes principales (ACP) en R**, qui guide un débutant
-étape par étape.
+Le projet d'équipe est la plus grosse évaluation du cours STT-4230/6230. Avec mon équipe de
+trois, nous avons produit, dans un dépôt GitHub partagé, un livrable reproductible : un **tutoriel interactif sur l'analyse en composantes principales (ACP)**, écrit avec
+**learnr** et publié sur shinyapps.io. Il s'adresse à des étudiants qui connaissent les
+bases de R mais découvrent l'ACP.
 
-## Ce qui a été produit
+Dans le tutoriel, nous utilisons plusieurs jeux de données : `iris` et `mtcars` pour présenter le
+principe, `decathlon` (FactoMineR) pour le calcul pas à pas et l'interprétation, puis les
+**293 divisions de recensement du Canada** (Recensement 2021, Statistique Canada) pour
+l'application à des données réelles, dont celles du Québec.
 
-- le **tutoriel sur l'ACP** : préparation des données, calcul de l'ACP, choix du nombre
-  d'axes et interprétation des résultats à l'aide de graphiques;
-- le **dépôt d'équipe** : README, script de préparation des données, documentation,
-  issues et suivi des contributions;
-- une **présentation** et une **revue de code** lors de la défense en semaine 14.
+## Ma contribution
 
-<!-- À COMPLÉTER : format exact du tutoriel, jeu de données utilisé et lien public
-si l'équipe l'autorise. -->
+J'ai rédigé les **parties 3 (Mise en œuvre) et 4 (Interprétation des résultats)**, sur le
+jeu `decathlon` :
 
-**Ma contribution** : [parties rédigées, code écrit, revue des contributions des autres] <!-- À COMPLÉTER -->
+- **Partie 3** : préparation du tableau, centrage-réduction, matrice des corrélations,
+  valeurs et vecteurs propres, coordonnées des individus et des variables, puis
+  vérification avec `FactoMineR::PCA()`;
+- **Partie 4** : choix du nombre d'axes (trois critères), qualité de représentation (cos²)
+  et contributions des variables et des individus, retour aux données brutes, biplot,
+  limites;
+- des **quiz notés** et des **exercices** à chaque étape;
+- la préparation des données de ces parties (`scripts/02_preparation_decathlon.R`).
 
-## Outils et méthodes
+Les deux autres membres ont rédigé le principe de la méthode (partie 2), puis l'application
+aux données du recensement (parties 5 et 6).
 
-R, Quarto, Git et GitHub (branches, issues, pull requests), et l'ACP comme méthode statistique.
+## Le cœur du calcul (partie 3)
 
-## Ce qui a été vérifié
+Je calcule d'abord l'ACP **avec R de base**, pour que chaque étape soit visible, puis je la
+vérifie avec FactoMineR. Voici l'essentiel du code, en version courte :
 
-- le code du tutoriel se relance du début à la fin sans erreur;
-- les résultats et les interprétations ont été relus par l'équipe;
-- [autre vérification réellement faite] <!-- À COMPLÉTER -->
+```{.r filename="Partie 3 · ACP pas à pas sur le décathlon"}
+# Données
+X <- donnees_deca[, 2:11]
+rownames(X) <- donnees_deca$athlete
+
+# Centrer et réduire
+ecart_type_n <- function(x) sqrt(mean((x - mean(x))^2))  # écart-type calculé avec n
+Z <- apply(X, 2, function(x) (x - mean(x)) / ecart_type_n(x))
+
+# Matrice des corrélations et valeurs propres
+R  <- t(Z) %*% Z / nrow(Z)
+vp <- eigen(R, symmetric = TRUE)$values
+inertie <- 100 * vp / sum(vp)  # part de variance de chaque axe
+
+# Vérification avec FactoMineR
+library(FactoMineR)
+acp <- PCA(X, scale.unit = TRUE, ncp = 10, graph = FALSE)
+all.equal(acp$eig[, 1], vp, check.attributes = FALSE)
+```
+
+Ensuite, dans le tutoriel, je trace ces graphiques, à chaque fois avec un exercice et un quiz :
+
+::: {.panel-tabset}
+
+### Part de variance
+
+![Part de variance expliquée par chacun des 10 axes.](figures/acp-eboulis.png){fig-alt="Diagramme en barres : 32,7 % pour l'axe 1, 17,4 % pour l'axe 2, puis des parts décroissantes."}
+
+### Nuage des athlètes
+
+![Les performances sur le premier plan factoriel, colorées selon la compétition (JO ou Décastar).](figures/acp-nuage-individus.png){fig-alt="Nuage de points des athlètes : Sebrle, Clay et Karpov à droite, Bourguignon à gauche."}
+
+### Cercle des corrélations
+
+![Les 10 épreuves sur le premier plan; les points, en variable supplémentaire, suivent l'axe 1.](figures/acp-cercle-correlations.png){fig-alt="Cercle des corrélations : les courses à gauche, la longueur et les lancers à droite, les points le long de l'axe 1."}
+
+:::
+
+*J'ai refait ces figures pour le site avec le code R du tutoriel et les mêmes données.*
+
+## Interprétation (partie 4)
+
+Les deux premiers axes expliquent 32,7 % et 17,4 % de la variance. Je combine trois
+critères pour choisir le nombre d'axes :
+
+| Critère | Ce que l'on calcule | Axes suggérés |
+|---|---|---|
+| Kaiser | valeurs propres supérieures à 1 | 4 |
+| Éboulis | coude de la courbe des valeurs propres | 4 |
+| Part cumulée | seuil de 70 % de la variance | 4 |
+
+Nous retenons **4 axes**, qui expliquent **74,7 %** de la variance totale, lus sur deux
+plans (1-2 et 3-4). Sur le premier axe, les épreuves de vitesse (100 m, 110 m haies, 400 m) s'opposent à la
+longueur : un temps court est une bonne performance, donc les athlètes rapides sont aussi
+ceux qui sautent loin. Les points, très corrélés à l'axe 1, montrent que **l'axe 1 résume
+la performance globale** : les médaillés olympiques (Sebrle, Clay, Karpov) sont à droite.
+
+## Application aux données du recensement (partie 5)
+
+La partie 5, rédigée par un coéquipier, applique la même démarche aux **293 divisions de
+recensement du Canada** (12 variables actives : revenu, emploi, âge, scolarité, immigration,
+ménages). La question : *quelles provinces se ressemblent sur le plan socioéconomique ?*
+Il retient trois axes (80,6 % de la variance). L'axe 1 oppose les divisions actives et
+aisées aux divisions vieillissantes; l'axe 2 traduit un gradient de défavorisation.
+
+![Divisions de recensement sur le premier plan, avec le centre de chaque province. Le Québec est en bas à gauche : population plus âgée, mais moins défavorisée que la moyenne.](figures/acp-recensement-provinces.png){fig-alt="Nuage des 293 divisions de recensement; le Nunavut et les Territoires du Nord-Ouest en haut, le Québec en bas à gauche, l'Alberta à droite."}
+
+*Adapté de Statistique Canada, Profil du recensement 2021 (98-401-X2021004), 2021. Cela ne
+constitue pas une approbation de ce produit par Statistique Canada.*
 
 ## Justification technique (STT-6230)
 
-<!-- À VÉRIFIER : adapter ces choix à ceux réellement faits par l'équipe. -->
+- **Standardiser les variables** : les épreuves n'ont pas la même unité (secondes et
+  mètres) ni la même dispersion. Sans standardisation, le 1500 m, aux plus grandes
+  valeurs, dominerait l'analyse.
+- **Calcul en R de base, vérifié avec FactoMineR** : `eigen()` sur la matrice des
+  corrélations rend chaque étape visible pour un débutant; `PCA()` sert ensuite de
+  contrôle, avec `all.equal()`.
+- **Points en variable supplémentaire** : le total des points est calculé à partir des
+  10 épreuves; actif, il compterait la performance deux fois.
+- **Reproductibilité** : `renv.lock` fige les versions des packages, et le tutoriel se
+  relance avec `rmarkdown::run("reports/tutoriel_acp.Rmd")`.
 
-- **Standardiser les variables** : elles n'ont pas la même unité. Sans standardisation,
-  les variables aux plus grandes valeurs domineraient l'analyse.
-- **Calcul avec `prcomp()`** : cette fonction est incluse dans R, donc le tutoriel ne
-  demande aucun package de plus pour le calcul. Elle est aussi recommandée pour sa
-  précision numérique.
-- **Validation** : les résultats ont été recalculés d'une seconde façon, à partir de la
-  matrice de corrélation (`eigen()`), pour confirmer qu'ils sont identiques.
+## Ce que j'ai vérifié
 
-## Ce que la réalisation démontre
+- les valeurs propres et les coordonnées calculées en R de base sont identiques à celles
+  de `PCA()` (`all.equal()` renvoie `TRUE`);
+- les données préparées ne contiennent ni valeur manquante ni athlète en double;
+- le tutoriel se relance de bout en bout et nous l'avons déployé en ligne.
 
-Je sais appliquer une méthode statistique, l'expliquer simplement à un public débutant et
-travailler à plusieurs sur un même dépôt de code.
+## Ce que ça montre
+
+Je sais appliquer une méthode statistique, l'expliquer pas à pas à un public débutant,
+vérifier mes calculs par une seconde méthode et travailler à plusieurs sur un même dépôt.
 
 ## Limites et pistes d'amélioration
 
-[Une limite réelle du tutoriel, p. ex. un seul jeu de données d'exemple] <!-- À COMPLÉTER -->
+- Le jeu `decathlon` ne compte que 41 athlètes : les contributions individuelles y sont
+  instables.
+- Les quiz vérifient la compréhension, mais pas la capacité à refaire l'analyse sur un
+  nouveau jeu de données; un exercice final « libre » serait utile.

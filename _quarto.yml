@@ -1,42 +1,39 @@
 project:
   type: website
+  resources:
+    - files/
   output-dir: docs        # GitHub Pages : branche main, dossier /docs
 
 website:
   title: "Fahd Keneth Ouattara"
-  description: "Étudiant à la maîtrise en statistique — Université Laval"
-  site-url: "https://Kenethouattara.github.io/site-quarto-personnel/"   
-  repo-url: "https://github.com/Kenethouattara/site-quarto-personnel"  
-  page-navigation: true
+  description: "Étudiant à la maîtrise en statistique, Université Laval"
+  site-url: "https://kenethouattara.github.io/site-quarto-personnel/"
+  repo-url: "https://github.com/Kenethouattara/site-quarto-personnel"
+  page-navigation: false
+  back-to-top-navigation: true
   navbar:
     left:
-      - href: index.qmd
+      - href: index.qmd#a-propos
         text: À propos
+      - href: index.qmd#experiences
+        text: Expériences
+      - href: index.qmd#projets
+        text: Projets
+      - href: index.qmd#competences
+        text: Compétences
+      - href: index.qmd#formation
+        text: Formation
+      - href: index.qmd#contact
+        text: Contact
+    right:
       - href: cv.qmd
         text: CV
-      - text: Réalisations
-        menu:
-          - href: realisations.qmd
-            text: Vue d'ensemble
-          - text: "---"
-          - text: "Réalisations commentées"
-          - href: realisations/portfolio-individuel.qmd
-            text: "1 · Trace du portfolio individuel"
-          - href: realisations/projet-equipe-acp.qmd
-            text: "2 · Projet d'équipe : tutoriel ACP"
-          - text: "---"
-          - text: "Autres projets"
-          - href: realisations/taln-travaux.qmd
-            text: "Traitement automatique de la langue (IFT-7022)"
-          - href: realisations/analyse-donnees.qmd
-            text: "Analyse de données"
       - href: reflexion.qmd
         text: Réflexion
       - href: references.qmd
         text: Références
-    right:
       - icon: github
-        href: "https://github.com/Kenethouattara"                
+        href: "https://github.com/Kenethouattara"
         aria-label: GitHub
   page-footer:
     left: "© 2026 Fahd Keneth Ouattara"
@@ -50,8 +47,8 @@ execute:
 format:
   html:
     theme:
-      light: cosmo
-      dark: darkly
+      light: [cosmo, theme.scss]
+      dark: [darkly, theme.scss]
     css: styles.css
     toc: true
     toc-title: "Sur cette page"

@@ -1,65 +1,200 @@
 ---
-title: "Fahd Keneth Ouattara"
-subtitle: "Étudiant à la maîtrise en statistique · Université Laval, Québec"
+pagetitle: "Fahd Keneth Ouattara · Statistique et science des données"
+description: "Portfolio de Fahd Keneth Ouattara, étudiant à la maîtrise en statistique à l'Université Laval."
 toc: false
-about:
-  template: trestles
-  links:
-    - icon: github
-      text: GitHub
-      href: "https://github.com/kenethouattara"   
-    # Facultatif (les renseignements personnels ne sont pas obligatoires) :
-    # - icon: linkedin
-    #   text: LinkedIn
-    #   href: "https://www.linkedin.com/in/VOTRE-PROFIL"
+page-layout: full
+listing:
+  id: liste-projets
+  contents:
+    - realisations/portfolio-individuel.qmd
+    - realisations/projet-equipe-acp.qmd
+    - realisations/taln-travaux.qmd
+    - realisations/stage-hcp.qmd
+    - realisations/detection-routes.qmd
+    - realisations/lacs-quebec.qmd
+    - realisations/ventes-vin.qmd
+  type: grid
+  grid-columns: 3
+  sort: false
+  categories: unnumbered
+  fields: [image, title, description, categories]
+  image-height: 170px
 ---
 
-## À propos
+::: {.hero}
 
+::: {.hero-texte}
+[Étudiant à la maîtrise en statistique · Université Laval, Québec]{.hero-sur-titre}
+
+[<i class="bi bi-briefcase" aria-hidden="true"></i> Disponible pour un stage ou un emploi étudiant]{.badge-dispo}
+
+# Fahd Keneth Ouattara {.hero-titre .unnumbered .unlisted}
+
+[Je transforme des données en analyses claires et **reproductibles** : statistique, R, Python et apprentissage automatique, du nettoyage des données jusqu'au rapport.]{.hero-accroche}
+
+[<i class="bi bi-geo-alt" aria-hidden="true"></i> Québec, Canada]{.hero-info} [<i class="bi bi-mortarboard" aria-hidden="true"></i> Maîtrise à Laval et cycle ingénieur à l'INSEA]{.hero-info}
+
+[<i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> Télécharger mon CV](files/cv-fahd-ouattara.pdf){.btn .btn-primary .btn-lg} [Me contacter](#contact){.btn .btn-outline-primary .btn-lg} [<i class="bi bi-github" aria-hidden="true"></i> GitHub](https://github.com/Kenethouattara){.btn .btn-link .btn-lg}
+:::
+
+::: {.hero-portrait}
+![](images/portrait.svg){fig-alt="Monogramme FK"}
+:::
+
+:::
+
+## [01]{.num-section} À propos {#a-propos .unnumbered}
+
+::: {.grid}
+
+::: {.g-col-12 .g-col-lg-8}
 Je suis étudiant à la maîtrise en statistique à l'Université Laval et, en parallèle, au cycle
 d'ingénieur en économie appliquée, statistique et big data de l'INSEA (Rabat, Maroc).
-Je m'intéresse à
-l'**analyse de données** et à la **statistique appliquée**, et surtout aux analyses
-**reproductibles** : un code lisible, des rapports qui se régénèrent à partir des sources
-et un historique de travail suivi avec Git.
 
-Ce site présente une sélection de travaux réalisés pendant la session d'automne 2026,
-principalement dans les cours **STT-6230 – Programmation pour la science des données** et
-**IFT-7022 – Traitement automatique de la langue naturelle**.
+Je m'intéresse à l'**analyse de données** et à la **statistique appliquée**, et surtout aux
+analyses **reproductibles** : un code lisible, des rapports qui se régénèrent à partir des
+sources et un historique de travail suivi avec Git.
 
-## En bref
+Je cherche un **stage** ou un **emploi étudiant** en analyse de données, en statistique ou en
+science des données, où je pourrai mettre ces compétences au service d'une équipe.
+
+Sur ce site, je présente une sélection de travaux que j'ai réalisés pendant la session d'automne 2026,
+principalement dans les cours **STT-6230 - Programmation pour la science des données** et
+**IFT-7022 - Traitement automatique de la langue naturelle**, ainsi que mon stage au
+Haut-Commissariat au Plan du Maroc.
+:::
+
+::: {.g-col-12 .g-col-lg-4}
+::: {.encart}
+#### En bref {.unnumbered .unlisted}
+
+- **2** stages (HCP, INSD)
+- **7** projets présentés
+- <i class="bi bi-geo-alt" aria-hidden="true"></i> Québec, Canada
+- <i class="bi bi-translate" aria-hidden="true"></i> Français, anglais (intermédiaire)
+- <i class="bi bi-briefcase" aria-hidden="true"></i> Disponible : stage ou emploi étudiant
+
+[CV en PDF](files/cv-fahd-ouattara.pdf){.btn .btn-primary .btn-sm} [Me contacter](#contact){.btn .btn-outline-primary .btn-sm}
+:::
+:::
+
+:::
+
+## [02]{.num-section} Expériences {#experiences .unnumbered}
+
+::: {.timeline}
+
+::: {.timeline-item}
+[Juin - octobre 2025]{.timeline-date} [Stage]{.badge .text-bg-primary}
+
+#### Stagiaire en analyse économique · Haut-Commissariat au Plan, Rabat {.unnumbered .unlisted}
+À la Direction de la Prévision et de la Prospective, j'ai mesuré en binôme l'effet de l'investissement sur la
+croissance du Maroc : comparaison internationale, puis modèle économétrique ARDL (EViews, Excel).
+[Voir le projet →](realisations/stage-hcp.qmd)
+:::
+
+::: {.timeline-item}
+[Juillet - septembre 2024]{.timeline-date} [Stage d'observation]{.badge .text-bg-secondary}
+
+#### Stagiaire · Institut national de la statistique et de la démographie (INSD), Ouagadougou, Burkina Faso {.unnumbered .unlisted}
+J'ai analysé les indicateurs de pauvreté **monétaire** et **multidimensionnelle**, et j'ai découvert
+comment l'institut produit les statistiques publiques, de la collecte à la diffusion.
+:::
+
+::: {.timeline-item}
+[Depuis 2024]{.timeline-date} [Engagement]{.badge .text-bg-secondary}
+
+#### Membre fondateur, volet Statistique et stratégie · Dira Consulting {.unnumbered .unlisted}
+Avec des camarades, je participe à la mise en place d'un cabinet de conseil (en cours de création) orienté statistique, assurance, données, finance quantitative et IA.
+:::
+
+::: {.timeline-item}
+[Université Laval]{.timeline-date} [Bénévolat]{.badge .text-bg-secondary}
+
+#### Club d'analytique du sport · Société statistique du Canada {.unnumbered .unlisted}
+Je suis membre du club d'analytique du sport, et j'ai été bénévole pour l'organisation du congrès de la Société statistique du Canada à l'Université Laval.
+:::
+
+:::
+
+## [03]{.num-section} Projets {#projets .unnumbered}
+
+Mes deux premières fiches sont les **réalisations commentées** que je présente pour le cours STT-6230 : la trace de mon portfolio et notre projet d'équipe.
+Cliquez sur une catégorie (en haut à droite) pour filtrer les projets.
+
+::: {#liste-projets}
+:::
+
+## [04]{.num-section} Compétences {#competences .unnumbered}
 
 ::: {.grid}
 
 ::: {.g-col-12 .g-col-md-4}
-### Statistique
-Réduction de dimension (ACP), planification d'expériences, analyse exploratoire.
+::: {.encart}
+#### Statistique {.unnumbered .unlisted}
+- Analyse exploratoire, inférence
+- ACP et réduction de dimension
+- Apprentissage automatique : détection d'objets, modèles de langue et RAG
+- Plans d'expériences
+- Séries temporelles (SARIMA, ETS, ARDL)
+- Régression linéaire et logistique
+- Analyse de la pauvreté
+:::
 :::
 
 ::: {.g-col-12 .g-col-md-4}
-### Programmation
-R (tidyverse : `dplyr`, `ggplot2`), Quarto, Git et GitHub.
+::: {.encart}
+#### Programmation {.unnumbered .unlisted}
+- R : `dplyr`, `ggplot2`, Quarto
+- Python : Hugging Face Transformers, FAISS, YOLO (Ultralytics), pandas
+- Git et GitHub
+- Power BI, Excel, SQL, EViews
+:::
 :::
 
 ::: {.g-col-12 .g-col-md-4}
-### Apprentissage automatique
-Modèles de langue (LLM) et RAG, détection d'objets sur images.
+::: {.encart}
+#### Langues {.unnumbered .unlisted}
+- Français
+- Anglais (intermédiaire)
+:::
 :::
 
 :::
 
-## Réalisations commentées
+## [05]{.num-section} Formation {#formation .unnumbered}
 
-| | Réalisation | Origine |
-|---|---|---|
-| 1 | [Trace du portfolio individuel](realisations/portfolio-individuel.qmd) | Portfolio GitHub individuel |
-| 2 | [Tutoriel sur l'ACP en R](realisations/projet-equipe-acp.qmd) | Projet d'équipe |
+::: {.timeline}
 
-[Voir toutes les réalisations →](realisations.qmd){.btn .btn-primary}
+::: {.timeline-item}
+[2025 - 2027]{.timeline-date}
 
-## À propos de ce site
+#### Maîtrise en statistique (en cours) {.unnumbered .unlisted}
+Université Laval, Québec
+:::
 
-Ce site est écrit en Quarto (fichiers `.qmd`). Il est rendu en HTML dans le dossier
-`docs/` et publié avec GitHub Pages.
-Les choix techniques sont décrits dans la page
-[Réflexion](reflexion.qmd).
+::: {.timeline-item}
+[2023 - 2027]{.timeline-date}
+
+#### Cycle ingénieur en économie appliquée, statistique et big data (en cours) {.unnumbered .unlisted}
+INSEA, Rabat, Maroc
+:::
+
+::: {.timeline-item}
+[2021 - 2023]{.timeline-date}
+
+#### Licence en sciences mathématiques et informatique appliquée (L1 et L2, DEUG) {.unnumbered .unlisted}
+Université Mohammed Ier, Oujda, Maroc
+:::
+
+:::
+
+## [06]{.num-section} Contact {#contact .unnumbered}
+
+::: {.contact}
+#### Discutons {.unnumbered .unlisted}
+
+Vous cherchez un stagiaire ou un étudiant en analyse de données ? Une question sur un projet ? Écrivez-moi.
+
+[<i class="bi bi-envelope" aria-hidden="true"></i> Courriel](mailto:fahd-keneth.ouattara.1@ulaval.ca){.btn .btn-primary .btn-lg} [<i class="bi bi-github" aria-hidden="true"></i> GitHub](https://github.com/Kenethouattara){.btn .btn-outline-primary .btn-lg}
+:::
