@@ -7,7 +7,7 @@ title: "CV"
 [<i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> Télécharger le CV en PDF (une page)](files/cv-fahd-ouattara.pdf){.btn .btn-primary}
 
 
-Québec (QC) · [fahd-keneth.ouattara.1\@ulaval.ca](mailto:fahd-keneth.ouattara.1@ulaval.ca) · [GitHub](https://github.com/Kenethouattara) · [LinkedIn](https://www.linkedin.com/in/fahd-keneth-ouattara-21076b2ba)
+Québec (QC) - [fahd-keneth.ouattara.1\@ulaval.ca](mailto:fahd-keneth.ouattara.1@ulaval.ca) - [GitHub](https://github.com/Kenethouattara) - [LinkedIn](https://www.linkedin.com/in/fahd-keneth-ouattara-21076b2ba)
 
 ## Profil
 

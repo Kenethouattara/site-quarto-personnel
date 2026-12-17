@@ -1,6 +1,6 @@
 ---
 title: "Graphiques avec ggplot2 : les séismes des îles Fidji"
-subtitle: "Réalisation commentée 1 · trace du portfolio individuel STT-6230 (semaine 6)"
+subtitle: "Réalisation commentée 1 - trace du portfolio individuel STT-6230 (semaine 6)"
 description: "Six figures construites couche par couche avec ggplot2 à partir des données quakes, avec vérifications et script reproductible."
 categories: [Réalisation commentée, Académique, R]
 image: figures/semaine-06-stations-magnitude.png

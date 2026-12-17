@@ -97,6 +97,6 @@ des méthodes est le même que dans mon rapport. Les écarts sont faibles (par e
 
 ## Compétences mobilisées
 
-R (`forecast`, `tseries`, `ggplot2`) · transformation de Box-Cox · tests de stationnarité
-(ADF, KPSS) · identification et diagnostic de modèles SARIMA · lissage exponentiel (ETS) ·
-TBATS · décomposition STL · validation sur un échantillon test.
+R (`forecast`, `tseries`, `ggplot2`), transformation de Box-Cox, tests de stationnarité
+(ADF, KPSS), identification et diagnostic de modèles SARIMA, lissage exponentiel (ETS),
+TBATS, décomposition STL, validation sur un échantillon test.

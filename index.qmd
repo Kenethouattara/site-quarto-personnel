@@ -1,5 +1,5 @@
 ---
-pagetitle: "Fahd Keneth Ouattara · Statistique et science des données"
+pagetitle: "Fahd Keneth Ouattara - Statistique et science des données"
 description: "Portfolio de Fahd Keneth Ouattara, étudiant à la maîtrise en statistique à l'Université Laval."
 toc: false
 page-layout: full
@@ -24,7 +24,7 @@ listing:
 ::: {.hero}
 
 ::: {.hero-texte}
-[Étudiant à la maîtrise en statistique · Université Laval, Québec]{.hero-sur-titre}
+[Étudiant à la maîtrise en statistique - Université Laval, Québec]{.hero-sur-titre}
 
 [<i class="bi bi-briefcase" aria-hidden="true"></i> Disponible pour un stage ou un emploi étudiant]{.badge-dispo}
 
@@ -87,7 +87,7 @@ Haut-Commissariat au Plan du Maroc.
 ::: {.timeline-item}
 [Juin - octobre 2025]{.timeline-date} [Stage]{.badge .text-bg-primary}
 
-#### Stagiaire en analyse économique · Haut-Commissariat au Plan, Rabat {.unnumbered .unlisted}
+#### Stagiaire en analyse économique - Haut-Commissariat au Plan, Rabat {.unnumbered .unlisted}
 À la Direction de la Prévision et de la Prospective, j'ai mesuré en binôme l'effet de l'investissement sur la
 croissance du Maroc : comparaison internationale, puis modèle économétrique ARDL (EViews, Excel).
 [Voir le projet →](realisations/stage-hcp.qmd)
@@ -96,7 +96,7 @@ croissance du Maroc : comparaison internationale, puis modèle économétrique A
 ::: {.timeline-item}
 [Juillet - septembre 2024]{.timeline-date} [Stage d'observation]{.badge .text-bg-secondary}
 
-#### Stagiaire · Institut national de la statistique et de la démographie (INSD), Ouagadougou, Burkina Faso {.unnumbered .unlisted}
+#### Stagiaire - Institut national de la statistique et de la démographie (INSD), Ouagadougou, Burkina Faso {.unnumbered .unlisted}
 J'ai analysé les indicateurs de pauvreté **monétaire** et **multidimensionnelle**, et j'ai découvert
 comment l'institut produit les statistiques publiques, de la collecte à la diffusion.
 :::
@@ -104,14 +104,14 @@ comment l'institut produit les statistiques publiques, de la collecte à la diff
 ::: {.timeline-item}
 [Depuis 2024]{.timeline-date} [Engagement]{.badge .text-bg-secondary}
 
-#### Membre fondateur, volet Statistique et stratégie · Dira Consulting {.unnumbered .unlisted}
+#### Membre fondateur, volet Statistique et stratégie - Dira Consulting {.unnumbered .unlisted}
 Avec des camarades, je participe à la mise en place d'un cabinet de conseil (en cours de création) orienté statistique, assurance, données, finance quantitative et IA.
 :::
 
 ::: {.timeline-item}
 [Université Laval]{.timeline-date} [Bénévolat]{.badge .text-bg-secondary}
 
-#### Club d'analytique du sport · Société statistique du Canada {.unnumbered .unlisted}
+#### Club d'analytique du sport - Société statistique du Canada {.unnumbered .unlisted}
 Je suis membre du club d'analytique du sport, et j'ai été bénévole pour l'organisation du congrès de la Société statistique du Canada à l'Université Laval.
 :::
 

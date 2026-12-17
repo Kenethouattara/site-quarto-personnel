@@ -1,6 +1,6 @@
 ---
 title: "État trophique des lacs du Québec"
-subtitle: "Projet d'équipe, 2026 · classification supervisée sur données ouvertes"
+subtitle: "Projet d'équipe, 2026 - classification supervisée sur données ouvertes"
 description: "Prédire l'état trophique de 725 lacs à partir de données ouvertes fusionnées : régression logistique de Firth, forêts aléatoires, AdaBoost et SMOTE."
 categories: [Académique, Équipe, Apprentissage automatique]
 image: ../images/thumbnails/lacs.svg

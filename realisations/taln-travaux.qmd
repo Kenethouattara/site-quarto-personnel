@@ -49,7 +49,7 @@ plus gros, **Qwen/Qwen2.5-3B-Instruct** (3,09 milliards de paramètres), de deux
 Nous faisons la recherche en deux temps : un encodeur (**BGE**) et un index **FAISS** trouvent
 20 candidats, puis un *reranker* les reclasse plus finement.
 
-```{.python filename="rag.ipynb · Recherche puis reclassement"}
+```{.python filename="rag.ipynb - recherche puis reclassement"}
 def retrieve_candidates(question, n_candidates=20):
     # Recherche FAISS : (indice du passage, score cosinus), du plus au moins pertinent
     q_emb = embedder.encode([question], prompt=QUERY_PREFIX, normalize_embeddings=True,

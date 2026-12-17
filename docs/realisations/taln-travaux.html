@@ -456,9 +456,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>Nous faisons la recherche en deux temps : un encodeur (<strong>BGE</strong>) et un index <strong>FAISS</strong> trouvent 20 candidats, puis un <em>reranker</em> les reclasse plus finement.</p>
 <div class="code-with-filename">
 <div class="code-with-filename-file">
-<pre><strong>rag.ipynb · Recherche puis reclassement</strong></pre>
+<pre><strong>rag.ipynb - recherche puis reclassement</strong></pre>
 </div>
-<div class="sourceCode" id="cb1" data-filename="rag.ipynb · Recherche puis reclassement"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> retrieve_candidates(question, n_candidates<span class="op">=</span><span class="dv">20</span>):</span>
+<div class="sourceCode" id="cb1" data-filename="rag.ipynb - recherche puis reclassement"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> retrieve_candidates(question, n_candidates<span class="op">=</span><span class="dv">20</span>):</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Recherche FAISS : (indice du passage, score cosinus), du plus au moins pertinent</span></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    q_emb <span class="op">=</span> embedder.encode([question], prompt<span class="op">=</span>QUERY_PREFIX, normalize_embeddings<span class="op">=</span><span class="va">True</span>,</span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>                            convert_to_numpy<span class="op">=</span><span class="va">True</span>).astype(<span class="st">"float32"</span>)</span>
@@ -934,7 +934,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       &nbsp;
     </div>
     <div class="nav-footer-right">
-<p>Site réalisé avec <a href="https://quarto.org">Quarto</a> · publié avec GitHub Pages</p>
+<p>Site réalisé avec <a href="https://quarto.org">Quarto</a> - publié avec GitHub Pages</p>
 </div>
   </div>
 </footer>

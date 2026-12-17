@@ -40,7 +40,7 @@ website:
         aria-label: LinkedIn
   page-footer:
     left: "© 2026 Fahd Keneth Ouattara"
-    right: "Site réalisé avec [Quarto](https://quarto.org) · publié avec GitHub Pages"
+    right: "Site réalisé avec [Quarto](https://quarto.org) - publié avec GitHub Pages"
 
 execute:
   echo: true

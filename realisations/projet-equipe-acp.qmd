@@ -1,6 +1,6 @@
 ---
 title: "Tutoriel interactif sur l'ACP en R"
-subtitle: "Réalisation commentée 2 · projet d'équipe STT-4230/6230 (équipe 05)"
+subtitle: "Réalisation commentée 2 - projet d'équipe STT-4230/6230 (équipe 05)"
 description: "Un tutoriel learnr, en ligne, qui apprend à calculer et à interpréter une analyse en composantes principales avec R. J'ai rédigé les parties 3 et 4."
 categories: [Réalisation commentée, Académique, Équipe, R]
 image: figures/acp-cercle-correlations.png
@@ -45,7 +45,7 @@ aux données du recensement (parties 5 et 6).
 Je calcule d'abord l'ACP **avec R de base**, pour que chaque étape soit visible, puis je la
 vérifie avec FactoMineR. Voici l'essentiel du code, en version courte :
 
-```{.r filename="Partie 3 · ACP pas à pas sur le décathlon"}
+```{.r filename="Partie 3 - ACP pas à pas sur le décathlon"}
 # Données
 X <- donnees_deca[, 2:11]
 rownames(X) <- donnees_deca$athlete

@@ -1,6 +1,6 @@
 ---
 title: "Détection de dégradations routières"
-subtitle: "Projet d'équipe en apprentissage automatique · jeu de données RDD2022 · équipe 11"
+subtitle: "Projet d'équipe en apprentissage automatique - jeu de données RDD2022 - équipe 11"
 description: "Localiser et classer fissures et nids-de-poule dans des photos de routes avec YOLO11n : 0,540 de mAP@50 sur le test, puis un essai sur une route du Québec."
 categories: [Académique, Équipe, Python]
 image: figures/rdd-vignette.png
@@ -44,8 +44,8 @@ et des photos de Norvège 20 fois plus grandes que les autres.
 |---|---|
 | mAP@50 | **0,540** |
 | mAP@50-95 | 0,279 |
-| AP50 · fissure en réseau (D20) | 0,671 |
-| AP50 · nid-de-poule (D40) | 0,465 |
+| AP50 (fissure en réseau, D20) | 0,671 |
+| AP50 (nid-de-poule, D40) | 0,465 |
 
 ![Exemples sur le jeu de test : vert = vérité terrain, rouge = prédiction.](figures/rdd-exemples-test.png){fig-alt="Trois photos de routes : un nid-de-poule manqué, une fausse alerte et une détection réussie."}
 
