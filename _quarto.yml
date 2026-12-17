@@ -35,6 +35,9 @@ website:
       - icon: github
         href: "https://github.com/Kenethouattara"
         aria-label: GitHub
+      - icon: linkedin
+        href: "https://www.linkedin.com/in/fahd-keneth-ouattara-21076b2ba"
+        aria-label: LinkedIn
   page-footer:
     left: "© 2026 Fahd Keneth Ouattara"
     right: "Site réalisé avec [Quarto](https://quarto.org) · publié avec GitHub Pages"

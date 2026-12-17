@@ -34,7 +34,7 @@ listing:
 
 [<i class="bi bi-geo-alt" aria-hidden="true"></i> Québec, Canada]{.hero-info} [<i class="bi bi-mortarboard" aria-hidden="true"></i> Maîtrise à Laval et cycle ingénieur à l'INSEA]{.hero-info}
 
-[<i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> Télécharger mon CV](files/cv-fahd-ouattara.pdf){.btn .btn-primary .btn-lg} [Me contacter](#contact){.btn .btn-outline-primary .btn-lg} [<i class="bi bi-github" aria-hidden="true"></i> GitHub](https://github.com/Kenethouattara){.btn .btn-link .btn-lg}
+[<i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> Télécharger mon CV](files/cv-fahd-ouattara.pdf){.btn .btn-primary .btn-lg} [Me contacter](#contact){.btn .btn-outline-primary .btn-lg} [<i class="bi bi-github" aria-hidden="true"></i> GitHub](https://github.com/Kenethouattara){.btn .btn-link .btn-lg} [<i class="bi bi-linkedin" aria-hidden="true"></i> LinkedIn](https://www.linkedin.com/in/fahd-keneth-ouattara-21076b2ba){.btn .btn-link .btn-lg}
 :::
 
 ::: {.hero-portrait}
@@ -196,5 +196,5 @@ Université Mohammed Ier, Oujda, Maroc
 
 Vous cherchez un stagiaire ou un étudiant en analyse de données ? Une question sur un projet ? Écrivez-moi.
 
-[<i class="bi bi-envelope" aria-hidden="true"></i> Courriel](mailto:fahd-keneth.ouattara.1@ulaval.ca){.btn .btn-primary .btn-lg} [<i class="bi bi-github" aria-hidden="true"></i> GitHub](https://github.com/Kenethouattara){.btn .btn-outline-primary .btn-lg}
+[<i class="bi bi-envelope" aria-hidden="true"></i> Courriel](mailto:fahd-keneth.ouattara.1@ulaval.ca){.btn .btn-primary .btn-lg} [<i class="bi bi-github" aria-hidden="true"></i> GitHub](https://github.com/Kenethouattara){.btn .btn-outline-primary .btn-lg} [<i class="bi bi-linkedin" aria-hidden="true"></i> LinkedIn](https://www.linkedin.com/in/fahd-keneth-ouattara-21076b2ba){.btn .btn-outline-primary .btn-lg}
 :::
