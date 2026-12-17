@@ -148,4 +148,5 @@ Pour construire mon portfolio, je me suis aussi appuyé sur ces ressources :
 
 ## Déclaration de l'utilisation de l'IA
 
-Je reconnais avoir utiliser le chatgpt du cours ainsi que celui d'open IA à des fins de compréhension de la génération d'un site quarto
+Je reconnais avoir utiliser le chatgpt du cours ainsi que celui d'open IA à des fins 
+de compréhension de code  de la génération et du déploiement d'un site quarto.
